@@ -810,6 +810,13 @@ theorem sumTo_smul (f : Nat → Int) (s : Int) (n : Nat) :
   | succ k ih =>
     rw [sumTo_succ, sumTo_succ, ih, Int.add_mul]
 
+/-- The pre-multiplication twin of `sumTo_smul`. -/
+theorem sumTo_smul_pre (f : Nat → Int) (s : Int) (n : Nat) :
+    s * sumTo f n = sumTo (fun k => s * f k) n := by
+  rw [Int.mul_comm s (sumTo f n), ← sumTo_smul]
+  exact sumTo_congr (fun k => f k * s) (fun k => s * f k) n
+    (fun k _ => Int.mul_comm (f k) s)
+
 /-- Fubini for the divisor triangle: summing over rows `d ≤ N` with
     inner sums `e ≤ d` equals summing over columns `e ≤ N` with inner
     sums `e ≤ d ≤ N`. -/
@@ -1524,6 +1531,642 @@ theorem char_count_sumTo (f : Nat) :
   rw [Int.ofNat_mul_ofNat]
 
 
+
+/-- Conductor form: `conductor N a b = d` says exactly that the triple
+    gcd is `N / d` (for `d ∣ N`, `0 < N`). -/
+theorem conductor_eq (N d a b : Nat) (hd : d ∣ N) (hN : 0 < N) :
+    conductor N a b = d ↔ Nat.gcd (Nat.gcd a b) N = N / d := by
+  have hd1 : 0 < d := by
+    rcases Nat.eq_zero_or_pos d with h0 | h0
+    · rw [h0, Nat.zero_dvd] at hd
+      omega
+    · exact h0
+  have hmd1 : 0 < N / d := by
+    rcases Nat.eq_zero_or_pos (N / d) with h0 | h0
+    · have hprod : d * (N / d) = N := Nat.mul_div_cancel' hd
+      rw [h0, Nat.mul_zero] at hprod
+      omega
+    · exact h0
+  constructor
+  · intro h1
+    have h2 : Nat.gcd (Nat.gcd a b) N * d = N := by
+      have h2' : Nat.gcd (Nat.gcd a b) N * (N / Nat.gcd (Nat.gcd a b) N) = N :=
+        Nat.mul_div_cancel' (Nat.gcd_dvd_right _ _)
+      rw [(show N / Nat.gcd (Nat.gcd a b) N = d from h1)] at h2'
+      exact h2'
+    have h3 : d * Nat.gcd (Nat.gcd a b) N = d * (N / d) := by
+      rw [Nat.mul_comm d (Nat.gcd (Nat.gcd a b) N), h2, Nat.mul_div_cancel' hd]
+    exact Nat.mul_left_cancel hd1 h3
+  · intro h2
+    have hg1 : 0 < Nat.gcd (Nat.gcd a b) N := by
+      rcases Nat.eq_zero_or_pos (Nat.gcd a b) with h0 | h0
+      · rw [h0, Nat.gcd_zero_left]
+        exact hN
+      · rcases Nat.eq_zero_or_pos (Nat.gcd (Nat.gcd a b) N) with hz | hz
+        · have hdv : Nat.gcd (Nat.gcd a b) N ∣ N := Nat.gcd_dvd_right _ _
+          rw [hz] at hdv
+          obtain ⟨c, hc⟩ := hdv
+          rw [Nat.zero_mul] at hc
+          omega
+        · exact hz
+    have hN2 : N = Nat.gcd (Nat.gcd a b) N * d :=
+      (Nat.mul_div_cancel' hd).symm.trans (by
+        rw [h2, Nat.mul_comm d (N / d)])
+    have hgd : Nat.gcd (Nat.gcd a b) N ∣ N := ⟨d, hN2⟩
+    exact Nat.mul_left_cancel hg1 (by
+      rw [conductor, Nat.mul_div_cancel' hgd]
+      exact hN2)
+
+/-- The scaling lemma in general form: with `m * d = N`, the conductor-`d`
+    conditions at degree `N` are exactly the coprime conditions at level `d`. -/
+theorem condCount_scale_gen (m d N x y : Nat) (hmd : m * d = N) (hmpos : 0 < m)
+    (hd1 : 0 < d) :
+    (0 < m * x ∧ m * x < N ∧ 0 < m * y ∧ m * y < N
+      ∧ (m * x + m * y) % N ≠ 0
+      ∧ conductor N (m * x) (m * y) = d)
+      ↔ (0 < x ∧ x < d ∧ 0 < y ∧ y < d ∧ (x + y) % d ≠ 0
+        ∧ Nat.gcd (Nat.gcd x y) d = 1) := by
+  have hNd : N / d = m :=
+    Nat.mul_left_cancel hd1
+      ((Nat.mul_div_cancel' ⟨m, hmd.symm.trans (Nat.mul_comm m d)⟩).trans
+        (hmd.symm.trans (Nat.mul_comm m d)))
+  have hNpos : 0 < N := by
+    have hle : m * 1 ≤ m * d := Nat.mul_le_mul_left m hd1
+    omega
+  have hdv : d ∣ N := ⟨m, hmd.symm.trans (Nat.mul_comm m d)⟩
+  have hmuly : ∀ z, 0 < m * z ↔ 0 < z := by
+    intro z
+    constructor
+    · intro h
+      rcases Nat.eq_zero_or_pos z with h0 | h0
+      · rw [h0, Nat.mul_zero] at h
+        omega
+      · exact h0
+    · intro h
+      have h2 : m * 1 ≤ m * z := Nat.mul_le_mul_left m h
+      omega
+  have hmulb : ∀ z, m * z < N ↔ z < d := by
+    intro z
+    constructor
+    · intro h
+      rcases Nat.lt_or_ge z d with hz | hz
+      · exact hz
+      · have h2 : m * d ≤ m * z := Nat.mul_le_mul_left m hz
+        omega
+    · intro h
+      rcases Nat.lt_or_ge (m * z) (m * d) with hlt | hge
+      · rw [← hmd]
+        exact hlt
+      · have h3 : m * z ≤ m * d := Nat.mul_le_mul_left m (Nat.le_of_lt h)
+        have h4 : m * z = m * d := Nat.le_antisymm h3 hge
+        have h5 : z = d := Nat.mul_left_cancel hmpos h4
+        omega
+  have hdvdms : ∀ s, m * d ∣ m * s ↔ d ∣ s := by
+    intro s
+    constructor
+    · rintro ⟨c, hc⟩
+      rw [Nat.mul_assoc] at hc
+      exact ⟨c, Nat.mul_left_cancel hmpos hc⟩
+    · rintro ⟨c, hc⟩
+      exact ⟨c, by rw [hc, Nat.mul_assoc]⟩
+  constructor
+  · rintro ⟨h1, h2, h3, h4, h5, h6⟩
+    have hgx : Nat.gcd (Nat.gcd (m * x) (m * y)) N = m * Nat.gcd (Nat.gcd x y) d := by
+      rw [← Nat.gcd_mul_left, hmd, Nat.gcd_mul_left]
+    have hcond : Nat.gcd (Nat.gcd (m * x) (m * y)) N = N / d :=
+      (conductor_eq N d (m * x) (m * y) hdv hNpos).1 h6
+    rw [hNd] at hcond
+    have h1c : Nat.gcd (Nat.gcd x y) d = 1 :=
+      Nat.mul_left_cancel hmpos (by rw [← hgx, hcond, Nat.mul_one m])
+    have hmodne : (x + y) % d ≠ 0 := by
+      intro hc
+      rw [← hmd, ← Nat.mul_add m x y] at h5
+      exact h5 (Nat.dvd_iff_mod_eq_zero.mp
+        ((hdvdms (x + y)).mpr (Nat.dvd_iff_mod_eq_zero.mpr hc)))
+    exact ⟨(hmuly x).1 h1, (hmulb x).1 h2, (hmuly y).1 h3, (hmulb y).1 h4, hmodne, h1c⟩
+  · rintro ⟨h1, h2, h3, h4, h5, h6⟩
+    have hgx : Nat.gcd (Nat.gcd (m * x) (m * y)) N = m * Nat.gcd (Nat.gcd x y) d := by
+      rw [← Nat.gcd_mul_left, hmd, Nat.gcd_mul_left]
+    have hmodne : (m * x + m * y) % N ≠ 0 := by
+      intro hc
+      rw [← hmd, ← Nat.mul_add m x y] at hc
+      have hdvd : m * d ∣ m * (x + y) := Nat.dvd_iff_mod_eq_zero.mpr hc
+      have hdy : d ∣ x + y := (hdvdms (x + y)).1 hdvd
+      exact h5 (Nat.dvd_iff_mod_eq_zero.mp hdy)
+    exact ⟨(hmuly x).2 h1, (hmulb x).2 h2, (hmuly y).2 h3, (hmulb y).2 h4, hmodne,
+      (conductor_eq N d (m * x) (m * y) hdv hNpos).2 (by
+        rw [hgx, hNd, h6, Nat.mul_one m])⟩
+
+/-- The scaling lemma: the conductor-`d` conditions at degree `N`
+    (with `m = N/d`) are exactly the coprime conditions at level `d`. -/
+theorem condCount_scale (N d : Nat) (hd : d ∣ N) (hN : 0 < N) :
+    ∀ x y : Nat,
+      (0 < (N / d) * x ∧ (N / d) * x < N ∧ 0 < (N / d) * y ∧ (N / d) * y < N
+        ∧ ((N / d) * x + (N / d) * y) % N ≠ 0
+        ∧ conductor N ((N / d) * x) ((N / d) * y) = d)
+        ↔ (0 < x ∧ x < d ∧ 0 < y ∧ y < d ∧ (x + y) % d ≠ 0
+          ∧ Nat.gcd (Nat.gcd x y) d = 1) :=
+  fun x y => condCount_scale_gen (N / d) d N x y
+    (by rw [Nat.mul_comm, Nat.mul_div_cancel' hd])
+    (by
+      rcases Nat.eq_zero_or_pos (N / d) with h0 | h0
+      · have hprod : d * (N / d) = N := Nat.mul_div_cancel' hd
+        rw [h0, Nat.mul_zero] at hprod
+        omega
+      · exact h0)
+    (by
+      rcases Nat.eq_zero_or_pos d with h0 | h0
+      · rw [h0, Nat.zero_dvd] at hd
+        omega
+      · exact h0)
+
+/-- The scaling bijection: at degree `N` with `d ∣ N`, the characters of
+    conductor `d` are `(N/d)·(x, y)` over the coprime pairs `(x, y)` at
+    level `d` — so the executable bucket equals the coprime count. -/
+theorem condCount_eq_coprime (N d : Nat) (hd : d ∣ N) (hN : 0 < N) :
+    condCount N d = coprimeSum d := by
+  have hmd : N / d * d = N := by rw [Nat.mul_comm, Nat.mul_div_cancel' hd]
+  have hmpos : 0 < N / d := by
+    rcases Nat.eq_zero_or_pos (N / d) with h0 | h0
+    · have hprod : d * (N / d) = N := Nat.mul_div_cancel' hd
+      rw [h0, Nat.mul_zero] at hprod
+      omega
+    · exact h0
+  have hmdiv : N / (N / d) = d := by
+    have h1 : (N / d) * (N / (N / d)) = N :=
+      Nat.mul_div_cancel' ⟨d, by rw [hmd]⟩
+    exact Nat.mul_left_cancel hmpos (by rw [h1, hmd])
+  unfold condCount coprimeSum
+  have hS : ∀ a : Nat,
+      sumTo (fun b => if 0 < a ∧ a < N ∧ 0 < b ∧ b < N ∧ (a + b) % N ≠ 0
+            ∧ conductor N a b = d then 1 else 0) N
+        = if N / d ∣ a then
+            sumTo (fun y => if 0 < (a / (N / d)) ∧ (a / (N / d)) < d ∧ 0 < y ∧ y < d
+                ∧ ((a / (N / d)) + y) % d ≠ 0
+                ∧ Nat.gcd (Nat.gcd (a / (N / d)) y) d = 1 then 1 else 0) d
+          else 0 := by
+    intro a
+    by_cases hma : N / d ∣ a
+    · obtain ⟨x, rfl⟩ := hma
+      have hdvx : N / d ∣ (N / d) * x := ⟨x, rfl⟩
+      rw [if_pos hdvx]
+      have hbpt : ∀ b : Nat,
+          (if 0 < (N / d) * x ∧ (N / d) * x < N ∧ 0 < b ∧ b < N
+              ∧ ((N / d) * x + b) % N ≠ 0 ∧ conductor N ((N / d) * x) b = d
+            then (1 : Int) else 0)
+            = (if N / d ∣ b then
+              if 0 < x ∧ x < d ∧ 0 < (b / (N / d)) ∧ (b / (N / d)) < d
+                ∧ (x + (b / (N / d))) % d ≠ 0
+                ∧ Nat.gcd (Nat.gcd x (b / (N / d))) d = 1 then (1 : Int) else 0
+            else (0 : Int)) := by
+        intro b
+        by_cases hdv : N / d ∣ b
+        · obtain ⟨y, rfl⟩ := hdv
+          have hyv : N / d ∣ (N / d) * y := ⟨y, rfl⟩
+          rw [if_pos hyv, Nat.mul_div_cancel_left y hmpos]
+          by_cases hR : 0 < x ∧ x < d ∧ 0 < y ∧ y < d ∧ (x + y) % d ≠ 0
+            ∧ Nat.gcd (Nat.gcd x y) d = 1
+          · rw [if_pos ((condCount_scale N d hd hN x y).2 hR), if_pos hR]
+          · rw [if_neg (fun hc => hR ((condCount_scale N d hd hN x y).1 hc)),
+              if_neg hR]
+        · rw [if_neg hdv]
+          rw [if_neg (fun hc => hdv (by
+            have h1 := (conductor_eq N d ((N / d) * x) b hd hN).1 hc.2.2.2.2.2
+            have h2 : N / d ∣ b := by
+              have h3 : Nat.gcd (Nat.gcd ((N / d) * x) b) N ∣ Nat.gcd ((N / d) * x) b :=
+                Nat.gcd_dvd_left _ _
+              rw [h1] at h3
+              exact Nat.dvd_trans h3 (Nat.gcd_dvd_right _ _)
+            exact h2))]
+      rw [sumTo_congr
+          (fun b => if 0 < (N / d) * x ∧ (N / d) * x < N ∧ 0 < b ∧ b < N
+              ∧ ((N / d) * x + b) % N ≠ 0 ∧ conductor N ((N / d) * x) b = d
+            then 1 else 0)
+          (fun b => if N / d ∣ b then
+            if 0 < x ∧ x < d ∧ 0 < (b / (N / d)) ∧ (b / (N / d)) < d
+              ∧ (x + (b / (N / d))) % d ≠ 0
+              ∧ Nat.gcd (Nat.gcd x (b / (N / d))) d = 1 then 1 else 0
+          else 0) N (fun b _ => hbpt b)]
+      rw [sumTo_mul_div (N / d)
+          (fun y => if 0 < x ∧ x < d ∧ 0 < y ∧ y < d ∧ (x + y) % d ≠ 0
+              ∧ Nat.gcd (Nat.gcd x y) d = 1 then 1 else 0) hmpos N, hmdiv]
+      rw [Nat.mul_div_cancel_left x hmpos]
+    · rw [if_neg hma]
+      rw [sumTo_head_zero _ N (fun b _ => by
+        rw [if_neg (fun hc => hma (by
+          have h1 := (conductor_eq N d a b hd hN).1 hc.2.2.2.2.2
+          have h2 : Nat.gcd (Nat.gcd a b) N ∣ Nat.gcd a b := Nat.gcd_dvd_left _ _
+          rw [h1] at h2
+          exact Nat.dvd_trans h2 (Nat.gcd_dvd_left a b)))])]
+  rw [sumTo_congr
+      (fun a => sumTo (fun b => if 0 < a ∧ a < N ∧ 0 < b ∧ b < N ∧ (a + b) % N ≠ 0
+            ∧ conductor N a b = d then 1 else 0) N)
+      (fun a => if N / d ∣ a then
+          sumTo (fun y => if 0 < (a / (N / d)) ∧ (a / (N / d)) < d ∧ 0 < y ∧ y < d
+              ∧ ((a / (N / d)) + y) % d ≠ 0
+              ∧ Nat.gcd (Nat.gcd (a / (N / d)) y) d = 1 then 1 else 0) d
+        else 0) N (fun a _ => hS a)]
+  rw [sumTo_mul_div (N / d)
+      (fun x => sumTo (fun y => if 0 < x ∧ x < d ∧ 0 < y ∧ y < d ∧ (x + y) % d ≠ 0
+          ∧ Nat.gcd (Nat.gcd x y) d = 1 then 1 else 0) d) hmpos N, hmdiv]
+
+
+/-- Multiplication preserves and reflects positivity. -/
+theorem mul_pos_iff (m z : Nat) (hm : 0 < m) : 0 < m * z ↔ 0 < z := by
+  constructor
+  · intro h
+    rcases Nat.eq_zero_or_pos z with h0 | h0
+    · rw [h0, Nat.mul_zero] at h
+      omega
+    · exact h0
+  · intro h
+    have h2 : m * 1 ≤ m * z := Nat.mul_le_mul_left m h
+    omega
+
+/-- Comparison under a positive multiplier, with the product form of the bound. -/
+theorem mul_lt_iff (m z a b : Nat) (hmd : m * b = a) (hm : 0 < m) : m * z < a ↔ z < b := by
+  constructor
+  · intro h
+    rcases Nat.lt_or_ge z b with hz | hz
+    · exact hz
+    · have h2 : m * b ≤ m * z := Nat.mul_le_mul_left m hz
+      omega
+  · intro h
+    rcases Nat.lt_or_ge (m * z) (m * b) with hlt | hge
+    · rw [← hmd]
+      exact hlt
+    · have h3 : m * z ≤ m * b := Nat.mul_le_mul_left m (Nat.le_of_lt h)
+      have h4 : m * z = m * b := Nat.le_antisymm h3 hge
+      have h5 : z = b := Nat.mul_left_cancel hm h4
+      omega
+
+/-- A positive multiplier preserves and reflects divisibility. -/
+theorem mul_dvd_iff (m a b : Nat) (hm : 0 < m) : m * a ∣ m * b ↔ a ∣ b := by
+  constructor
+  · rintro ⟨c, hc⟩
+    rw [Nat.mul_assoc] at hc
+    exact ⟨c, Nat.mul_left_cancel hm hc⟩
+  · rintro ⟨c, hc⟩
+    exact ⟨c, by rw [hc, Nat.mul_assoc]⟩
+
+/-- The two-dimensional reindexing: summing over the multiples of `p`
+    in the square `[0, k]²` is summing over the square `[0, k/p]²`
+    directly. -/
+theorem sumTo_mul_div2 (p : Nat) (hp : 0 < p) (F : Nat → Nat → Int) (k : Nat) :
+    sumTo (fun x => sumTo (fun y => if p ∣ x ∧ p ∣ y then F x y else 0) k) k
+      = sumTo (fun x' => sumTo (fun y' => F (p * x') (p * y')) (k / p)) (k / p) := by
+  have hx : sumTo (fun x => sumTo (fun y => if p ∣ x ∧ p ∣ y then F x y else 0) k) k
+      = sumTo (fun x => if p ∣ x then
+          sumTo (fun y => if p ∣ y then F (p * (x / p)) y else 0) k else 0) k := by
+    apply sumTo_congr
+    intro x _
+    by_cases h1 : p ∣ x
+    · have hxc : p * (x / p) = x := Nat.mul_div_cancel' h1
+      rw [if_pos h1]
+      apply sumTo_congr
+      intro y _
+      by_cases h2 : p ∣ y
+      · rw [if_pos (⟨h1, h2⟩ : p ∣ x ∧ p ∣ y), if_pos h2, hxc]
+      · rw [if_neg (fun hc => h2 hc.2), if_neg h2]
+    · rw [if_neg h1]
+      rw [sumTo_head_zero _ k (fun y _ => by
+        rw [if_neg (fun hc => h1 hc.1)])]
+  rw [hx, sumTo_mul_div p
+      (fun x' => sumTo (fun y => if p ∣ y then F (p * x') y else 0) k) hp k]
+  rw [sumTo_congr
+      (fun x' => sumTo (fun y => if p ∣ y then F (p * x') y else 0) k)
+      (fun x' => sumTo (fun y' => F (p * x') (p * y')) (k / p)) (k / p)
+      (fun x' _ => by
+        rw [sumTo_congr
+            (fun y => if p ∣ y then F (p * x') y else 0)
+            (fun y => if p ∣ y then F (p * x') (p * (y / p)) else 0) k
+            (fun y _ => by
+              by_cases h2 : p ∣ y
+              · rw [if_pos h2, if_pos h2]
+                have hyc : p * (y / p) = y := Nat.mul_div_cancel' h2
+                rw [hyc]
+              · rw [if_neg h2, if_neg h2]),
+          sumTo_mul_div p (fun y' => F (p * x') (p * y')) hp k])]
+
+/-- The Möbius expansion of the coprime count: it is the divisor
+    convolution Σ_{e ∣ d} μ(e)·(chars (d/e)).  The key lemma
+    Σ_{e ∣ g} μ(e) = [g = 1] absorbs the gcd-1 indicator, and what is
+    left, after two Fubini swaps, is the character count of the level
+    `d / e` — which is `(f-1)(f-2)` by `char_count_sumTo`. -/
+theorem coprimeSum_eq (d : Nat) (hd1 : 0 < d) :
+    coprimeSum d
+      = sumTo (fun e => if e ∣ d then mu e * (((d / e - 1) * (d / e - 2) : Nat) : Int) else 0) d := by
+  unfold coprimeSum
+  have hind : ∀ x y : Nat,
+      (if 0 < x ∧ x < d ∧ 0 < y ∧ y < d ∧ (x + y) % d ≠ 0
+          ∧ Nat.gcd (Nat.gcd x y) d = 1 then (1 : Int) else 0)
+        = sumTo (fun e => (if e ∣ Nat.gcd (Nat.gcd x y) d then mu e else 0)
+            * (if 0 < x ∧ x < d ∧ 0 < y ∧ y < d ∧ (x + y) % d ≠ 0 then (1 : Int) else 0)) d := by
+    intro x y
+    have hg1 : 0 < Nat.gcd (Nat.gcd x y) d := by
+      rcases Nat.eq_zero_or_pos (Nat.gcd x y) with h0 | h0
+      · rw [h0, Nat.gcd_zero_left]
+        exact hd1
+      · rcases Nat.eq_zero_or_pos (Nat.gcd (Nat.gcd x y) d) with hz | hz
+        · have hdv : Nat.gcd (Nat.gcd x y) d ∣ d := Nat.gcd_dvd_right _ _
+          rw [hz] at hdv
+          obtain ⟨c, hc⟩ := hdv
+          rw [Nat.zero_mul] at hc
+          omega
+        · exact hz
+    have hg_le : Nat.gcd (Nat.gcd x y) d ≤ d := by
+      obtain ⟨c, hc⟩ := Nat.gcd_dvd_right _ _
+      rcases Nat.eq_zero_or_pos (Nat.gcd (Nat.gcd x y) d) with h0 | h0
+      · rw [h0, Nat.zero_mul] at hc
+        omega
+      · have hc1 : 1 ≤ c := by
+          rcases Nat.eq_zero_or_pos c with h0' | h0'
+          · rw [h0', Nat.mul_zero] at hc
+            omega
+          · exact h0'
+        have h2 : Nat.gcd (Nat.gcd x y) d * 1 ≤ Nat.gcd (Nat.gcd x y) d * c :=
+          Nat.mul_le_mul_left (Nat.gcd (Nat.gcd x y) d) hc1
+        rw [Nat.mul_one] at h2
+        exact Nat.le_trans h2 (Nat.le_of_eq hc.symm)
+    have htail : sumTo (fun e => (if e ∣ Nat.gcd (Nat.gcd x y) d then mu e else 0)
+          * (if 0 < x ∧ x < d ∧ 0 < y ∧ y < d ∧ (x + y) % d ≠ 0 then (1 : Int) else 0)) d
+        = sumTo (fun e => (if e ∣ Nat.gcd (Nat.gcd x y) d then mu e else 0)
+          * (if 0 < x ∧ x < d ∧ 0 < y ∧ y < d ∧ (x + y) % d ≠ 0 then (1 : Int) else 0))
+          (Nat.gcd (Nat.gcd x y) d) := by
+      apply sumTo_tail _ d _
+      · omega
+      · intro e he
+        rw [if_neg (show ¬(e ∣ Nat.gcd (Nat.gcd x y) d) from fun hce => by
+          obtain ⟨c, hcc⟩ := id hce
+          have h1c : 1 ≤ e := by
+            rcases Nat.eq_zero_or_pos e with h0 | h0
+            · rw [h0, Nat.zero_dvd] at hce
+              omega
+            · exact h0
+          have hcz : 1 ≤ c := by
+            rcases Nat.eq_zero_or_pos c with h0 | h0
+            · rw [h0, Nat.mul_zero] at hcc
+              omega
+            · exact h0
+          have hle : e * 1 ≤ e * c := Nat.mul_le_mul_left e hcz
+          omega), Int.zero_mul]
+    rw [htail, sumTo_smul, sum_mu_divisors]
+    by_cases hA : 0 < x ∧ x < d ∧ 0 < y ∧ y < d ∧ (x + y) % d ≠ 0
+    · by_cases hB : Nat.gcd (Nat.gcd x y) d = 1
+      · rw [if_pos (⟨hA.1, hA.2.1, hA.2.2.1, hA.2.2.2.1, hA.2.2.2.2, hB⟩),
+          if_pos hA, if_pos hB]
+        omega
+      · rw [if_neg (show ¬(0 < x ∧ x < d ∧ 0 < y ∧ y < d ∧ (x + y) % d ≠ 0
+              ∧ Nat.gcd (Nat.gcd x y) d = 1) from fun hc => hB hc.2.2.2.2.2),
+          if_pos hA, if_neg hB, Int.zero_mul]
+    · rw [if_neg (show ¬(0 < x ∧ x < d ∧ 0 < y ∧ y < d ∧ (x + y) % d ≠ 0
+              ∧ Nat.gcd (Nat.gcd x y) d = 1) from fun hc => hA ⟨hc.1, hc.2.1, hc.2.2.1,
+              hc.2.2.2.1, hc.2.2.2.2.1⟩), if_neg hA, Int.mul_zero]
+  rw [sumTo_congr
+      (fun x => sumTo (fun y =>
+        if 0 < x ∧ x < d ∧ 0 < y ∧ y < d ∧ (x + y) % d ≠ 0
+          ∧ Nat.gcd (Nat.gcd x y) d = 1 then (1 : Int) else 0) d)
+      (fun x => sumTo (fun y => sumTo (fun e =>
+        (if e ∣ Nat.gcd (Nat.gcd x y) d then mu e else 0)
+          * (if 0 < x ∧ x < d ∧ 0 < y ∧ y < d ∧ (x + y) % d ≠ 0 then (1 : Int) else 0)) d) d) d
+      (fun x _ => by apply sumTo_congr; intro y _; exact hind x y)]
+  have hswap : ∀ x : Nat,
+      sumTo (fun y => sumTo (fun e =>
+        (if e ∣ Nat.gcd (Nat.gcd x y) d then mu e else 0)
+          * (if 0 < x ∧ x < d ∧ 0 < y ∧ y < d ∧ (x + y) % d ≠ 0 then (1 : Int) else 0)) d) d
+        = sumTo (fun e => sumTo (fun y =>
+        (if e ∣ Nat.gcd (Nat.gcd x y) d then mu e else 0)
+          * (if 0 < x ∧ x < d ∧ 0 < y ∧ y < d ∧ (x + y) % d ≠ 0 then (1 : Int) else 0)) d) d :=
+    fun x => sumTo_fubini_square (fun y e =>
+      (if e ∣ Nat.gcd (Nat.gcd x y) d then mu e else 0)
+        * (if 0 < x ∧ x < d ∧ 0 < y ∧ y < d ∧ (x + y) % d ≠ 0 then (1 : Int) else 0)) d
+  rw [sumTo_congr
+      (fun x => sumTo (fun y => sumTo (fun e =>
+        (if e ∣ Nat.gcd (Nat.gcd x y) d then mu e else 0)
+          * (if 0 < x ∧ x < d ∧ 0 < y ∧ y < d ∧ (x + y) % d ≠ 0 then (1 : Int) else 0)) d) d)
+      (fun x => sumTo (fun e => sumTo (fun y =>
+        (if e ∣ Nat.gcd (Nat.gcd x y) d then mu e else 0)
+          * (if 0 < x ∧ x < d ∧ 0 < y ∧ y < d ∧ (x + y) % d ≠ 0 then (1 : Int) else 0)) d) d) d
+      (fun x _ => hswap x)]
+  rw [sumTo_fubini_square (fun x e => sumTo (fun y =>
+      (if e ∣ Nat.gcd (Nat.gcd x y) d then mu e else 0)
+        * (if 0 < x ∧ x < d ∧ 0 < y ∧ y < d ∧ (x + y) % d ≠ 0 then (1 : Int) else 0)) d) d]
+  rw [sumTo_congr
+      (fun e => sumTo (fun x => sumTo (fun y =>
+        (if e ∣ Nat.gcd (Nat.gcd x y) d then mu e else 0)
+          * (if 0 < x ∧ x < d ∧ 0 < y ∧ y < d ∧ (x + y) % d ≠ 0 then (1 : Int) else 0)) d) d)
+      (fun e => mu e * sumTo (fun x => sumTo (fun y =>
+        (if e ∣ Nat.gcd (Nat.gcd x y) d then (1 : Int) else 0)
+          * (if 0 < x ∧ x < d ∧ 0 < y ∧ y < d ∧ (x + y) % d ≠ 0 then (1 : Int) else 0)) d) d) d
+      (fun e _ => by
+        rw [sumTo_smul_pre]
+        apply sumTo_congr
+        intro x _
+        rw [sumTo_smul_pre (fun y => (if e ∣ Nat.gcd (Nat.gcd x y) d then (1 : Int) else 0)
+              * (if 0 < x ∧ x < d ∧ 0 < y ∧ y < d ∧ (x + y) % d ≠ 0 then (1 : Int) else 0)) (mu e) d]
+        apply sumTo_congr
+        intro y _
+        by_cases hce : e ∣ Nat.gcd (Nat.gcd x y) d
+        · rw [if_pos hce, if_pos hce, Int.one_mul]
+        · rw [if_neg hce, if_neg hce, Int.zero_mul, Int.mul_zero])]
+
+  -- the reindexing core: for `e ∣ d` the surviving summands are the
+  -- multiples of `e`, and they reindex to the level `d / e`
+  rw [sumTo_congr
+      (fun e => mu e * sumTo (fun x => sumTo (fun y =>
+        (if e ∣ Nat.gcd (Nat.gcd x y) d then (1 : Int) else 0)
+          * (if 0 < x ∧ x < d ∧ 0 < y ∧ y < d ∧ (x + y) % d ≠ 0 then (1 : Int) else 0)) d) d)
+      (fun e => if e ∣ d then mu e * sumTo (fun x' => sumTo (fun y' =>
+        if 0 < x' ∧ x' < d / e ∧ 0 < y' ∧ y' < d / e ∧ (x' + y') % (d / e) ≠ 0
+        then (1 : Int) else 0) (d / e)) (d / e) else 0) d
+      (fun e he => by
+        by_cases hec : e ∣ d
+        · have he0 : 0 < e := by
+            rcases Nat.eq_zero_or_pos e with h0 | h0
+            · rw [h0] at hec
+              have hdz : d = 0 := Nat.eq_zero_of_zero_dvd hec
+              omega
+            · exact h0
+          rw [if_pos hec]
+          rw [sumTo_congr
+              (fun x => sumTo (fun y =>
+                (if e ∣ Nat.gcd (Nat.gcd x y) d then (1 : Int) else 0)
+                  * (if 0 < x ∧ x < d ∧ 0 < y ∧ y < d ∧ (x + y) % d ≠ 0 then (1 : Int) else 0)) d)
+              (fun x => sumTo (fun y =>
+                if e ∣ x ∧ e ∣ y then
+                  (if 0 < x ∧ x < d ∧ 0 < y ∧ y < d ∧ (x + y) % d ≠ 0 then (1 : Int) else 0)
+                else 0) d) d
+              (fun x _ => by
+                apply sumTo_congr
+                intro y _
+                by_cases h1 : e ∣ x
+                · by_cases h2 : e ∣ y
+                  · rw [if_pos (Nat.dvd_gcd (Nat.dvd_gcd h1 h2) hec),
+                      if_pos (⟨h1, h2⟩ : e ∣ x ∧ e ∣ y), Int.one_mul]
+                  · have hgy : ¬ (e ∣ Nat.gcd (Nat.gcd x y) d) := fun hc => h2
+                      (Nat.dvd_trans (Nat.dvd_trans hc (Nat.gcd_dvd_left (Nat.gcd x y) d))
+                        (Nat.gcd_dvd_right x y))
+                    rw [if_neg hgy, if_neg (fun hc : e ∣ x ∧ e ∣ y => h2 hc.2), Int.zero_mul]
+                · have hgx : ¬ (e ∣ Nat.gcd (Nat.gcd x y) d) := fun hc => h1
+                    (Nat.dvd_trans (Nat.dvd_trans hc (Nat.gcd_dvd_left (Nat.gcd x y) d))
+                      (Nat.gcd_dvd_left x y))
+                  rw [if_neg hgx, if_neg (fun hc : e ∣ x ∧ e ∣ y => h1 hc.1), Int.zero_mul])]
+          rw [sumTo_mul_div2 e he0
+            (fun x y => (if 0 < x ∧ x < d ∧ 0 < y ∧ y < d ∧ (x + y) % d ≠ 0
+              then (1 : Int) else 0)) d]
+          rw [sumTo_congr
+              (fun x' => sumTo (fun y' =>
+                (if 0 < e * x' ∧ e * x' < d ∧ 0 < e * y' ∧ e * y' < d
+                  ∧ (e * x' + e * y') % d ≠ 0 then (1 : Int) else 0)) (d / e))
+              (fun x' => sumTo (fun y' =>
+                if 0 < x' ∧ x' < d / e ∧ 0 < y' ∧ y' < d / e ∧ (x' + y') % (d / e) ≠ 0
+                then (1 : Int) else 0) (d / e)) (d / e)
+              (fun x' _ => by
+                apply sumTo_congr
+                intro y' _
+                have hmd : e * (d / e) = d := Nat.mul_div_cancel' hec
+                have h1 : 0 < e * x' ↔ 0 < x' := mul_pos_iff e x' he0
+                have h2 : e * x' < d ↔ x' < d / e := mul_lt_iff e x' d (d / e) hmd he0
+                have h3 : 0 < e * y' ↔ 0 < y' := mul_pos_iff e y' he0
+                have h4 : e * y' < d ↔ y' < d / e := mul_lt_iff e y' d (d / e) hmd he0
+                have h5 : (e * x' + e * y') % d ≠ 0 ↔ (x' + y') % (d / e) ≠ 0 := by
+                  show ¬ ((e * x' + e * y') % d = 0) ↔ ¬ ((x' + y') % (d / e) = 0)
+                  have hstep : d ∣ e * x' + e * y' ↔ e * (d / e) ∣ e * x' + e * y' := by
+                    rw [hmd]
+                  rw [← Nat.dvd_iff_mod_eq_zero (m := d) (n := e * x' + e * y'),
+                    ← Nat.dvd_iff_mod_eq_zero (m := d / e) (n := x' + y'),
+                    hstep, ← Nat.mul_add e x' y', mul_dvd_iff e (d / e) (x' + y') he0]
+                have hcond : (0 < e * x' ∧ e * x' < d ∧ 0 < e * y' ∧ e * y' < d
+                    ∧ (e * x' + e * y') % d ≠ 0) ↔ (0 < x' ∧ x' < d / e ∧ 0 < y' ∧ y' < d / e
+                    ∧ (x' + y') % (d / e) ≠ 0) :=
+                  ⟨fun H => ⟨h1.mp H.1, h2.mp H.2.1, h3.mp H.2.2.1, h4.mp H.2.2.2.1,
+                      h5.mp H.2.2.2.2⟩,
+                    fun H => ⟨h1.mpr H.1, h2.mpr H.2.1, h3.mpr H.2.2.1, h4.mpr H.2.2.2.1,
+                      h5.mpr H.2.2.2.2⟩⟩
+                by_cases H : (0 < e * x' ∧ e * x' < d ∧ 0 < e * y' ∧ e * y' < d
+                    ∧ (e * x' + e * y') % d ≠ 0)
+                · rw [if_pos H, if_pos (hcond.mp H)]
+                · rw [if_neg H, if_neg (fun hc => H (hcond.mpr hc))])]
+        · rw [if_neg hec]
+          rw [sumTo_head_zero _ d (fun x _ =>
+            sumTo_head_zero _ d (fun y _ => by
+              have hgx : ¬ (e ∣ Nat.gcd (Nat.gcd x y) d) := fun hc => hec
+                (Nat.dvd_trans hc (Nat.gcd_dvd_right (Nat.gcd x y) d))
+              rw [if_neg hgx, Int.zero_mul]))]
+          rw [Int.mul_zero])]
+  rw [sumTo_congr
+      (fun e => if e ∣ d then mu e * sumTo (fun x' => sumTo (fun y' =>
+        if 0 < x' ∧ x' < d / e ∧ 0 < y' ∧ y' < d / e ∧ (x' + y') % (d / e) ≠ 0
+        then (1 : Int) else 0) (d / e)) (d / e) else 0)
+      (fun e => if e ∣ d then mu e * (((d / e - 1) * (d / e - 2) : Nat) : Int) else 0) d
+      (fun e he => by
+        by_cases hec : e ∣ d
+        · rw [if_pos hec, char_count_sumTo (d / e), if_pos hec]
+        · rw [if_neg hec, if_neg hec])]
+
+
+/-- THE DOUBLING LAW, FOR EVERY `N`: the characters of conductor `d`
+    number exactly twice the algorithm's census value `h(d)` — the
+    bijection `(a, b) = (N/d)·(x, y)`, the Möbius expansion
+    Σ_{e ∣ g} μ(e) = [g = 1], two Fubini swaps and the triangular
+    identity 2·c(f) = (f−1)(f−2), all checked by the kernel. -/
+theorem condCount_eq_two_censusSum (N d : Nat) (hd : d ∣ N) (hN : 0 < N) :
+    condCount N d = 2 * censusSum d := by
+  have hc : ∀ f : Nat, 2 * cInt f = (((f - 1) * (f - 2) : Nat) : Int) := by
+    intro f
+    have h2 : cInt f = ((genus f : Nat) : Int) := rfl
+    have h4 : (2 : Int) = (((2 : Nat) : Nat) : Int) := rfl
+    rw [h2, h4, Int.ofNat_mul_ofNat, two_genus f]
+  have hcensus : 2 * censusSum d
+      = sumTo (fun f => if f ∣ d then mu (d / f) * (((f - 1) * (f - 2) : Nat) : Int) else 0) d := by
+    rw [Int.mul_comm 2 (censusSum d)]
+    unfold censusSum
+    rw [← sumTo_smul]
+    rw [sumTo_congr
+        (fun f => (if f ∣ d then mu (d / f) * cInt f else 0) * 2)
+        (fun f => if f ∣ d then mu (d / f) * cInt f * 2 else 0) d
+        (fun f _ => by
+          by_cases h : f ∣ d
+          · rw [if_pos h]
+            omega
+          · rw [if_neg h]
+            omega)]
+    rw [sumTo_congr
+        (fun f => if f ∣ d then mu (d / f) * cInt f * 2 else 0)
+        (fun f => if f ∣ d then mu (d / f) * (2 * cInt f) else 0) d
+        (fun f _ => by
+          by_cases h : f ∣ d
+          · rw [if_pos h, if_pos h, Int.mul_assoc, Int.mul_comm (cInt f) 2]
+          · rw [if_neg h]
+            omega)]
+    rw [sumTo_congr
+        (fun f => if f ∣ d then mu (d / f) * (2 * cInt f) else 0)
+        (fun f => if f ∣ d then mu (d / f) * (((f - 1) * (f - 2) : Nat) : Int) else 0) d
+        (fun f _ => by
+          by_cases h : f ∣ d
+          · rw [if_pos h, hc f, if_pos h]
+          · rw [if_neg h, if_neg h])]
+  rw [condCount_eq_coprime N d hd hN,
+    coprimeSum_eq d
+      (by
+        rcases Nat.eq_zero_or_pos d with h | h
+        · exact absurd (Nat.eq_zero_of_zero_dvd (h ▸ hd)) (by omega)
+        · exact h), hcensus,
+    sumTo_conv_comm mu (fun f => (((f - 1) * (f - 2) : Nat) : Int)) d]
+
+/-- A finite sum of nonnegative terms is nonnegative. -/
+theorem sumTo_nonneg (F : Nat → Int) (n : Nat) (hF : ∀ k, 0 ≤ F k) : 0 ≤ sumTo F n := by
+  induction n with
+  | zero => rw [sumTo_zero]; exact hF 0
+  | succ k ih => rw [sumTo_succ]; exact Int.add_nonneg ih (hF (k + 1))
+
+/-- The bucket count is nonnegative — a sum of `0`s and `1`s. -/
+theorem condCount_nonneg (d : Nat) : 0 ≤ condCount d d := by
+  unfold condCount
+  exact sumTo_nonneg _ d (fun a => sumTo_nonneg _ d (fun b => by
+    by_cases h : 0 < a ∧ a < d ∧ 0 < b ∧ b < d ∧ (a + b) % d ≠ 0 ∧ conductor d a b = d
+    · rw [if_pos h]; omega
+    · rw [if_neg h]; omega))
+
+/-- The census value is nonnegative: `h(d) = condCount d d / 2` and the
+    bucket is a sum of `0`s and `1`s. -/
+theorem censusSum_nonneg (d : Nat) : 0 ≤ censusSum d := by
+  rcases Nat.eq_zero_or_pos d with h0 | h0
+  · subst h0
+    unfold censusSum
+    rw [sumTo_zero, if_pos (Nat.dvd_refl 0), Nat.zero_div, mu_zero, Int.zero_mul]
+    omega
+  · have h1 : condCount d d = 2 * censusSum d :=
+      condCount_eq_two_censusSum d d (Nat.dvd_refl d) h0
+    have h2 := condCount_nonneg d
+    omega
+
+/-- The doubling law as evenness: every bucket is twice a number. -/
+theorem condCount_even (N d : Nat) (hd : d ∣ N) (hN : 0 < N) :
+    ∃ k : Nat, condCount N d = 2 * k := by
+  have h1 := condCount_eq_two_censusSum N d hd hN
+  have h2 := censusSum_nonneg d
+  exact ⟨(censusSum d).toNat, by rw [h1, Int.toNat_of_nonneg h2]⟩
+
+/- The general law on two fresh stands, checked by the kernel: the
+   prime stand `N = 7` (all characters have conductor 7) and the
+   composite stand `N = 12` (conductors 3, 4, 6, 12 — every bucket
+   doubles, the degenerate buckets 2 and 1 are empty, and the buckets
+   sum to the character count 110 = 11·10). -/
+set_option maxRecDepth 4000 in example : condCount 7 7 = 2 * (censusSum 7).toNat := by decide
+set_option maxRecDepth 4000 in example : condCount 12 3 = 2 := by decide
+set_option maxRecDepth 4000 in example : condCount 12 4 = 6 := by decide
+set_option maxRecDepth 4000 in example : condCount 12 6 = 18 := by decide
+set_option maxRecDepth 4000 in example : condCount 12 12 = 2 * (censusSum 12).toNat := by decide
+set_option maxRecDepth 4000 in example : condCount 12 2 = 0 := by decide
+set_option maxRecDepth 4000 in example :
+    condCount 12 3 + condCount 12 4 + condCount 12 6 + condCount 12 12 = 110 := by decide
+/- The coprime count at `d = 4`: six pairs, two of them — `(1,1)` and
+   `(3,3)` — fixed by the conjugate involution `(a, b) ↦ (b, a)`; the
+   factor 2 in the doubling law is the triangular identity, not orbit
+   counting. -/
+set_option maxRecDepth 4000 in example : coprimeSum 4 = 6 := by decide
+
 /- The axiom audit, for real: the flagship theorem of every section
    re-examined by `#print axioms`.  Each line prints "does not depend
    on any axioms" — the promise of the header, checked by the reader. -/
@@ -1535,6 +2178,11 @@ theorem char_count_sumTo (f : Nat) :
 #print axioms censusSum_prime
 #print axioms grand_agreement
 #print axioms protocol_30
+#print axioms condCount_eq_coprime
+#print axioms coprimeSum_eq
+#print axioms condCount_eq_two_censusSum
+#print axioms sumTo_conv_comm
+#print axioms char_count_sumTo
 
 end HodgeLaboratory
 
