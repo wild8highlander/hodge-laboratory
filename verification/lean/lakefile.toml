@@ -1,0 +1,12 @@
+name = "hodge-laboratory-bridge"
+version = "0.1.0"
+defaultTargets = ["MathlibBridge"]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "master"
+
+[[lean_exe]]
+name = "MathlibBridge"
+root = "MathlibBridge.lean"
