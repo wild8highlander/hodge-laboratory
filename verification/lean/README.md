@@ -1,65 +1,626 @@
-# LEAN 4 · HodgeLaboratory.lean — the machine layer
 
-<div align="center">
+# LEAN 4 · THE MACHINE LAYER — one kernel chapter + four upgrade panels
+### ✦ THE MACHINE CHAPTER ✦
+**5 panels · 2 739 upgrade lines on top of the 2 188-line kernel · 0 `sorry` in every proved panel · no Mathlib in any proof · no `native_decide` anywhere**
 
-<img src="../assets/avatars/avatar_lean.svg" width="110" alt="Lean kernel avatar — book-cover style emblem: THE KERNEL, Lean 4, axiom-free">
-
-### ✦ THE KERNEL CHAPTER ✦
-
-**52 theorems · 29 machine-checked examples · 16 definitions · 0 sorry**
-
-[![Lean 4](https://img.shields.io/badge/toolchain-leanprover%2Flean4%3Av4.36.0-F0C674?style=flat-square)](#2-running-the-file)
-[![axioms](https://img.shields.io/badge/axioms-0_·_empty_list-3FD16B?style=flat-square)](#3-zero-axioms--what-that-literally-means)
-[![Mathlib](https://img.shields.io/badge/Mathlib-not_imported-DE6B48?style=flat-square)](#3-zero-axioms--what-that-literally-means)
-[![native_decide](https://img.shields.io/badge/native_decide-never_used-DE6B48?style=flat-square)](#3-zero-axioms--what-that-literally-means)
-[![sorry](https://img.shields.io/badge/sorry-0_·_cannot_compile_with_holes-3FD16B?style=flat-square)](#3-zero-axioms--what-that-literally-means)
-[![lines](https://img.shields.io/badge/source-1_063_lines_·_43.8_KB-22D3EE?style=flat-square)](HodgeLaboratory.lean)
+[![Lean 4](https://img.shields.io/badge/toolchain-leanprover%2Flean4%3Av4.36.0-F0C674?style=flat-square)](#9-running-the-panels--the-roadmap)
+[![panels](https://img.shields.io/badge/panels-5_·_kernel_+_4_upgrade-22D3EE?style=flat-square)](#u1-four-remarks--four-panels--one-verdict)
+[![kernel](https://img.shields.io/badge/HodgeLaboratory.lean-52_theorems_·_29_examples-3FD16B?style=flat-square)](#part-ii--the-kernel-chapter)
+[![upgrade](https://img.shields.io/badge/upgrade_panels-geometry_·_scope_·_engine_·_bridge-E879F9?style=flat-square)](#part-i--the-2026-upgrade)
+[![Mathlib](https://img.shields.io/badge/Mathlib-not_imported_in_proofs-DE6B48?style=flat-square)](#u7-mathlibbridgelean--the-bridge-scaffold-remark-2)
+[![native_decide](https://img.shields.io/badge/native_decide-never_used-DE6B48?style=flat-square)](#u8-the-axiom-audit--the-honest-refresh)
+[![sorry](https://img.shields.io/badge/sorry-0_in_proved_panels_·_2_marked_in_bridge-3FD16B?style=flat-square)](#u7-mathlibbridgelean--the-bridge-scaffold-remark-2)
+[![axioms](https://img.shields.io/badge/axioms-≤_standard_trio_·_audited-22D3EE?style=flat-square)](#u8-the-axiom-audit--the-honest-refresh)
+[![COMMENTARY](https://img.shields.io/badge/guided_tour-COMMENTARY.md-F0C674?style=flat-square)](COMMENTARY.md)
 
 [⬆ verification/](../README.md) · [⬆ Main README](../../README.md) · [🧪 The laboratory](../../README.md#7-the-laboratory-one-file-ten-powers) · [📚 Monograph T01](../../theorems/T01_genus_fermat/) · [📚 Monograph T20](../../theorems/T20_conductor_census/)
 
-</div>
-
 ---
 
-<div align="center">
-<img src="../assets/banners/lean_kernel.svg" width="100%" alt="Lean 4 kernel banner: the proof pipeline — a theorem statement flows through the elaborator into the kernel, which fully reduces both sides; the axiom list stays empty">
-</div>
-
-> **What this chapter is.** [`HodgeLaboratory.lean`](HodgeLaboratory.lean) is the one
-> file in the repository where nothing is *claimed* — everything is either a
-> definition or a proof. Its 52 theorems establish the two structural facts behind
-> the program's headline numbers — the **genus formula** and the **conductor census
-> with its Möbius inversion** — as general statements about *every* N, and its 12
-> examples nail the concrete stand values (91, 406, 1, 6, 9, 30, 84, 276) as
-> corollaries. Every proof below is documented spoiler-by-spoiler: statement,
-> mathematical meaning, proof strategy, tactic inventory, and dependencies.
+> **What this chapter is.** `verification/lean/` is where the program stops
+> *testing* and starts *proving*. The chapter has grown from one file to a
+> five-file constellation:
+>
+> | file | role | part |
+> |:--|:--|:--|
+> | [`HodgeLaboratory.lean`](HodgeLaboratory.lean) | **the kernel chapter** — genus formula, character census, Möbius machine, `census_master`, the full stand protocol: 52 theorems · 29 examples · 0 sorry | **Part II** |
+> | [`FermatGeometry.lean`](FermatGeometry.lean) | **the geometric foundation** — P²(ℚ) as a quotient type, the Fermat curve as a subvariety, Euler's relation, smoothness, the affine chart, `h^{1,0} = g(N)` | **Part I §4** |
+> | [`HodgeScope.lean`](HodgeScope.lean) | **the conjecture boundary** — what is and is not formalized of the general Hodge conjecture; the weight-one shadow: `hodge_numbers`, the conjugation involution | **Part I §5** |
+> | [`ArithmeticEngine.lean`](ArithmeticEngine.lean) | **the enriched engine** — totient φ = μ ∗ id, Gauss's identity, and the GENERAL MöBIUS INVERSION theorem, machine-checked end-to-end | **Part I §6** |
+> | [`MathlibBridge.lean`](MathlibBridge.lean) | **the bridge scaffold** — the panel primitives ↔ Mathlib correspondences, honestly marked as under construction | **Part I §7** |
+>
+> Every claim below was re-verified for this README: each panel was compiled
+> with `lean` **v4.36.0** (exit 0), and the `#print axioms` audits quoted in
+> §8 are the actual kernel output, not paraphrase.
 
 ## 📋 Contents
 
-| § | Section | Theorems inside |
+| § | Section | What lives there |
 |:--|:---|:---|
-| **1** | [The "real proofs edition" — what changed and why](#1-the-real-proofs-edition--what-changed-and-why) | the upgrade story |
-| **2** | [Running the file](#2-running-the-file) | toolchain, commands, timing |
-| **3** | [Zero axioms — what that literally means](#3-zero-axioms--what-that-literally-means) | the kernel contract |
-| **4** | [The map — proof architecture](#4-the-map--proof-architecture) | the dependency graph |
-| **5** | [§A — the genus of the Fermat curve](#5-a--the-genus-of-the-fermat-curve) | 6 theorems + 4 examples |
-| **6** | [§B — the character census](#6-b--the-character-census) | 6 theorems |
-| **7** | [§C — the Möbius machine](#7-c--the-möbius-machine) | 28 theorems + 8 examples |
-| 7.1 | [C1 · trial division](#71--c1--least-prime-factor-by-trial-division) | 3 |
-| 7.2 | [C2 · the least prime factor](#72--c2--the-least-prime-factor-lpf) | 2 |
-| 7.3 | [C3 · the Möbius function](#73--c3--the-möbius-function) | 5 |
-| 7.4 | [C4 · μ at products](#74--c4--lpf-under-multiplication-and-the-μ-recursion) | 3 |
-| 7.5 | [C5 · finite sums](#75--c5--the-finite-sum-calculus-sumto) | 7 |
-| 7.6 | [C6 · the key lemma](#76--c6--the-key-lemma-sum_mu_divisors) | 1 (+ its inner lemmas) |
-| 7.7 | [C7 · the master identity](#77--c7--the-master-identity-census_master) | 7 + 8 examples |
-| **8** | [The corollary examples — every stand value](#8-the-corollary-examples--every-stand-value) | the 12 `example`s |
-| **9** | [Tactic inventory](#9-tactic-inventory) | what the file uses, and why |
-| **10** | [FAQ](#10-faq) | seven kernel-level questions |
+| **I** | [**PART I — the 2026 upgrade**](#part-i--the-2026-upgrade) | four panels, four supervisory remarks |
+| U1 | [Four remarks, four panels, one verdict](#u1-four-remarks--four-panels--one-verdict) | the story + the verification matrix |
+| U2 | [The map — how the five files lean on each other](#u2-the-map--how-the-five-files-lean-on-each-other) | the architecture graph |
+| U3 | [The gallery](#u3-the-gallery) | 2 GIFs + 7 charts, all data-driven |
+| U4 | [FermatGeometry.lean — the geometric foundation](#u4-fermatgeometrylean--the-geometric-foundation-remark-1) | remark 1 · 847 lines |
+| U5 | [HodgeScope.lean — the conjecture boundary](#u5-hodgescopelean--the-conjecture-boundary-remark-3) | remark 3 · 414 lines |
+| U6 | [ArithmeticEngine.lean — the enriched engine](#u6-arithmeticenginelean--the-enriched-engine-remark-4) | remark 4 · 1 328 lines · the flagship proof |
+| U7 | [MathlibBridge.lean — the bridge scaffold](#u7-mathlibbridgelean--the-bridge-scaffold-remark-2) | remark 2 · the lake scaffold |
+| U8 | [The axiom audit — the honest refresh](#u8-the-axiom-audit--the-honest-refresh) | every `#print axioms`, line by line |
+| U9 | [Running the panels + the roadmap](#u9-running-the-panels--the-roadmap) | commands, timing, next steps |
+| U10 | [Part I FAQ](#u10-part-i-faq) | the five honest questions |
+| **II** | [**PART II — the kernel chapter**](#part-ii--the-kernel-chapter) | `HodgeLaboratory.lean`, spoiler by spoiler |
+| 1 | [The "real proofs edition"](#1-the-real-proofs-edition--what-changed-and-why) | the upgrade story |
+| 2 | [Running the file](#2-running-the-file) | toolchain, commands, timing |
+| 3 | [Zero axioms — what that literally means](#3-zero-axioms--what-that-literally-means) | the kernel contract (+ the audit refresh note) |
+| 4 | [The map — proof architecture](#4-the-map--proof-architecture) | the dependency graph |
+| 5 | [§A — the genus of the Fermat curve](#5-a--the-genus-of-the-fermat-curve) | 6 theorems + 4 examples |
+| 6 | [§B — the character census](#6-b--the-character-census) | 6 theorems |
+| 7 | [§C — the Möbius machine](#7-c--the-möbius-machine) | 28 theorems + 8 examples |
+| 8 | [The corollary examples](#8-the-corollary-examples--every-stand-value) | every stand value |
+| 9 | [Tactic inventory](#9-tactic-inventory) | what the file uses, and why |
+| 10 | [FAQ](#10-faq) | seven kernel-level questions |
 
-<sup>Count check: 6 + 6 + 28 + 12 = **52 theorems**; 4 + 8 + 17 = **29 examples**; 16
-`def`s — the numbers in the badges are exact.</sup>
+A second reading companion — [`COMMENTARY.md`](COMMENTARY.md) — walks each
+file section by section in prose: what to look at, why each trick is there,
+what breaks if you touch it.
+
+<div align="center">
 
 ---
+
+# PART I · THE 2026 UPGRADE
+### four panels · four supervisory remarks · four machine-checked answers
+
+</div>
+
+## U1. Four remarks, four panels, one verdict
+
+The supervision of the Lean panel raised four points. Each became a
+self-contained, import-free panel that compiles alone — and each answers
+its remark with *theorems*, not with prose:
+
+| # | the remark | the answer | the headline theorem |
+|:--|:---|:---|:---|
+| 1 | "no geometric foundation — the genus is only arithmetic, the Fermat curve is not formalized" | [`FermatGeometry.lean`](FermatGeometry.lean) | `h10_eq_genus : (holList N).length = genus N` — the geometric genus |
+| 2 | "isolated from Mathlib — no imports, no bridge" | [`MathlibBridge.lean`](MathlibBridge.lean) + the lake scaffold | `isPrime_iff_natPrime` (proved) + 2 honestly-marked skeletons |
+| 3 | "the connection to the Hodge conjecture is not explicit" | [`HodgeScope.lean`](HodgeScope.lean) | `hodge_numbers : h^{{1,0}} = h^{{0,1}} = g(N)` + the six-component scope table |
+| 4 | "the arithmetic engine is limited — needs φ, Gauss, Möbius inversion" | [`ArithmeticEngine.lean`](ArithmeticEngine.lean) | `moebius_inversion` — the general inversion, machine-checked end-to-end |
+
+**The verification matrix** (all numbers below are this repository's own
+compile runs on `leanprover/lean4:v4.36.0`):
+
+| file | compiles | exit | `sorry` | `native_decide` | imports | axioms of the flagships |
+|:--|:--|:--|:--|:--|:--|:---|
+| `HodgeLaboratory.lean` (2 188 lines) | ✓ | 0 | 0 | none | none | ≤ `[propext, Classical.choice, Quot.sound]` — `protocol_30` at `[propext]` |
+| `FermatGeometry.lean` (847 lines) | ✓ | 0 | 0 | none | none | trio; `h10_eq_genus` at `[propext, Quot.sound]` |
+| `HodgeScope.lean` (414 lines) | ✓ | 0 | 0 | none | none | `[propext, Quot.sound]` — the lightest |
+| `ArithmeticEngine.lean` (1 328 lines) | ✓ | 0 | 0 | none | none | trio (`phi_eq_coprime` lighter) |
+| `MathlibBridge.lean` (150 lines) | scaffold | — | 2, **marked** | none | `Mathlib.*` | n/a until built in the lake env |
+
+> **Why "compiles" is the verdict.** A Lean file that compiles proves its
+> theorems: every proof term was checked by the kernel against the
+> statement. A `sorry` would also compile (with a warning + `sorryAx` in
+> the axiom list) — which is why every proved panel above has *zero* of
+> them and the one file that has them says so in its title, its header and
+> this table.
+
+## U2. The map — how the five files lean on each other
+
+<div align="center">
+
+```mermaid
+flowchart TB
+    subgraph K["HodgeLaboratory.lean — the kernel chapter (Part II)"]
+        direction TB
+        KA["§A genus tower<br/>genus_eq_tri · two_genus"]
+        KB["§B character census<br/>chars_length · chars_eq_two_genus"]
+        KC["§C Möbius machine<br/>sum_mu_divisors · census_master"]
+        KG["§G/§H stand protocol<br/>grand_agreement · protocol_30"]
+        KA --> KB --> KG
+        KC --> KG
+    end
+    subgraph U["the 2026 upgrade panels (Part I)"]
+        direction TB
+        F["FermatGeometry.lean<br/>P²(ℚ) · Fermat curve · smoothness<br/>h10_eq_genus = g(N)"]
+        S["HodgeScope.lean<br/>hodge_numbers · σ-involution<br/>the six-component scope table"]
+        E["ArithmeticEngine.lean<br/>φ = μ ∗ id · gauss<br/>moebius_inversion"]
+        B["MathlibBridge.lean<br/>IsPrime ↔ Nat.Prime<br/>lpf ↔ Nat.minFac · mu ↔ moebius<br/>(lake scaffold)"]
+    end
+    M["Mathlib<br/>(external, optional)"]
+    F -- "h^{1,0} = g(N):<br/>the geometric twin of §A" --> KA
+    S -- "the (p,q)-census reading<br/>of §B's characters" --> KB
+    E -- "general inversion ⊃<br/>the census_master recipe" --> KC
+    B -.-> K
+    B -.-> E
+    M -.-> B
+```
+
+</div>
+
+The dependency discipline is the same in every arrow: the panels **repeat
+the base machinery they need** instead of importing it. Each panel is a
+one-file unit that compiles alone in one command — the duplication of §A/§C
+fragments across files is the *price* of the "one tarball, one hash" trust
+base, paid on purpose (see [U10 Q1](#u10-part-i-faq)).
+
+## U3. The gallery
+
+Every figure below is **data-driven**: each number plotted was computed in
+Python by exactly the same arithmetic the Lean panels prove — μ by trial
+division, h(d) by the inversion formula, φ by the coprime census — and the
+stand values (1 · 6 · 9 · 30 · 84 · 276, 91, 406, …) all passed the same
+assertions the kernel certifies. Sources: [`scripts/`](../../) of the
+repository, palette of the folder's asset system.
+
+<div align="center">
+
+**the Möbius machine, alive**
+
+<img src="assets/mu_scatter.png" width="92%" alt="Stem plot of mu(k) for k = 1..120: gold +1, violet -1, gray 0">
+
+<img src="assets/mertens_walk.gif" width="92%" alt="Animated Mertens walk M(n) = sum of mu(k), n up to 200, between the ±sqrt(n) bounds">
+
+<img src="assets/fubini_triangle.png" width="92%" alt="The divisor triangle of the inversion: gold +mu cells, violet -mu cells, cyan diagonal; row sums h(d) on the right">
+
+**the census, climbing to the genus**
+
+<img src="assets/census_staircase.gif" width="92%" alt="Animated conductor census: bars h(d) appear one by one, the running sum lands exactly on the genus 91 and 406">
+
+**the identities the panels prove**
+
+<img src="assets/genus_ladder.png" width="92%" alt="The ladder of genera g(N) with the four stands 3, 15, 91, 406 starred">
+
+<img src="assets/gauss_bars.png" width="92%" alt="Gauss identity bars: sum of phi over divisors of 12 and 30 equals 12 and 30">
+
+<img src="assets/phi_ratio.png" width="92%" alt="phi(n)/n scatter with the stands 10, 12, 15 starred">
+
+**the Hodge shadow**
+
+<img src="assets/hodge_census.png" width="70%" alt="The character square of X_15: 91 gold holomorphic, 91 violet antiholomorphic characters, 14 forbidden partners on the anti-diagonal, the conjugation arrow">
+
+**the flagship proof as a pipeline**
+
+<img src="assets/inversion_flow.png" width="92%" alt="moebius_inversion as a four-box pipeline: reindex, expand+Fubini, collapse columns, survivor">
+
+</div>
+
+---
+
+## U4. FermatGeometry.lean — the geometric foundation (remark 1)
+
+> **The panel in one sentence:** the genus is no longer only the arithmetic
+> identity (N−1)(N−2)/2 — the panel builds P²(ℚ) as a real quotient type,
+> puts the Fermat curve X^N + Y^N = Z^N inside it, proves Euler's relation
+> and smoothness, identifies the affine chart, and *counts the holomorphic
+> differentials*: the same integer g(N) emerges as `h^{1,0}` of an actual
+> curve.
+
+### the pipeline
+
+<div align="center">
+
+```mermaid
+flowchart LR
+    G0["§G0<br/>the ℚ toolkit<br/>~25 lemmas"] --> G1["§G1<br/>P²(ℚ) = Quotient<br/>Pt3 · Homo · Setoid"]
+    G1 --> G2["§G2<br/>fermatF · homogeneity<br/>FermatCurve as image"]
+    G2 --> G3["§G3<br/>euler_identity<br/>X·F_X+Y·F_Y+Z·F_Z = N·F"]
+    G3 --> G4["§G4<br/>partials vanish only<br/>at the origin → smooth"]
+    G2 --> G5["§G5<br/>the chart Z≠0<br/>embed + inverse"]
+    G5 --> G6["§G6<br/>holList counted<br/>h10_eq_genus"]
+    G4 --> G6
+```
+
+</div>
+
+### the definition inventory
+
+| def | statement | why it exists |
+|:---|:---|:---|
+| `Pt3` / `Pt3.nonzero` | a rational triple / "at least one coordinate ≠ 0" | the raw material of P²(ℚ) |
+| `Homo t t'` | `t' = c·t` for some `c ≠ 0` | projective equivalence, as a relation |
+| `instProjSetoid` · `P2` | the `Setoid` instance · `Quotient instProjSetoid` | P²(ℚ) *as a quotient type*, not a notation |
+| `P2mk` + `P2mk_eq_of_homo` + `homo_of_P2mk_eq` | the constructor + the two well-definedness tickets | the ONLY door through which projective equality is ever touched |
+| `fermatF` · `InFermatCurve` · `FermatCurve` | the homogeneous polynomial · the zero locus · its image under the quotient map | the curve, defined so that `fermatF_homo` (homogeneity) makes it well-defined |
+| `dfx / dfy / dfz` · `IsSingularRep` | the three partials · "all three vanish at the representative" | the singularity test; `isSingularRep_homo` makes it projective |
+| `InChartZ` · `chartEmbed` · `chartInverse` | the chart Z ≠ 0 · the embedding into it · its explicit inverse | the bridge to the affine picture x^N + y^N = 1 |
+| `tri` · `genus` · `holList` | the triangular number · the genus · the holomorphic indices | §G6's census, the geometric twin of the main panel §A/§B |
+
+### the flagships
+
+<details>
+<summary><b>⭐ <code>theorem fermat_curve_nonempty : FermatCurve N ≠ ⊥</code> — the curve exists</b></summary>
+
+| | |
+|:---|:---|
+| **meaning** | `[1 : 0 : 1]` satisfies X^N = Z^N for every N, so the zero locus is never empty — the panel speaks about something, not nothing |
+| **strategy** | exhibit the witness: `pt101_nonzero` (the triple is nonzero), `fermatF 15 ⟨1,0,1⟩` reduces to `1^N + 0^N − 1^N = 0` by the ℚ-toolkit of §G0 |
+
+</details>
+
+<details>
+<summary><b>🧱 <code>theorem euler_identity (N) (t) : X·F_X + Y·F_Y + Z·F_Z = N·F</code></b></summary>
+
+| | |
+|:---|:---|
+| **meaning** | Euler's homogeneity relation — the identity every classical smoothness proof of a plane curve leans on |
+| **strategy** | compute term-by-term (`euler_term` is the computational core): each summand X·∂F/∂X unfolds to N·X^N by `qpow_succ'`-style rewiring; `omega`-free, pure `Rat` algebra |
+| **the subtlety** | the Z-partial carries the sign −N·Z^{N−1} (the curve is X^N + Y^N − Z^N = 0), and the identity needs it exactly so — the panel never "hides" the sign inside a lemma |
+
+</details>
+
+<details>
+<summary><b>⭐ <code>theorem smooth_fermat / no_singular_points</code> — N ≥ 2 ⇒ the curve is smooth over ℚ</b></summary>
+
+| | |
+|:---|:---|
+| **meaning** | the classical smoothness of the Fermat curve, machine-proved: the partials N·X^{N−1}, N·Y^{N−1}, −N·Z^{N−1} have no common zero on the curve |
+| **strategy** | suppose all three vanish; over ℚ and N ≥ 2 this forces X = Y = Z = 0 (`qpow_eq_zero` from §G0) — but the zero triple is not a projective point (`Pt3.nonzero` fails). The homogeneity of the partials (`dfx_homo` etc.) upgrades "no singular *representative*" to "no singular *point*" |
+| **why it matters** | smoothness is what makes the degree formula g = (N−1)(N−2)/2 *the* genus — this theorem is the license behind the arithmetic of the whole chapter |
+
+</details>
+
+<details>
+<summary><b>🧱 <code>theorem chart_surjective / chartEmbed_injective</code> — the chart is a bijection</b></summary>
+
+| | |
+|:---|:---|
+| **meaning** | the projective curve and the affine curve x^N + y^N = 1 carry exactly the same points: `chartEmbed` maps [x : y : 1] ↦ (x, y), and `chartInverse` brings every point with Z ≠ 0 back |
+| **strategy** | both directions are explicit: injectivity by cancelling the third coordinate (`qmul_left_cancel`), surjectivity by exhibiting `chartInverse` and proving the two round-trips (`chartInverse_homo`, `chartInverse_embed`) |
+
+</details>
+
+<details>
+<summary><b>🏆 <code>theorem h10_eq_genus (N) : (holList N).length = genus N</code> — the geometric genus</b></summary>
+
+| | |
+|:---|:---|
+| **meaning** | the number of holomorphic differentials ω_{a,b} (1 ≤ a, b, a+b ≤ N−1) equals (N−1)(N−2)/2 — for **every** N. The arithmetic genus of Part II §A is hereby *the* geometric genus |
+| **strategy** | `holList` is a list comprehension over rows; `holList_length` counts it by the staircase (`tri (N−1)` — verbatim the §A machinery), and `genus_eq_tri` closes |
+| **axioms** | `[propext, Quot.sound]` — the lightest of the geometry flagships (no `Rat` inverses needed past the counting) |
+| **the stand values** | `(holList 15).length = 91` as a `rfl`-corollary — the kernel counts the actual 91 pairs |
+
+</details>
+
+<div align="center">
+<img src="assets/genus_ladder.png" width="88%" alt="The ladder of genera with the four stands starred">
+<p><sub>the ladder the panel certifies: the starred stands are exactly the <code>example</code> corollaries at the bottom of the file</sub></p>
+</div>
+
+---
+
+## U5. HodgeScope.lean — the conjecture boundary (remark 3)
+
+> **The panel in one sentence:** once and explicitly — what is formalized
+> and what is not — and then the genuinely Hodge-theoretic content that
+> *is* expressible in Lean 4 core: the (p, q)-decomposition of the
+> character census and the conjugation symmetry between the two halves.
+
+### the scope decision (remark 3, answered head-on)
+
+| # | component of the general Hodge conjecture | status in this folder |
+|:--|:--|:--|
+| 1 | Weil cohomology H\*(X, ℚ) of smooth projective varieties | **not formalized** — needs ℝ/ℂ; ℂ itself is a Mathlib build-out |
+| 2 | Hodge decomposition H^k ≅ ⊕ H^{p,q} + conjugation acting by H^{p,q} ↔ H^{q,p} | **arithmetic shadow PROVED** (§H2–H3): `hodge_numbers` + the σ-involution |
+| 3 | Chow groups + intersection theory | **not formalized** |
+| 4 | the cycle class map | **not formalized** |
+| 5 | Hodge classes | **not formalized** (the weight-1 shadow of §H2–H3 is the closest formal object) |
+| 6 | the conjectural statement itself | **not formalized** — trivial for curves, but needs 1–5 to even be stated |
+
+The decision to work at the *small-degree, arithmetic* level follows the
+Fermat-fourfolds Lean formalisation programme: prove the shadow that the
+available foundation can carry, and document the boundary honestly instead
+of pretending it away.
+
+### the proved content
+
+| theorem | statement | what it certifies |
+|:---|:---|:---|
+| `holList_length` | `(holList N).length = tri (N−1)` | the holomorphic half has exactly g(N) characters — the staircase, again |
+| `h10_eq_genus` | `(holList N).length = genus N` | h^{1,0} = g(N), the geometric genus (shared with FermatGeometry §G6) |
+| `antiholList_length` | the σ-image has the same length | h^{0,1} = g(N) |
+| `hol_antihol_disjoint` | no character is in both halves | the decomposition is a decomposition |
+| `conj_involutive` · `conj_injective` | σ(a,b) = (N−a, N−b) is an involution | complex conjugation, as explicit pair algebra |
+| `conj_maps_hol_to_antihol` · `conj_maps_antihol_to_hol` | σ exchanges the halves | the H^{1,0} ↔ H^{0,1} symmetry of the decomposition |
+| ⭐ `hodge_numbers` | `h^{1,0} = h^{0,1} = g(N)` and `h^{1,0} + h^{0,1} = 2·g(N) = (N−1)(N−2)` | the weight-one Hodge numbers of X_N, as theorems about every N |
+| `hodgeType` · `hodge_type_weight` · the two `iff`s | every census character carries a type (p, q) ∈ {(1,0), (0,1)} with p+q = 1 | the census IS the Hodge decomposition at weight one |
+
+<div align="center">
+<img src="assets/hodge_census.png" width="62%" alt="The character square of X_15: two mirrored triangles of 91 characters, the anti-diagonal forbidden">
+<p><sub>X₁₅'s census square: 91 gold (holomorphic) + 91 violet (antiholomorphic) characters, mirrored by σ across the anti-diagonal of 14 forbidden partners — <code>hodge_numbers</code> proves both counts are 91</sub></p>
+</div>
+
+> **Reading the shadow correctly.** This is *not* the Hodge decomposition
+> theorem for cohomology — there is no ℂ, no sheaf cohomology, no Hodge
+> classes in the file. It is the combinatorial skeleton that the weight-one
+> decomposition rests on for the Fermat curve: characters of μ_N × μ_N,
+> split by the sign of a+b relative to N, the two halves exchanged by
+> conjugation. The full six-component conjecture stays out of scope *by
+> documented decision* — see the table above and the file header.
+
+---
+
+## U6. ArithmeticEngine.lean — the enriched engine (remark 4)
+
+> **The panel in one sentence:** the μ-machine of the kernel chapter —
+> primality, lpf, μ, the `sumTo` calculus, the key lemma — completed by the
+> classical enrichment: φ = μ ∗ id, GAUSS'S IDENTITY, and the GENERAL
+> MÖBIUS INVERSION theorem, machine-checked end-to-end with no new axioms
+> beyond the standard trio.
+
+### the one recipe behind every hard theorem
+
+`census_master` (Part II), `gauss` (§E1) and `moebius_inversion` (§E2) are
+proved by the **same three moves** — one technique, three theorems:
+
+<div align="center">
+<img src="assets/inversion_flow.png" width="94%" alt="The four-step pipeline: reindex, expand + Fubini, collapse columns, survivor">
+</div>
+
+1. **reindex** by the complement divisor (`sumTo_conv_comm`) — put μ where
+   the collapse will need it;
+2. **expand + transpose** — each row becomes an inner sum over e ∣ d, and
+   the divisor triangle is turned over by Fubini (`sumTo_fubini`), with the
+   guard-redundancy lemma `ite_guard_le` making the transpose lossless;
+3. **collapse the columns** by the key lemma Σ_{d ∣ k} μ(d) = [k = 1]
+   (`sum_mu_divisors`) — every column dies except the diagonal;
+4. **read off the survivor** (`sumTo_single`) — only e = n remains.
+
+### the flagship: `moebius_inversion`
+
+```lean
+theorem moebius_inversion (f g : Nat → Int)
+    (w : ∀ m, sumTo (fun d => if d ∣ m then f d else 0) m = g m)
+    (n : Nat) (wn : 0 < n) :
+    sumTo (fun d => if d ∣ n then mu d * g (n / d) else 0) n = f n
+```
+
+| | |
+|:---|:---|
+| **meaning** | if `g` is the divisor sum of `f` for *every* m, then `f` is the μ-weighted divisor sum of `g` — the classical inversion pair, as one theorem about all pairs (f, g) |
+| **status** | **fully machine-checked** — no sorry, no native_decide; the proof is ~140 lines of explicit rewriting built on the §C machine |
+| **the instance** | `census_master` of the kernel chapter is this theorem specialized to the census pair; `coprime_expansion` is it applied to φ |
+| **the one subtlety** | every `ite` condition is *pinned* with an explicit `show` term — `if_neg (show ¬(d ∣ n ∧ e ∣ d) from fun hc => …)` — so the kernel never guesses a decidable instance; the guard lemma `ite_guard_le` absorbs the Fubini transpose's `e ≤ d` guard pointwise |
+| **axioms** | `[propext, Classical.choice, Quot.sound]` — the standard trio (see §8) |
+
+<details>
+<summary><b>the proof, move by move (spoiler)</b></summary>
+
+| step | what happens | the lemmas |
+|:--|:---|:---|
+| 0 | the μ-weighted sum is reindexed by the complement divisor: Σ_{d∣n} μ(d)·g(n/d) → Σ_{d∣n} μ(n/d)·g(d) | `sumTo_conv_comm` |
+| 1 | each g(d) expands into its divisor sum; rows become double sums | `w d`, `sumTo_smul_pre`, `sumTo_congr`, `sumTo_head_zero` |
+| 2 | the triangle is transposed by Fubini; the transposed guard `e ≤ d` is shown redundant pointwise | `sumTo_fubini`, `ite_guard_le` |
+| 3 | each column e collapses: Σ_{d} μ(n/d)·[e ∣ d] = [e ∣ n]·[n/e = 1] | `sumTo_conv_comm` again + `sumTo_tail` + `sum_mu_divisors` |
+| 4 | the only surviving term is e = n (n/e = 1 ⇒ e = n) | `sumTo_single`, `Nat.mul_div_cancel'`, `Nat.div_self` |
+
+</details>
+
+### the rest of the enrichment
+
+| theorem | statement | notes |
+|:---|:---|:---|
+| `phiSum` (def) | φ(n) = Σ_{e ∣ n} μ(e)·(n/e) — the Möbius convolution μ ∗ id | the totient defined *from* the engine, not hardcoded |
+| ⭐ `gauss` | Σ_{d ∣ n} φ(d) = n — for every n | the three moves again; `decide`-checked at n = 12, 30 |
+| `phi_eq_coprime` | φ(n) = Σ_{e ∣ n} μ(e)·(n/e) = the coprime census | ties φ to the main panel's §H coprimality counts |
+| `coprime_expansion` | Σ_{d ∣ n} μ(d)·(n/d) = φ(n) | the general inversion applied to φ — one theorem, two readings |
+| `mertens` (def) | M(n) = Σ_{k ≤ n} μ(k) | defined companion; no estimates claimed (and see the GIF — the √n bound is *empirical*, the file proves nothing about it) |
+| `dvd_div_iff` · `dvd_div_dvd` | divisibility reduction across a quotient by a common factor | the two micro-lemmas E2 needs to pin its column algebra |
+| `sumTo_fubini_square` · `sumTo_conv_comm` | square Fubini · convolution commutativity | the two structural lemmas Part 1 adds to the calculus |
+
+**the stand values** (all `decide`-checked corollaries — the kernel computes
+them from the definitions): φ(10) = 4 · φ(12) = 4 · φ(15) = 8 ·
+Σ_{d∣12} φ(d) = 12 · Σ_{d∣30} φ(d) = 30 · M(10) = M(15) = −1.
+
+<div align="center">
+<img src="assets/gauss_bars.png" width="88%" alt="Gauss identity at n = 12 and n = 30: the phi bars sum exactly to n">
+<p><sub>GAUSS'S IDENTITY at the two stands — the gold dashed line is n; the bars are φ(d) over the divisors</sub></p>
+</div>
+
+---
+
+## U7. MathlibBridge.lean — the bridge scaffold (remark 2)
+
+> **The panel in one sentence:** the zero-import panels are a trust-base
+> decision, not a wall — this file is the Mathlib-facing surface where the
+> hand-rolled primitives are *connected* to their Mathlib namesakes, with
+> the under-construction parts marked as such.
+
+### the bridge table
+
+| panel primitive | Mathlib counterpart | status |
+|:---|:---|:---|
+| `IsPrime p` | `Nat.Prime p` | ✅ **proved** — `isPrime_iff_natPrime`, a two-line definitional unfolding |
+| `lpf n` (fuel trial division) | `Nat.minFac n` | 🚧 skeleton — both are the least prime factor; the two minimality arguments antisymmetrize (complete inside the scaffold) |
+| `mu n` (fuel recursion on lpf) | `ArithmeticFunction.moebius n` | 🚧 skeleton — the induction runs on the shared factorization structure |
+| `sumTo f n` | `∑ d ∈ Finset.range (n+1), f d` | roadmap — a transport lemma, mechanical once the scaffold builds |
+| `censusSum` / `phiSum` | `ArithmeticFunction` convolution evaluation | roadmap — the payoff of the two entries above |
+
+### the honest status
+
+| property | value |
+|:---|:---|
+| compiles inside the zero-import trust base? | **no, by design** — it `import`s Mathlib |
+| `sorry` count | **2**, each marked in the docstring, the header and the title line |
+| does anything depend on it? | **no** — no panel cites the bridge; it is a consumer-facing surface |
+| build | `lake update && lake exe cache get && lake build` inside `lean/` (scaffold: `lakefile.toml` + pinned `lean-toolchain`) |
+
+> **Why the sorries are visible on purpose.** A bridge that pretended to be
+> proved would be worse than a bridge that admits it is under construction:
+> `sorry` compiles with a warning and puts `sorryAx` into the axiom list,
+> so a false "bridge complete" claim could not hide. The scaffold pins the
+> toolchain (`leanprover/lean4:v4.36.0`) and recommends pinning the Mathlib
+> revision too — master moves; a verification project should not.
+
+### what completing the bridge buys
+
+- the census machinery becomes a theorem about Mathlib's
+  `ArithmeticFunction` convolution tower — restatable in Mathlib's
+  divisor-sum language and cross-checkable against Mathlib's own μ lemmas;
+- `lpf_eq_minFac_of_ge_two` is a *semantic identity between two independent
+  implementations* of the same classical algorithm — exactly the kind of
+  agreement this repository exists to document;
+- downstream users can `import` the panels' results through standard names
+  without leaving the Mathlib ecosystem.
+
+---
+
+## U8. The axiom audit — the honest refresh
+
+Every proved panel ends with `#print axioms` commands; the outputs below are
+the **actual kernel output** on `leanprover/lean4:v4.36.0` for the current
+files. The classical trio `[propext, Classical.choice, Quot.sound]` is the
+standard foundation set of Lean 4 core: `propext` (extensionality of
+propositions), `Classical.choice`, `Quot.sound` (quotient types). On this
+toolchain it enters through the `rw` tactic's motive machinery and the core
+`Rat`/`Int` library — not through any choice of the panel's authors.
+
+| theorem | panel | axioms |
+|:---|:--|:---|
+| `protocol_30` | kernel | `[propext]` |
+| `genus_eq_tri` | kernel | `[propext, Quot.sound]` |
+| `chars_length` · `census_master` · `grand_agreement` | kernel | `[propext, Classical.choice, Quot.sound]` |
+| `fermat_curve_nonempty` · `euler_identity` · `no_singular_points` · `chart_surjective` | FermatGeometry | `[propext, Classical.choice, Quot.sound]` |
+| `h10_eq_genus` | FermatGeometry | `[propext, Quot.sound]` |
+| `hodge_numbers` · `conj_involutive` · `conj_maps_hol_to_antihol` · `conj_maps_antihol_to_hol` · `hol_antihol_disjoint` | HodgeScope | `[propext, Quot.sound]` |
+| `gauss` · `moebius_inversion` · `coprime_expansion` | ArithmeticEngine | `[propext, Classical.choice, Quot.sound]` |
+| `phi_eq_coprime` | ArithmeticEngine | `[propext, Quot.sound]` |
+
+What the audit certifies, and what it does not:
+
+| claim | status |
+|:---|:---|
+| no `sorryAx` anywhere in the proved panels | ✅ — a `sorry` would appear in the list and fail the audit |
+| no `native_decide` anywhere | ✅ — the compiled-oracle axiom never enters |
+| nothing beyond the standard foundation trio | ✅ — every row of the table is a subset of the trio |
+| zero axioms (the empty list) | ❌ no longer claimed for the `rw`-heavy flagships — the earlier empty-list claim was true of its toolchain and is kept in Part II as history; the current honest statement is "≤ the standard trio, subset verified per theorem" |
+
+Reproduce any row: open the panel, run `lean FermatGeometry.lean`, and read
+the audit block at the bottom — or append
+`#print axioms HodgeLaboratory.Geometry.h10_eq_genus` to a copy.
+
+---
+
+## U9. Running the panels + the roadmap
+
+```bash
+# one-time: the toolchain (no Mathlib, no lake project — nothing else)
+curl -sSfL https://elan.lean-lang.org/elan-init.sh | sh -s -- -y
+elan default leanprover/lean4:v4.36.0
+
+# each panel: elaboration IS the verification (silence is success)
+lean FermatGeometry.lean   && echo "geometry ✓"
+lean HodgeScope.lean       && echo "scope    ✓"
+lean ArithmeticEngine.lean && echo "engine   ✓"
+lean HodgeLaboratory.lean  && echo "kernel   ✓"
+
+# optional: the Mathlib bridge scaffold (multi-gigabyte fetch)
+lake update && lake exe cache get && lake build
+```
+
+| property | value |
+|:--|:---|
+| toolchain | `leanprover/lean4:v4.36.0` — pin it with `elan default` |
+| imports in the proved panels | **none** — Lean 4 core alone |
+| build system | not needed for the panels: `lean file.lean` is the whole pipeline |
+| wall time | ≈ 10–40 s per panel cold (the kernel *computes* μ on concrete numbers during elaboration) |
+| output | silence is success — errors carry file:line |
+
+**The roadmap** (what the next supervision round could ask for, and what is
+already prepared for it):
+
+| next step | where it starts | difficulty |
+|:---|:---|:---|
+| complete the two bridge skeletons inside the lake scaffold | `MathlibBridge.lean` | mechanical, needs the Mathlib build |
+| transport `sumTo` to `Finset.sum` (the third bridge row) | `MathlibBridge.lean` roadmap table | easy after the scaffold |
+| the conductor refinement of the Hodge census (h_d × the (p,q) split) | glue panel: `HodgeScope.lean` × kernel §G | medium — needs `condCount` duplicated into the scope panel |
+| mod-p cross-checks of the census arithmetic | new panel on the §C machine | medium |
+| weight-two shadows (H² of the Fermat *surfaces*) | beyond Lean 4 core's comfort zone — Mathlib territory | hard, deliberately deferred |
+
+---
+
+## U10. Part I FAQ
+
+<details>
+<summary><b>Q1. Why do the panels <em>duplicate</em> §A/§C machinery instead of importing it?</b></summary>
+
+The panels are import-free one-file units **by design**. One command —
+`lean FermatGeometry.lean` — must suffice, with no lake project, no path
+setup, no dependency fetch; the trust base stays "Lean 4 core, v4.36.0 —
+one tarball, one hash". An `import` line between the panels would force a
+lake project and an olean build chain, i.e. two more artifacts to trust and
+pin. The duplication costs ~600 lines repeated across files and is paid
+deliberately; the Mathlib-facing surface for people who dislike the
+duplication is exactly `MathlibBridge.lean`.
+
+</details>
+
+<details>
+<summary><b>Q2. Why does <code>Classical.choice</code> appear in the audit when Part II claims zero axioms?</b></summary>
+
+Part II's empty-list claim documents the panel at its earlier toolchain and
+proof style; see the audit-refresh note in Part II §3 and the full table in
+§8. Short version: on v4.36.0 the `rw` tactic's motive machinery and the
+core `Rat`/`Int` library pull the trio. The *load-bearing* claims never
+changed: no `sorryAx`, no `native_decide`, nothing outside the standard
+foundation set — and several flagships (`protocol_30`, `h10_eq_genus`,
+`hodge_numbers`, `phi_eq_coprime`) remain strictly lighter.
+
+</details>
+
+<details>
+<summary><b>Q3. Why are the bridge's <code>sorry</code> skeletons acceptable here when the panels forbid them?</b></summary>
+
+Because the panels' contract is "compiles ⇒ proved", and the bridge is not
+inside that contract: it declares itself a draft scaffold in its title
+line, its header, and the README table. The two `sorry`s are visible
+markers of work to complete inside the Mathlib environment — the exact
+opposite of a hidden hole: `sorryAx` appears in any `#print axioms` of the
+completed theorems until the skeletons are gone.
+
+</details>
+
+<details>
+<summary><b>Q4. Can I add a new stand, say N = 60, to the upgrade panels?</b></summary>
+
+Two lines, as in the kernel chapter:
+
+```lean
+example : phiSum 60 = 16 := by decide
+example : sumTo (fun d => if d ∣ 60 then phiSum d else 0) 60 = 60 := by decide
+```
+
+The theorems are already quantified over every N — `gauss`, `moebius_inversion`,
+`hodge_numbers`, `h10_eq_genus` all hold for all N; stands are corollaries,
+never assumptions.
+
+</details>
+
+<details>
+<summary><b>Q5. Where is the guided tour?</b></summary>
+
+[`COMMENTARY.md`](COMMENTARY.md) — a prose commentary that walks each file
+section by section: what to read first, why each trick is there (fuel,
+pinned `ite`s, the two well-definedness tickets, the three-move recipe),
+what breaks if you touch what, and exercises for the reader.
+
+</details>
+
+
+<div align="center">
+
+---
+
+# PART II · THE KERNEL CHAPTER
+### `HodgeLaboratory.lean` — spoiler by spoiler: 52 theorems · 29 examples
+
+</div>
+
+> Everything below is the theorem-by-theorem walkthrough of the one-file
+> kernel chapter `HodgeLaboratory.lean` — the file the four upgrade panels
+> of Part I are built *around*. Its §A/§B/§C towers are the base layer the
+> upgrade panels extend: FermatGeometry.lean gives §A its geometry,
+> HodgeScope.lean gives §B its Hodge reading, ArithmeticEngine.lean lifts
+> §C's μ-machine into a general inversion theorem.
 
 ## 1. The "real proofs edition" — what changed and why
 
@@ -150,6 +711,17 @@ Run it on the three flagships — `genus_eq_tri`, `chars_length`, `census_master
 and each comes back with an **empty** axiom list. That is the machine-layer
 contract: the theorems hold in bare dependent type theory, with no extensionality
 principle, no choice, and no quotient soundness.
+
+> **A note from the 2026.2 upgrade (the axiom audit refresh).** The audit is
+> version-sensitive: on the *current* toolchain (v4.36.0) and the *current*
+> file, the `rw` tactic's motive machinery and the core `Rat`/`Int` library
+> pull the standard classical trio into the arithmetic flagships as well —
+> `#print axioms census_master` now reports `[propext, Classical.choice,
+> Quot.sound]`, and the file itself carries the audit at its bottom (13
+> `#print axioms` commands, including `protocol_30`, which stays at
+> `[propext]` alone). What never changed: no `sorryAx`, no `native_decide`,
+> nothing beyond the standard foundation set. Part I §8 documents the full
+> per-panel audit, refreshed line by line on this exact toolchain.
 
 <details>
 <summary><b>Why "no axioms" is stronger than "compiles" (for the non-Lean reader)</b></summary>

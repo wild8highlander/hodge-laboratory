@@ -1,3 +1,12 @@
+# The lake scaffold for MathlibBridge.lean (the Mathlib-facing surface).
+#
+# NOTE FOR A PRODUCTION PIN:
+#   `rev = "master"` tracks Mathlib master, which moves continuously.
+#   For a verification project, replace it with a concrete commit hash
+#   compatible with the pinned toolchain (leanprover/lean4:v4.36.0),
+#   e.g. the Mathlib master commit from the day you pin. Then:
+#     lake update && lake exe cache get && lake build
+#   The cache download avoids compiling Mathlib from source.
 name = "hodge-laboratory-bridge"
 version = "0.1.0"
 defaultTargets = ["MathlibBridge"]

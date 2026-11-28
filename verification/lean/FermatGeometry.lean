@@ -36,6 +36,91 @@
   ═══════════════════════════════════════════════════════════════════
 -/
 
+/-
+  ═══════════════════════════════════════════════════════════════════
+  READING MAP — how this panel is organized
+  ═══════════════════════════════════════════════════════════════════
+
+    §G0  Elementary ℚ-field lemmas (~25 theorems).  The toolkit the
+         geometry needs before it can start: powers of nonzero
+         rationals are nonzero, the two cancellations, quotient
+         algebra, casts from Nat.  Nothing deeper than inverse
+         manipulation; everything is `rw` + `omega` scale.  Deliberately
+         boring — consult on demand.
+    §G1  The projective plane P²(ℚ) as a genuine quotient type.
+         `Pt3` (a rational triple) → `Pt3.nonzero` → `Homo` (the
+         scaling equivalence `t' = c·t`, c ≠ 0) → `homo_refl /
+         homo_symm / homo_trans` → `instProjSetoid` →
+         `P2 := Quotient instProjSetoid` → `P2mk` (the constructor) →
+         the two well-definedness tickets `P2mk_eq_of_homo` and
+         `homo_of_P2mk_eq`, which are the ONLY way projective equality
+         is ever manipulated downstream.
+    §G2  The Fermat curve as a subvariety of P²(ℚ): `fermatF` (the
+         homogeneous polynomial X^N + Y^N − Z^N), its homogeneity
+         `fermatF_homo`, the zero-locus predicates `InFermatCurve` /
+         `FermatCurve` (the image under the quotient map), the
+         membership rewrite `mk_inFermatCurve_iff`, and the curve
+         being inhabited: `fermat_curve_nonempty` ([1 : 0 : 1] lies on
+         X^N = Z^N for every N).
+    §G3  Euler's homogeneity relation X·F_X + Y·F_Y + Z·F_Z = N·F
+         (`euler_identity`) — the one-line identity that powers the
+         smoothness proof; `euler_term` is its computational core.
+    §G4  Smoothness.  The partials `dfx/dfy/dfz` = N·X^{N−1},
+         N·Y^{N−1}, −N·Z^{N−1} are themselves homogeneous, so
+         "being a singular representative" is projectively meaningful
+         (`isSingularRep_homo`); the three vanish simultaneously only
+         at the origin (`singular_rep_origin`), which is NOT a
+         projective point — hence `smooth_fermat` and
+         `no_singular_points`: for N ≥ 2 the curve has no singularities
+         over ℚ.
+    §G5  The affine chart Z ≠ 0.  `InChartZ` / `AffineFermatCurve`,
+         the embedding `chartEmbed` ([x : y : 1] ↦ (x, y)) with its
+         two one-way theorems (`chartEmbed_mem`,
+         `chartEmbed_injective`) and the explicit inverse `chartInverse`
+         (`chartInverse_homo`, `chartInverse_embed`,
+         `chart_surjective`): the projective curve and the affine curve
+         x^N + y^N = 1 carry exactly the same points.
+    §G6  The genus, geometrically.  The holomorphic differential
+         indices (a, b) with 1 ≤ a, b, a + b ≤ N−1 (`holList`), counted
+         row-by-row (`holList_length` : length = tri (N−1)), and the
+         headline `h10_eq_genus : (holList N).length = genus N` — the
+         geometric genus certified by the character method, with the
+         stand values (91 · 406 · 15 · 3) as `rfl`-corollaries.
+
+  SUGGESTED READING ORDER: §G1 → §G2 → §G3 → §G4 → §G5 → §G6.
+
+  CROSS-PANEL CONNECTIONS
+    · `h10_eq_genus` (§G6) is the geometric twin of the main panel's
+      `chars_length` and `censusTotalNat_eq`: the same integer g(N) is
+      (i) the dimension of the space of holomorphic differentials,
+      (ii) half the character census of H¹(X_N), (iii) the sum of the
+      conductor census — one number, three independent machine proofs.
+    · HodgeScope.lean builds its (p, q)-decomposition and the
+      conjugation involution directly on this panel's census viewpoint.
+    · ArithmeticEngine.lean is deliberately geometry-free: it feeds
+      every panel with μ, φ, finite sums and the inversion theorem.
+    · MathlibBridge.lean will restate §G0's toolkit in Mathlib names
+      once the bridge scaffold is built inside a lake environment.
+
+  PROOF-STYLE NOTES
+    · No `import`, no Mathlib, no `native_decide`, no `sorry` — the
+      trust base stays "Lean 4 core, v4.36.0 — one tarball, one hash".
+    · The panel works over `Rat`, where subtraction and division are
+      honest; no truncated `Nat` arithmetic ever touches geometry.
+    · Quotient-type discipline: every statement about `P2` is proved
+      on representatives and transported; the two well-definedness
+      lemmas of §G1 are the only tickets, and homogeneity of `fermatF`
+      (§G2) is what makes the curve itself well-defined.
+    · Axiom status on v4.36.0 (printed by the `#print axioms` block at
+      the end of this file): the geometry flagships carry
+      `[propext, Classical.choice, Quot.sound]` — the standard trio
+      inherited from core `Rat` and the `rw` motive machinery; the
+      arithmetic flagship `h10_eq_genus` stays lighter at
+      `[propext, Quot.sound]`.  Nothing beyond the trio, never
+      `sorryAx`.
+  ═══════════════════════════════════════════════════════════════════
+-/
+
 namespace HodgeLaboratory.Geometry
 
 /- ═══ G0. Elementary ℚ-field lemmas derived from Lean core  ═══

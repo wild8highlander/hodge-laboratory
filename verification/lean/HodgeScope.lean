@@ -72,6 +72,80 @@
   ═══════════════════════════════════════════════════════════════════
 -/
 
+/-
+  ═══════════════════════════════════════════════════════════════════
+  READING MAP — how this panel is organized
+  ═══════════════════════════════════════════════════════════════════
+
+    §H0  The triangular machinery (verbatim from the main panel §A):
+         `tri`, the staircase lemmas, `tri_spec`, `genus`,
+         `genus_eq_tri`.  Duplicated on purpose — the panels are
+         import-free one-file units, and each must compile alone.
+    §H1  The character census and its holomorphic half.  `holList` is
+         the list of pairs (a, b) with 1 ≤ a, b and a + b ≤ N−1 —
+         exactly the holomorphic differential indices of
+         FermatGeometry.lean §G6, viewed as a census population.
+         `holList_mem_iff` is the membership contract, and
+         `holList_length` counts the population row-by-row: the
+         staircase again, `(holList N).length = tri (N−1)`.
+    §H2  The antiholomorphic half and the Hodge numbers.
+         `antiholList` is the σ-image of `holList` under complex
+         conjugation σ(a, b) = (N−a, N−b); the involution facts
+         (`conj_involutive`, `conj_injective`), the disjointness of
+         the two summands (`hol_antihol_disjoint`), the two transport
+         lemmas (`conj_maps_hol_to_antihol`,
+         `conj_maps_antihol_to_hol`) — and the headline
+         `hodge_numbers : h^{1,0} = h^{0,1} = g(N)` with
+         h^{1,0} + h^{0,1} = (N−1)(N−2) = 2·g(N).
+    §H3  The Hodge type of a character.  `hodgeType` assigns (p, q) ∈
+         {(1,0), (0,1)} to every census character; `hodge_type_weight`
+         certifies the total weight is 1; `hodge_type_hol_iff` /
+         `hodge_type_antihol_iff` identify the two types with the two
+         halves of §H2.  The stand example N = 15 pins
+         91 + 91 = 182 = (14)(13).
+
+  SUGGESTED READING ORDER: §H0 → §H1 → §H2 → §H3 (about 340 lines).
+
+  WHAT THIS PANEL IS FOR (remark 3 of the supervision, answered)
+    The general Hodge conjecture has six ingredients — Weil cohomology,
+    the Hodge decomposition, Chow groups, the cycle class map, Hodge
+    classes, and the conjectural statement itself.  This panel states
+    once and explicitly (see the status table in the file header) that
+    components 1 and 3–6 are NOT formalized here, and that component 2
+    IS — at the only level expressible in Lean 4 core: the weight-one
+    arithmetic shadow.  The Fermat curve is the friendliest possible
+    host for that shadow: its H¹ decomposes into characters, the
+    characters split into two conjugate halves of equal size g(N), and
+    the split is PROVED, not asserted.
+
+  CROSS-PANEL CONNECTIONS
+    · §H0/§H1 restate the genus tower of the main panel (§A) and of
+      FermatGeometry.lean (§G6) so the Hodge numbers can be defined
+      without imports.
+    · `hodge_numbers` is the weight-one companion of
+      `h10_eq_genus`: FermatGeometry counts the holomorphic
+      differentials; this panel adds the antiholomorphic half and the
+      symmetry between them.
+    · The conductor census of the main panel (§G/§H there, the h_d
+      tables) refines THIS census by conductor; the two counts agree
+      by `grand_agreement` of the main panel.
+    · ArithmeticEngine.lean supplies the μ-machinery that the census
+      refinements run on.
+
+  PROOF-STYLE NOTES
+    · Everything is `Nat`-level list combinatorics: `range'`, `filter`,
+      `map`, `flatMap`, counted by induction — the same discipline as
+      the main panel's §B.
+    · The conjugation involution is handled by explicit pair algebra
+      (`omega` on a + b and N − b) rather than by any group theory:
+      σ is its own inverse and that is all the proof ever needs.
+    · Axiom status on v4.36.0 (printed at the end of this file):
+      `hodge_numbers` and the symmetry lemmas carry
+      `[propext, Quot.sound]` only — the lightest possible footing for
+      a Hodge-theoretic statement.
+  ═══════════════════════════════════════════════════════════════════
+-/
+
 namespace HodgeLaboratory.HodgeScope
 
 /- ═══ H0. The triangular machinery (verbatim from the main panel §A,

@@ -31,6 +31,116 @@
   ═══════════════════════════════════════════════════════════════════
 -/
 
+/-
+  ═══════════════════════════════════════════════════════════════════
+  READING MAP — how this panel is organized
+  ═══════════════════════════════════════════════════════════════════
+
+  PART 0 — the Möbius machine (verbatim from the main panel §C1–C6)
+
+    §C1  Trial division with fuel: `IsPrime`, `lpfF`, the two loop
+         lemmas (`div_ge_two`, `le_of_mul_self_le`) and the full
+         specification `lpfF_spec` (divides · is ≥ 2 · is minimal).
+    §C2  The public least prime factor `lpf := lpfF n n 2`, its spec,
+         and primality of the answer (`lpf_isPrime`).
+    §C3  The Möbius function with fuel (`muF`/`mu`), the fuel-independence
+         lemma `muF_fuel` and the recursion equation `mu_eq`.
+    §C4  `lpf` under multiplication: `lpf_eq_of_min`, the μ-recursion at
+         p·e (`mu_mul_prime`), coprime cancellation (`dvd_of_coprime`).
+    §C5  The finite-sum calculus `sumTo` (a fold over `List.range`):
+         zero/succ/add/neg/congr/tail and the reindexing lemma
+         `sumTo_mul_div` — "a sum over multiples of p is a sum over
+         quotients".
+    §C6  THE KEY LEMMA `sum_mu_divisors`: Σ_{d ∣ k} μ(d) = [k = 1] —
+         proved locally at the least prime factor (no induction on k,
+         no multiplicativity of μ): the A-part (divisors coprime to p)
+         reindexes to divisors of k/p, the B-part (multiples of p) is
+         its exact negative, the total is 0.
+    §C6+ the extension calculus used by Part 1: `sumTo_head_zero`,
+         `sumTo_smul(_pre)`, `sumTo_last`, `sumTo_single`,
+         `sumTo_fubini(_square)`, and the convolution commutativity
+         `sumTo_conv_comm`.
+
+  PART 1 — the enrichment (new in this panel)
+
+    §E1  Euler's totient as the Möbius convolution φ = μ ∗ id
+         (`phiSum`), the guard lemma `ite_mul_distr`, the two
+         divisibility reductions across a quotient (`dvd_div_iff`,
+         `dvd_div_dvd`), and GAUSS'S IDENTITY
+         `gauss : Σ_{d ∣ n} φ(d) = n` — proved by the three moves:
+         expand, Fubini-transpose, collapse columns by the key lemma.
+    §E2  THE GENERAL MÖBIUS INVERSION `moebius_inversion`: if
+         g(m) = Σ_{d ∣ m} f(d) for every m, then
+         Σ_{d ∣ n} μ(d)·g(n/d) = f(n) for every n ≥ 1 — the abstract
+         form of which the census master identity of the main panel is
+         an instance.  Four moves: reindex by the complement divisor
+         (`sumTo_conv_comm`), expand + Fubini (`sumTo_fubini`) with the
+         guard-redundancy lemma `ite_guard_le`, collapse columns by
+         `sum_mu_divisors`, and read off the single survivor
+         (`sumTo_single`).  `f` lives in `Nat → Int`; the hypothesis
+         `0 < n` is the convention that arithmetic functions live on
+         the positive integers (at n = 0 the μ-weighted sum degenerates
+         since μ(0) = 0).
+    §E3  The totient as the coprime census (`phi_eq_coprime`), the
+         Mertens function as a defined companion (`mertens`), the
+         corollary `coprime_expansion` (the general inversion applied
+         to φ), and the stand values as `decide`-corollaries:
+         φ(10) = 4, φ(12) = 4, φ(15) = 8, Σ_{d∣12} φ(d) = 12,
+         Σ_{d∣30} φ(d) = 30, M(10) = M(15) = −1.
+
+  SUGGESTED READING ORDER: §C1 → §C6 (the machine), then §E1 → §E2 →
+  §E3 (the enrichment).  §C5 is the grammar both parts speak.
+
+  WHY THE DUPLICATION (remark 2 of the supervision, answered)
+    The panels are import-free one-file units BY DESIGN: the trust
+    base stays "Lean 4 core, v4.36.0 — one tarball, one hash", and any
+    panel can be compiled alone in one command with no project
+    scaffolding.  The cost — Part 0 repeats ~600 lines of the main
+    panel — is deliberate and is the price of the contract.  The
+    Mathlib-facing surface for downstream users is provided separately
+    (MathlibBridge.lean + the lake scaffold), so the isolation never
+    becomes an obstacle for Mathlib users.
+
+  THE ONE RECIPE OF PART 1 (worth reading twice)
+    Every nontrivial theorem of Part 1 — `gauss`, `moebius_inversion`,
+    and in the main panel `census_master` — is proved by the SAME
+    three moves:
+      ① expand each row into an inner sum (after the convolution-
+         commutativity reindexing that puts μ where it is needed);
+      ② transpose the divisor triangle (`sumTo_fubini`);
+      ③ collapse every column by the key lemma
+         Σ_{d ∣ k} μ(d) = [k = 1] and read off the diagonal.
+    One technique, three theorems, zero new ideas to trust.
+
+  CROSS-PANEL CONNECTIONS
+    · `census_master` (main panel) is `moebius_inversion` specialized
+      to f = c, g = c-the-divisor-sum: the general theorem here
+      subsumes the master identity's proof pattern.
+    · `phi_eq_coprime` ties φ to the coprimality census of the main
+      panel (§H: condCount N d = 2·censusSum d).
+    · HodgeScope.lean and FermatGeometry.lean consume the census the
+      μ-machine feeds; MathlibBridge.lean will restate C1–C6 in
+      Mathlib names (`Nat.Prime`, `Nat.minFac`, `ArithmeticFunction`)
+      inside the lake scaffold.
+
+  PROOF-STYLE NOTES
+    · No `import`, no Mathlib, no `native_decide`, no `sorry`; case
+      analysis only on `Decidable` props.
+    · `ite` conditions are PINNED with explicit `show` terms
+      (`if_neg (show ¬(d ∣ n ∧ e ∣ d) from fun hc => ...)`) so the
+      kernel never has to guess which decidable instance is meant —
+      the single most reused trick of the panel.
+    · μ lives in `Int` (the sign flip is the essence of inversion);
+      the transport back to `Nat` happens only where nonnegativity is
+      proved.
+    · Axiom status on v4.36.0 (printed at the end of this file):
+      `gauss`, `moebius_inversion`, `phi_eq_coprime`,
+      `coprime_expansion` carry `[propext, Classical.choice,
+      Quot.sound]` — the standard trio pulled in by the `rw` motive
+      machinery of the toolchain; no `sorryAx`, nothing else.
+  ═══════════════════════════════════════════════════════════════════
+-/
+
 namespace HodgeLaboratory.Arithmetic
 
 /- ═══ C1. Least prime factor by trial division  ═══

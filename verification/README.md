@@ -10,7 +10,7 @@
 
 [![Stacks](https://img.shields.io/badge/stacks-6_·_independent-22D3EE?style=flat-square)](#4-the-six-stacks)
 [![Identity set](https://img.shields.io/badge/identity_set-40%2B_exacts-3FD16B?style=flat-square)](#2-the-identity-set--the-complete-catalog)
-[![Lean 4](https://img.shields.io/badge/Lean_4-v4.36.0_·_axiom--free-F0C674?style=flat-square)](lean/README.md)
+[![Lean 4](https://img.shields.io/badge/Lean_4-v4.36.0_·_5_panels_·_0_sorry-F0C674?style=flat-square)](lean/README.md)
 [![C](https://img.shields.io/badge/C-38_checks-22D3EE?style=flat-square)](c/README.md)
 [![Rust](https://img.shields.io/badge/Rust-32_checks_·_i128-DE6B48?style=flat-square)](rust/README.md)
 [![Fortran](https://img.shields.io/badge/Fortran-24_checks_·_int64-8FA3CF?style=flat-square)](fortran/README.md)
@@ -505,7 +505,13 @@ closes the loop inside Python via `--check-baseline`.
 | path | size | lines | role |
 |:--|:--|:--|:---|
 | [`README.md`](README.md) | this file | — | the folder's front door |
-| [`lean/HodgeLaboratory.lean`](lean/HodgeLaboratory.lean) | 66.0 KB | 1 540 | machine layer: 52 theorems, 29 examples, 0 sorry (§G + §H, real Lean 4.36.0 compile) |
+| [`lean/HodgeLaboratory.lean`](lean/HodgeLaboratory.lean) | 95.0 KB | 2 188 | machine layer: 52 theorems, 29 examples, 0 sorry (§G + §H, real Lean 4.36.0 compile) |
+| [`lean/FermatGeometry.lean`](lean/FermatGeometry.lean) | 31.9 KB | 847 | upgrade panel 1 — the geometric foundation: P²(ℚ) as a quotient type, the Fermat curve, Euler's relation, smoothness, `h10_eq_genus` |
+| [`lean/HodgeScope.lean`](lean/HodgeScope.lean) | 16.5 KB | 414 | upgrade panel 3 — the Hodge conjecture boundary: the six-component scope table, `hodge_numbers`, the conjugation involution |
+| [`lean/ArithmeticEngine.lean`](lean/ArithmeticEngine.lean) | 51.8 KB | 1 328 | upgrade panel 4 — the enriched engine: φ = μ ∗ id, Gauss's identity, the general Möbius inversion, machine-checked |
+| [`lean/MathlibBridge.lean`](lean/MathlibBridge.lean) | 7.3 KB | 150 | upgrade panel 2 — the Mathlib bridge scaffold (`IsPrime ↔ Nat.Prime`, `lpf ↔ Nat.minFac`, `mu ↔ moebius`) + `lakefile.toml` |
+| [`lean/COMMENTARY.md`](lean/COMMENTARY.md) | — | — | the guided tour: each file section by section, the three tricks, exercises |
+| [`lean/assets/`](lean/README.md#u3-the-gallery) | — | — | the Lean gallery: 2 GIFs + 7 charts, all data-driven (μ walk, Mertens, census staircase, Hodge square, …) |
 | [`c/verify_hodge.c`](c/verify_hodge.c) | 8.0 KB | 215 | integer panel + exact K3 rank (fraction RREF) |
 | [`rust/verify_hodge.rs`](rust/verify_hodge.rs) | 7.9 KB | 237 | integer panel, safe i128, atomic counters |
 | [`fortran/verify_hodge.f90`](fortran/verify_hodge.f90) | 6.4 KB | 167 | integer panel, strict int64 |
@@ -582,6 +588,23 @@ theorem chars_length  (N : Nat) : (chars N).length = (N-1) * (N-2)   -- the cens
 theorem census_master (N : Nat) : censusTotal N = cInt N      -- Σ h_d = c(N), ∀ N
 example : censusTotalNat 30 = 406 := by rw [censusTotalNat_eq]; rfl   -- corollary
 ```
+
+> **The 2026.2 upgrade — four panels, four supervisory remarks.** The
+> supervision of the Lean panel raised four points; each became a
+> self-contained, import-free panel that compiles alone on the same
+> toolchain, each answering its remark with theorems, not prose:
+>
+> | remark | panel | headline theorem |
+> |:--|:--|:--|
+> | 1 · no geometric foundation | [`lean/FermatGeometry.lean`](lean/FermatGeometry.lean) | `h10_eq_genus : (holList N).length = genus N` — P²(ℚ), the Fermat curve, smoothness |
+> | 2 · isolated from Mathlib | [`lean/MathlibBridge.lean`](lean/MathlibBridge.lean) + lake scaffold | `isPrime_iff_natPrime` (proved) + 2 honestly-marked skeletons |
+> | 3 · Hodge-conjecture scope unclear | [`lean/HodgeScope.lean`](lean/HodgeScope.lean) | `hodge_numbers : h^{1,0} = h^{0,1} = g(N)` + the six-component scope table |
+> | 4 · limited arithmetic engine | [`lean/ArithmeticEngine.lean`](lean/ArithmeticEngine.lean) | `moebius_inversion` — the general Möbius inversion, machine-checked end-to-end |
+>
+> Every panel compiles with exit 0 on `leanprover/lean4:v4.36.0` (0 `sorry`
+> in all proved panels; the bridge's 2 skeletons are marked in its title,
+> header and table). Full story, deep dives, gallery and the per-theorem
+> axiom audit: **[lean/README.md, Part I](lean/README.md#part-i--the-2026-upgrade)**.
 
 ### 4.2 🔵 C — the exact rank specialist
 
@@ -848,9 +871,10 @@ converged at ≈ 1e-7).
 ## 6. The machine layer — Lean 4
 
 The Lean panel is where the folder stops *testing* and starts *proving*. The full
-theorem-by-theorem walkthrough — 52 theorems and 29 examples, each in its own spoiler; compiled with Lean 4.36.0 (0 errors); the §G capstone closes the file with `grand_agreement` and `protocol_30` — the whole verification protocol wired into single statements — and an `#print axioms` audit that prints an empty list
+theorem-by-theorem walkthrough — 52 theorems and 29 examples, each in its own spoiler; compiled with Lean 4.36.0 (0 errors); the §G capstone closes the file with `grand_agreement` and `protocol_30` — the whole verification protocol wired into single statements — and an `#print axioms` audit (now ≤ the standard foundation trio, subset verified per theorem — see the [audit refresh](lean/README.md#u8-the-axiom-audit--the-honest-refresh))
 with statement, proof strategy and tactic inventory — lives in the
-**[Lean README](lean/README.md)**. Here: the map.
+**[Lean README](lean/README.md)**. Here: the map, and below it the four
+upgrade panels the 2026 supervision asked for.
 
 <div align="center">
 
@@ -885,14 +909,15 @@ flowchart TB
 
 | property of the Lean panel | value |
 |:---|:---|
-| theorems | **40** |
-| machine-checked examples (`decide` / `rfl` corollaries) | **12** |
-| definitions (genus, tri, chars, lpfF, lpf, muF, mu, sumTo, censusSum, …) | **13** |
-| axioms | **0** — `#print axioms` reports an empty list |
+| theorems | **52** |
+| machine-checked examples (`decide` / `rfl` corollaries) | **29** |
+| definitions (genus, tri, chars, lpfF, lpf, muF, mu, sumTo, censusSum, …) | **16** |
+| axioms | **≤ the standard trio** — `[propext, Classical.choice, Quot.sound]`, subset audited per theorem; `protocol_30` stays at `[propext]` alone |
 | Mathlib imports | **none** (Lean 4 core only, `leanprover/lean4:v4.36.0`) |
 | `native_decide` | **none** — everything is kernel-checked |
 | `sorry` | **0** — the file cannot compile with a hole |
-| source | 1 063 lines · 43.8 KB |
+| source | 2 188 lines · 95.0 KB |
+| upgrade panels | **4 more files, 2 739 lines total** — geometry · scope · engine · bridge (see §6.1) |
 
 The crown jewel is `census_master`: for **every** N, the sum of the census values
 over all divisors of N equals the genus number c(N). Its proof is a genuine piece of
@@ -900,6 +925,43 @@ mathematics — a Fubini swap over the divisor triangle, a reindexing lemma for 
 over multiples, coprime cancellation, and the classical key lemma on the μ-sum over
 divisors — all formalized with fuel-based structural recursion so the kernel can
 *compute* μ on concrete numbers without ever calling `native_decide`.
+
+### 6.1 The 2026.2 upgrade — the four panels
+
+The machine layer is no longer one file. Four panels answer the four
+supervisory remarks; each is import-free, compiles alone in one command,
+and carries its `#print axioms` audit at the bottom.
+
+<div align="center">
+
+```mermaid
+flowchart LR
+    K["HodgeLaboratory.lean<br/>the kernel chapter<br/>52 thm · 29 ex · 0 sorry"]
+    F["FermatGeometry.lean<br/>P²(ℚ) · Fermat curve<br/>smoothness · h^{1,0} = g(N)"]
+    S["HodgeScope.lean<br/>hodge_numbers · σ-involution<br/>the scope table"]
+    E["ArithmeticEngine.lean<br/>φ = μ ∗ id · gauss<br/>moebius_inversion"]
+    B["MathlibBridge.lean<br/>IsPrime ↔ Nat.Prime<br/>lpf ↔ Nat.minFac<br/>(lake scaffold)"]
+    F --> K
+    S --> K
+    E --> K
+    B -.-> K
+    B -.-> E
+```
+
+</div>
+
+| panel | remark | lines | exit | `sorry` | headline |
+|:--|:--|:--|:--|:--|:---|
+| [`FermatGeometry.lean`](lean/FermatGeometry.lean) | 1 · geometric foundation | 847 | 0 | 0 | `h10_eq_genus : (holList N).length = genus N` — the genus of an *actual curve*, smoothness and all |
+| [`MathlibBridge.lean`](lean/MathlibBridge.lean) | 2 · Mathlib isolation | 150 | scaffold | 2, marked | the bridge table `IsPrime ↔ Nat.Prime`, `lpf ↔ Nat.minFac`, `mu ↔ moebius` |
+| [`HodgeScope.lean`](lean/HodgeScope.lean) | 3 · conjecture scope | 414 | 0 | 0 | `hodge_numbers : h^{1,0} = h^{0,1} = g(N)` — the weight-one Hodge shadow |
+| [`ArithmeticEngine.lean`](lean/ArithmeticEngine.lean) | 4 · arithmetic engine | 1 328 | 0 | 0 | `moebius_inversion` — the general inversion theorem, the census identity subsumed |
+
+Deep dives, the gallery (the Mertens GIF, the census staircase GIF, the
+Hodge square, the inversion pipeline), the per-theorem axiom audit and the
+roadmap: **[lean/README.md, Part I](lean/README.md#part-i--the-2026-upgrade)**.
+A prose guided tour of all five files:
+**[lean/COMMENTARY.md](lean/COMMENTARY.md)**.
 
 ---
 
@@ -1033,7 +1095,7 @@ ever aborts on first failure — it runs the whole panel and reports the full da
 | Stack | integer layer | analytic layer | machine layer | checks | exit contract |
 |:--|:---|:---|:---|:--|:--|
 | **Python 3** ([`laboratory.py`](../laboratory.py)) | ✅ `int` · `Fraction` | ✅ mpmath 35–70 dps | — | V1–V9 protocol | 0 / 1 / 2 |
-| **Lean 4** ([`lean/`](lean/README.md)) | ✅ *proved* (induction, not literals) | — | ✅ kernel, 0 axioms | 40 thm + 12 ex | 0 / 1 |
+| **Lean 4** ([`lean/`](lean/README.md)) | ✅ *proved* (induction, not literals) | — | ✅ kernel, audited axioms | 52 thm + 29 ex · + 4 upgrade panels | 0 / 1 |
 | **Julia** ([`julia/`](julia/README.md)) | ✅ `Int64` | ✅ BigFloat 240-bit | — | 14 | 0 / 1 |
 | **Fortran** ([`fortran/`](fortran/README.md)) | ✅ `integer(int64)` | — | — | 24 | 0 / 1 |
 | **C** ([`c/`](c/README.md)) | ✅ `long long` + `Frac` | — | — | 38 | 0 / 1 |
@@ -1059,6 +1121,7 @@ hand. The two flagship charts live in §2 (census) and §2.5 (Arf); two more:
 | [the precision ladder](assets/charts/precision_ladder.png) | `assets/charts/precision_ladder.png` | thresholds vs achievements (§5) |
 | [census chart](assets/charts/census_conductors.png) | `assets/charts/census_conductors.png` | both h_d tables with genus levels (§2.2) |
 | [Arf chart](assets/charts/arf_counts.png) | `assets/charts/arf_counts.png` | even/odd theta-characteristics, g = 1…4 (§2.5) |
+| [the Lean gallery](lean/README.md#u3-the-gallery) | `lean/assets/*.gif` · `*.png` | the μ stem chart, the animated Mertens walk, the census staircase GIF, the Hodge character square, the inversion pipeline — 2 GIFs + 7 charts, all data-driven (§6.1) |
 
 <div align="center">
 <img src="assets/gifs/verification_run.gif" width="88%" alt="Animated GIF: six stacks — Python, Lean 4, Julia, Fortran, C, Rust — run side by side, their progress bars fill at different speeds, each row lands on a green PASS, and the run ends with ALL STACKS AGREE · exit code 0">
@@ -1075,8 +1138,11 @@ hand. The two flagship charts live in §2 (census) and §2.5 (Arf); two more:
 # ① the reference stack (the laboratory itself)
 python3 laboratory.py --run all
 
-# ② the machine layer
+# ② the machine layer — the kernel chapter + the four upgrade panels
 lean verification/lean/HodgeLaboratory.lean
+lean verification/lean/FermatGeometry.lean   && echo "geometry ✓"
+lean verification/lean/HodgeScope.lean       && echo "scope ✓"
+lean verification/lean/ArithmeticEngine.lean && echo "engine ✓"
 
 # ③ the analytic layer
 julia verification/julia/verify_hodge.jl
@@ -1292,6 +1358,7 @@ the best kind of bug report.
 | v1.3 | 2026-11 | Lean 4 panel joins as the sixth stack (first edition: `native_decide` spot-checks) |
 | **v2.0** | **2026-11** | **the "real proofs edition"**: the Lean panel is rebuilt as 40 general theorems (genus for all N, the character count, the Möbius machine, `census_master`) with 12 corollary examples and an empty axiom list; the masters (`master_hodge.py` · `master_hodge.jl`) and the Hodge-planes layer (`hodge_planes.py`) move in; tasks 41–44 (planes, certificates, cycles, the quintic boundary) appear |
 | v2.1 | 2026-11 | the folder gets its documentation suite: this README, four language deep-dives, the Lean theorem walkthrough, generated assets (banners, avatars, GIFs, charts) |
+| **v2.2** | **2026-11** | **the Lean chapter answers the supervision**: four new panels — `FermatGeometry.lean` (P²(ℚ) as a quotient type, smoothness, `h^{1,0} = g`), `HodgeScope.lean` (the six-component scope table, `hodge_numbers`), `ArithmeticEngine.lean` (φ, Gauss's identity, the general Möbius inversion machine-checked), `MathlibBridge.lean` (the lake scaffold); the Lean README doubles into two parts (upgrade deep dives + the kernel walkthrough) with a 9-piece data-driven gallery and the per-theorem axiom audit refresh; `lean/COMMENTARY.md` joins as the guided tour |
 
 ---
 
@@ -1351,8 +1418,13 @@ clicks — no prior context needed beyond this page.
 4. [§5 The high-precision layer](#5-the-high-precision-layer) — closed forms vs
    independent quadrature, the honest thresholds.
 5. The source files themselves: [c/verify_hodge.c](c/verify_hodge.c) (215 lines,
-   fully commented) and [lean/HodgeLaboratory.lean](lean/HodgeLaboratory.lean)
-   (1 063 lines, fully commented).
+   fully commented), [lean/HodgeLaboratory.lean](lean/HodgeLaboratory.lean)
+   (2 188 lines, fully commented) and the four upgrade panels
+   ([lean/FermatGeometry.lean](lean/FermatGeometry.lean),
+   [lean/HodgeScope.lean](lean/HodgeScope.lean),
+   [lean/ArithmeticEngine.lean](lean/ArithmeticEngine.lean),
+   [lean/MathlibBridge.lean](lean/MathlibBridge.lean) — 2 739 lines,
+   every section mapped in [lean/COMMENTARY.md](lean/COMMENTARY.md)).
 </details>
 
 <details>
@@ -2096,6 +2168,7 @@ themselves — [T01](../theorems/T01_genus_fermat/) (genera),
 [T22](../theorems/T22_snf_spectra/) (SNF) — own the mathematics this folder
 verifies.
 
-<sub>The five source files total 1 942 lines: 1 063 (Lean) + 215 (C) + 237
+<sub>The nine source files total 5 741 lines: 2 188 (Lean kernel) + 2 739 (the four
+Lean upgrade panels: 847 geometry + 414 scope + 1 328 engine + 150 bridge) + 215 (C) + 237
 (Rust) + 167 (Fortran) + 195 (Julia) — the entire machine-readable verification
 of the program's headline numbers, readable in one sitting.</sub>
