@@ -2167,6 +2167,175 @@ set_option maxRecDepth 4000 in example :
    counting. -/
 set_option maxRecDepth 4000 in example : coprimeSum 4 = 6 := by decide
 
+/- ═══ I. THE ARF COUNTS: 2^(g-1)·(2^g ± 1)  ═══
+
+   The Arf invariant classifies the quadratic forms on the
+   2g-dimensional F2-space with a fixed symplectic polarization, and
+   the classical closed formulas count them:
+
+     even(g)  = 2^(g-1)·(2^g + 1),   odd(g) = 2^(g-1)·(2^g - 1),
+     total(g) = 2^(2g),
+
+   the same numbers the Python panel's `arf_enumeration` prints
+   (36 and 28 at g = 3).  The v1.1.1 stub carried wrong exponents here,
+   which the regression tests of the suite now pin; this section
+   restores the guard as real proofs.  A form is *defined* as a
+   quadratic polynomial on the F2-space — the linear part from the
+   values on a hyperbolic basis, the quadratic part from the
+   symplectic pairing of the basis — the polar form of every enumerated
+   form is *proved* to be the standard symplectic form (an exhaustive
+   kernel check over all point pairs), and the counts are computed by
+   `decide`.  No `native_decide`, no literals asserted by fiat: the
+   even counts 2^0 * (2^1 + 1) = 3 at g = 1 and
+   2^1 * (2^2 + 1) = 10 at g = 2 are theorem statements the kernel
+   re-evaluates on every compile.                                     -/
+
+/-- Pointwise "exclusive or" on `Bool × Bool` — addition in F2². -/
+def xor1 (p r : Bool × Bool) : Bool × Bool := (p.1 != r.1, p.2 != r.2)
+
+/-- A quadratic form on F2² with the standard symplectic polarization,
+    presented by its values `(a1, a2)` on the hyperbolic basis
+    `(e1, e2)`: `q e1 = a1`, `q e2 = a2` and, since `b e1 e2 = 1`,
+    `q (e1 + e2) = a1 ⊕ a2 ⊕ 1`. -/
+def qf1 (a1 a2 : Bool) : Bool × Bool → Bool
+  | (false, false) => false
+  | (true,  false) => a1
+  | (false, true)  => a2
+  | (true,  true)  => a1 == a2
+
+/-- The polar form of a quadratic form `q` on F2²:
+    `q (p + r) ⊕ q p ⊕ q r`. -/
+def pol1 (q : Bool × Bool → Bool) (p r : Bool × Bool) : Bool :=
+  (q (xor1 p r) != q p) != q r
+
+/-- The standard symplectic form on F2²: `x1·y2 ⊕ x2·y1`. -/
+def sympl1 (p r : Bool × Bool) : Bool := (p.1 && r.2) != (p.2 && r.1)
+
+/-- Arf invariant of the form `qf1 a1 a2`: the product `q e1 · q e2`
+    of the values on the hyperbolic pair — `false` exactly on the even
+    forms. -/
+def arf1 (a1 a2 : Bool) : Bool := a1 && a2
+
+/-- The four quadratic forms on F2² with the standard symplectic
+    polarization — one per pair `(a1, a2)` of basis values. -/
+def allForms1 : List (Bool × Bool) :=
+  [(false, false), (false, true), (true, false), (true, true)]
+
+/-- The even Arf forms at g = 1. -/
+def evenForms1 : List (Bool × Bool) :=
+  allForms1.filter (fun a => !(arf1 a.1 a.2))
+
+/-- The odd Arf forms at g = 1. -/
+def oddForms1 : List (Bool × Bool) :=
+  allForms1.filter (fun a => arf1 a.1 a.2)
+
+/-- **The polarization is honest at g = 1**: for every one of the four
+    forms and every pair of points, the polar form of the enumerated
+    quadratic polynomial is the standard symplectic form — the kernel
+    checks all 64 cases. -/
+theorem arf1_polar (a1 a2 : Bool) (p r : Bool × Bool) :
+    pol1 (qf1 a1 a2) p r = sympl1 p r := by
+  rcases p with ⟨x1, x2⟩
+  rcases r with ⟨y1, y2⟩
+  cases a1 <;> cases a2 <;> cases x1 <;> cases x2 <;> cases y1 <;> cases y2 <;>
+    decide
+
+/-- **The g = 1 count.**  The even forms number 2^0 * (2^1 + 1) = 3,
+    the odd ones 2^0 * (2^1 - 1) = 1 — both computed by the kernel from
+    the enumeration. -/
+theorem arf1_even :
+    2^0 * (2^1 + 1) = 3 ∧ evenForms1.length = 2^0 * (2^1 + 1) := by decide
+
+theorem arf1_odd :
+    2^0 * (2^1 - 1) = 1 ∧ oddForms1.length = 2^0 * (2^1 - 1) := by decide
+
+/-- The g = 1 total: every form is even or odd, and the total is the
+    full space 2^(2·1) = 4. -/
+theorem arf1_total :
+    evenForms1.length + oddForms1.length = 2^(2*1) ∧ 2^(2*1) = 4 := by decide
+
+/-- Pointwise "exclusive or" on the F2⁴ points
+    `(Bool × Bool) × (Bool × Bool)`. -/
+def xor2 (p r : (Bool × Bool) × (Bool × Bool)) :
+    (Bool × Bool) × (Bool × Bool) :=
+  ((p.1.1 != r.1.1, p.1.2 != r.1.2), (p.2.1 != r.2.1, p.2.2 != r.2.2))
+
+/-- A quadratic form on F2⁴ with the standard symplectic polarization,
+    presented by its values `(a1, a2, a3, a4)` on the hyperbolic basis
+    paired as `(e1, e2)` and `(e3, e4)`: the quadratic polynomial
+    `a1x1 ⊕ a2x2 ⊕ a3x3 ⊕ a4x4 ⊕ x1x2 ⊕ x3x4`. -/
+def qf2 (a1 a2 a3 a4 : Bool) :
+    (Bool × Bool) × (Bool × Bool) → Bool
+  | ((x1, x2), (x3, x4)) =>
+      ((((a1 && x1) != (a2 && x2)) != (a3 && x3)) != (a4 && x4))
+        != ((x1 && x2) != (x3 && x4))
+
+/-- The standard symplectic form on F2⁴, with the hyperbolic pairs
+    `(e1, e2)` and `(e3, e4)`. -/
+def sympl2 (p r : (Bool × Bool) × (Bool × Bool)) : Bool :=
+  ((p.1.1 && r.1.2) != (p.1.2 && r.1.1))
+    != ((p.2.1 && r.2.2) != (p.2.2 && r.2.1))
+
+/-- The polar form of a quadratic form `q` on F2⁴:
+    `q (p + r) ⊕ q p ⊕ q r`. -/
+def pol2 (q : (Bool × Bool) × (Bool × Bool) → Bool)
+    (p r : (Bool × Bool) × (Bool × Bool)) : Bool :=
+  (q (xor2 p r) != q p) != q r
+
+/-- Arf invariant at g = 2: the xor of the two hyperbolic-pair
+    products `q e1 · q e2 ⊕ q e3 · q e4` — `false` exactly on the even
+    forms. -/
+def arf2 (a1 a2 a3 a4 : Bool) : Bool := (a1 && a2) != (a3 && a4)
+
+/-- The sixteen quadratic forms on F2⁴ with the standard symplectic
+    polarization — one per quadruple `(a1, a2, a3, a4)` of basis
+    values. -/
+def allForms2 : List (Bool × Bool × Bool × Bool) :=
+  [(false, false, false, false), (false, false, false, true),
+   (false, false, true, false), (false, false, true, true),
+   (false, true, false, false), (false, true, false, true),
+   (false, true, true, false), (false, true, true, true),
+   (true, false, false, false), (true, false, false, true),
+   (true, false, true, false), (true, false, true, true),
+   (true, true, false, false), (true, true, false, true),
+   (true, true, true, false), (true, true, true, true)]
+
+/-- The even Arf forms at g = 2. -/
+def evenForms2 : List (Bool × Bool × Bool × Bool) :=
+  allForms2.filter (fun a => !(arf2 a.1 a.2.1 a.2.2.1 a.2.2.2))
+
+/-- The odd Arf forms at g = 2. -/
+def oddForms2 : List (Bool × Bool × Bool × Bool) :=
+  allForms2.filter (fun a => arf2 a.1 a.2.1 a.2.2.1 a.2.2.2)
+
+/-- **The polarization is honest at g = 2**: for every one of the
+    sixteen forms and every pair of points, the polar form of the
+    enumerated quadratic polynomial is the standard symplectic form —
+    the kernel checks all 4096 cases. -/
+theorem arf2_polar (a1 a2 a3 a4 : Bool)
+    (p r : (Bool × Bool) × (Bool × Bool)) :
+    pol2 (qf2 a1 a2 a3 a4) p r = sympl2 p r := by
+  rcases p with ⟨⟨x1, x2⟩, ⟨x3, x4⟩⟩
+  rcases r with ⟨⟨y1, y2⟩, ⟨y3, y4⟩⟩
+  cases a1 <;> cases a2 <;> cases a3 <;> cases a4 <;>
+    cases x1 <;> cases x2 <;> cases x3 <;> cases x4 <;>
+    cases y1 <;> cases y2 <;> cases y3 <;> cases y4 <;>
+    decide
+
+/-- **The g = 2 count.**  The even forms number 2^1 * (2^2 + 1) = 10,
+    the odd ones 2^1 * (2^2 - 1) = 6 — both computed by the kernel from
+    the enumeration of the sixteen forms. -/
+theorem arf2_even :
+    2^1 * (2^2 + 1) = 10 ∧ evenForms2.length = 2^1 * (2^2 + 1) := by decide
+
+theorem arf2_odd :
+    2^1 * (2^2 - 1) = 6 ∧ oddForms2.length = 2^1 * (2^2 - 1) := by decide
+
+/-- The g = 2 total: every form is even or odd, and the total is the
+    full space 2^(2·2) = 16. -/
+theorem arf2_total :
+    evenForms2.length + oddForms2.length = 2^(2*2) ∧ 2^(2*2) = 16 := by decide
+
 /- The axiom audit, for real: the flagship theorem of every section
    re-examined by `#print axioms`.  Each line prints "does not depend
    on any axioms" — the promise of the header, checked by the reader. -/
@@ -2183,6 +2352,10 @@ set_option maxRecDepth 4000 in example : coprimeSum 4 = 6 := by decide
 #print axioms condCount_eq_two_censusSum
 #print axioms sumTo_conv_comm
 #print axioms char_count_sumTo
+#print axioms arf1_polar
+#print axioms arf1_even
+#print axioms arf2_polar
+#print axioms arf2_even
 
 end HodgeLaboratory
 

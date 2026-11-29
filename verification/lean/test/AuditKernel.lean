@@ -26,3 +26,7 @@ import HodgeLab.HodgeLaboratory
 #print axioms HodgeLaboratory.condCount_eq_two_censusSum
 #print axioms HodgeLaboratory.sumTo_conv_comm
 #print axioms HodgeLaboratory.char_count_sumTo
+#print axioms HodgeLaboratory.arf1_polar
+#print axioms HodgeLaboratory.arf1_even
+#print axioms HodgeLaboratory.arf2_polar
+#print axioms HodgeLaboratory.arf2_even
