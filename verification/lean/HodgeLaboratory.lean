@@ -2167,6 +2167,71 @@ set_option maxRecDepth 4000 in example :
    counting. -/
 set_option maxRecDepth 4000 in example : coprimeSum 4 = 6 := by decide
 
+/- ═══ I. The Arf census: spin structures on (Z/2)^(2g)  ═══
+
+   The errata stand E8.  All quadratic forms on (Z/2)^(2g) whose
+   polarisation is the standard symplectic form: such a form is
+   uniquely determined by its values on the standard basis, so there
+   are exactly 2^(2g) of them, and the value on an arbitrary vector
+   follows by polarization,
+
+     q(v) = Σ_i v_i·q(e_i) + Σ_{k<g} v_{2k}·v_{2k+1}   (mod 2),
+
+   the cross terms being exactly the paired positions of the standard
+   symplectic form (basis 2k paired with 2k+1).  The Arf invariant is
+   read off the zero count N0 = 2^(2g-1) + (-1)^Arf · 2^(g-1), and the
+   closed census — even 2^(g-1)·(2^g+1), odd 2^(g-1)·(2^g−1) — is
+   certified here by pure kernel enumeration at the rungs g = 1, 2, 3:
+   the same exhaustive search laboratory.py runs in `arf_enumeration`,
+   with the closed formulas asserted in the statements below, never
+   assumed by the computation.  The g = 3 rung is the headline of the
+   erratum: 28 odd, 36 even spin structures of the genus-3 surface.   -/
+
+/-- The value `q(v)` in {0, 1} of the quadratic form determined by the
+    basis values `basis` (bit `i` of `basis` is `q(e_i)`): the parity
+    of the linear part Σ v_i·q(e_i) plus the parity of the symplectic
+    cross terms v_{2k}·v_{2k+1}. -/
+def arfQ (g basis v : Nat) : Nat :=
+  (((List.range (2 * g)).filter
+      (fun i => Nat.testBit v i && Nat.testBit basis i)).length +
+   ((List.range g).filter
+      (fun k => Nat.testBit v (2 * k) && Nat.testBit v (2 * k + 1))).length)
+    % 2
+
+/-- The zero count N0(q) = #{v ∈ (Z/2)^(2g) : q(v) = 0}. -/
+def arfZeros (g basis : Nat) : Nat :=
+  ((List.range (2 ^ (2 * g))).filter
+      (fun v => arfQ g basis v == 0)).length
+
+/-- The even half of the census: the forms with the zero count
+    2^(2g-1) + 2^(g-1) — the Arf-zero class. -/
+def arfEven (g : Nat) : Nat :=
+  ((List.range (2 ^ (2 * g))).filter
+      (fun basis => arfZeros g basis == 2 ^ (2 * g - 1) + 2 ^ (g - 1))).length
+
+/-- The odd half of the census: every other form — the Arf-one class,
+    zero count 2^(2g-1) − 2^(g-1). -/
+def arfOdd (g : Nat) : Nat :=
+  ((List.range (2 ^ (2 * g))).filter
+      (fun basis => arfZeros g basis != 2 ^ (2 * g - 1) + 2 ^ (g - 1))).length
+
+/- The three rungs, kernel-certified by pure enumeration:
+    g = 1: even 2^0 * (2^1 + 1) = 3, odd 2^0 * (2^1 − 1) = 1;
+    g = 2: even 2^1 * (2^2 + 1) = 10, odd 2^1 * (2^2 − 1) = 6;
+    g = 3: even 2^2 * (2^3 + 1) = 36, odd 2^2 * (2^3 − 1) = 28. -/
+set_option maxRecDepth 4000 in example : arfEven 1 = 3 := by decide
+set_option maxRecDepth 4000 in example : arfEven 2 = 10 := by decide
+set_option maxRecDepth 4000 in example : arfEven 3 = 36 := by decide
+set_option maxRecDepth 4000 in example : arfOdd 1 = 1 := by decide
+set_option maxRecDepth 4000 in example : arfOdd 2 = 6 := by decide
+set_option maxRecDepth 4000 in example : arfOdd 3 = 28 := by decide
+
+/- The census partitions the whole space: even + odd is the full
+    2^(2g) at every rung — 4, 16, 64 forms in all. -/
+set_option maxRecDepth 4000 in example :
+    arfEven 1 + arfOdd 1 = 2 ^ 2 ∧ arfEven 2 + arfOdd 2 = 2 ^ 4
+      ∧ arfEven 3 + arfOdd 3 = 2 ^ 6 := by decide
+
 /- The axiom audit, for real: the flagship theorem of every section
    re-examined by `#print axioms`.  Each line prints "does not depend
    on any axioms" — the promise of the header, checked by the reader. -/
@@ -2185,4 +2250,3 @@ set_option maxRecDepth 4000 in example : coprimeSum 4 = 6 := by decide
 #print axioms char_count_sumTo
 
 end HodgeLaboratory
-
