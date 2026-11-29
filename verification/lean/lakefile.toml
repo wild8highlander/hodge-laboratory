@@ -1,21 +1,59 @@
-# The lake scaffold for MathlibBridge.lean (the Mathlib-facing surface).
+# The Lake scaffold for the Hodge Laboratory Lean verification project.
 #
-# NOTE FOR A PRODUCTION PIN:
-#   `rev = "master"` tracks Mathlib master, which moves continuously.
-#   For a verification project, replace it with a concrete commit hash
-#   compatible with the pinned toolchain (leanprover/lean4:v4.36.0),
-#   e.g. the Mathlib master commit from the day you pin. Then:
-#     lake update && lake exe cache get && lake build
-#   The cache download avoids compiling Mathlib from source.
-name = "hodge-laboratory-bridge"
-version = "0.1.0"
-defaultTargets = ["MathlibBridge"]
+# ─── Layout ────────────────────────────────────────────────────────────
+#   HodgeLab/            the five panels as library modules:
+#                          HodgeLaboratory, ArithmeticEngine, FermatGeometry,
+#                          HodgeScope  (the four import-free proof panels),
+#                          MathlibBridge   (the Mathlib-facing surface).
+#   test/                per-panel axiom-audit modules (the `Test` library,
+#                          wired as the `lake test` driver).
+#   scripts/             reproducibility audits (see scripts/audit.sh).
+#
+# ─── Trust base ────────────────────────────────────────────────────────
+# The four proof panels are import-free one-file units on Lean 4 core
+# only; each still compiles alone with `lean HodgeLab/<Panel>.lean`.
+# The default `lake build` therefore compiles NO Mathlib module:
+# Mathlib is materialized by the manifest, but its oleans are only
+# needed by the `Bridge` target (`lake build Bridge`, after
+# `lake exe cache get`).
+#
+# ─── Dependency pin ────────────────────────────────────────────────────
+# Toolchain: leanprover/lean4:v4.36.0 (see lean-toolchain).
+# Mathlib is pinned to the last master commit whose lean-toolchain is
+# exactly v4.36.0 (master 2026-11-16; the next master commit already
+# moved to v4.37.0-rc1).  `lake exe cache get` downloads the kernel-
+# checked oleans for exactly this commit.  To re-pin: run `lake update`,
+# verify the toolchain still matches, commit the new lake-manifest.json.
+name = "hodge-laboratory-lean"
+version = "0.2.0"
+defaultTargets = ["HodgeLab", "Test"]
+testDriver = "Test"
 
 [[require]]
 name = "mathlib"
 git = "https://github.com/leanprover-community/mathlib4"
-rev = "master"
+rev = "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
 
-[[lean_exe]]
-name = "MathlibBridge"
-root = "MathlibBridge.lean"
+# The four import-free proof panels (Lean 4 core only).
+[[lean_lib]]
+name = "HodgeLab"
+roots = [
+  "HodgeLab.HodgeLaboratory",
+  "HodgeLab.ArithmeticEngine",
+  "HodgeLab.FermatGeometry",
+  "HodgeLab.HodgeScope",
+]
+
+# The Mathlib-facing surface: NOT part of the default build, so the
+# core-only trust base of `lake build` is preserved.
+[[lean_lib]]
+name = "Bridge"
+roots = ["HodgeLab.MathlibBridge"]
+
+# Per-panel axiom audits: each module imports exactly ONE panel (the
+# panels duplicate part 0 verbatim, so their declarations must never be
+# imported into a single environment).
+[[lean_lib]]
+name = "Test"
+srcDir = "test"
+roots = ["AuditKernel", "AuditEngine", "AuditGeometry", "AuditScope"]

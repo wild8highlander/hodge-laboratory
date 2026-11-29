@@ -1,0 +1,492 @@
+% ═══════════════════════════════════════════════════════════════════════
+% HODGE LABORATORY — blueprint content.
+%
+% This file ties every mathematical claim of the monograph "The Dynamic
+% Principle" to the Lean 4 formalization in verification/lean (five
+% panels, toolchain leanprover/lean4:v4.36.0).  Every \lean{...} name is
+% checked against the Lean sources by scripts/check_blueprint_decls.sh
+% (CI job in .github/workflows/pages.yml).
+%
+% Status conventions: \leanok marks a statement that is formalized in
+% Lean; every theorem below is fully PROVED in Lean (no sorry, no
+% native_decide) except the two bridge skeletons of Chapter 7, which are
+% deliberately marked as open work.
+% ═══════════════════════════════════════════════════════════════════════
+
+\chapter{Scope, sources and trust base}
+
+\section{What this blueprint is}
+
+This blueprint links the mathematical claims of the monograph to their
+formal verification in Lean~4.  The formalization lives in
+\texttt{verification/lean} as a standard Lake package: the five source
+panels in \texttt{HodgeLab/}, the per-panel axiom audits in
+\texttt{test/}, the reproducibility audits in \texttt{scripts/}, and the
+pinned dependencies in \texttt{lakefile.toml} and
+\texttt{lake-manifest.json}.  Every theorem, definition and proposition
+below carries a \lean{...} annotation naming the exact Lean declaration,
+so the dependency graph of this document is also a map of the formal
+proof.
+
+\section{The trust base}
+
+The four proof panels are deliberately \emph{import-free one-file units}:
+each compiles alone with \texttt{lean HodgeLab/<Panel>.lean} and relies
+only on the Lean~4 core of toolchain \texttt{leanprover/lean4:v4.36.0}.
+No Mathlib module is imported by any proof; Mathlib appears only in the
+bridge panel of Chapter~\ref{ch:bridge}, which is a scaffold and is kept
+out of the default build.  The axiom discipline is part of the statement
+of every result: the \texttt{\#print axioms} audits (duplicated in the
+\texttt{test/} modules and checked in CI by
+\texttt{scripts/audit.sh}) show that each proof uses at most the three
+standard foundation axioms
+$\{ \mathrm{propext},\ \mathrm{Quot.sound},\ \mathrm{Classical.choice} \}$,
+never \texttt{sorryAx}, and no \texttt{native\_decide} anywhere.
+
+\section{Formalization status}
+
+Everything in Chapters \ref{ch:kernel}--\ref{ch:scope} is proved:
+\leanok\ applies to all of them, and the axiom audits are clean.  The
+only open items of the whole project are the two bridge skeletons of
+Chapter~\ref{ch:bridge}, which are stated and typed in Lean but whose
+proof bodies are explicit \texttt{sorry} placeholders.
+
+\chapter{The kernel panel: genus and the character census}
+\label{ch:kernel}
+
+The kernel panel \texttt{HodgeLaboratory.lean} develops the genus
+arithmetic of the Fermat curve and the coprimality census that the
+monograph uses as its central double bookkeeping.  All statements here
+are proved by structural computation over $\mathbb{N}$ with no
+\texttt{decide}-style shortcuts on the main theorems; only the concrete
+stand values (e.g.\ $N=30$) are closed by \texttt{decide}.
+
+\begin{definition}[Triangular count and genus]
+\label{def:genus}
+For $k \ge 0$ let $\mathrm{tri}(k) = \sum_{i < k} i$, and for $N \ge 0$
+let $g(N) = (N-1)(N-2)/2$ --- the genus of the Fermat curve
+$x^N + y^N = 1$ in its projective model.
+\lean{HodgeLaboratory.tri,HodgeLaboratory.genus}
+\leanok
+\end{definition}
+
+\begin{proposition}[Triangular identity]
+\label{prop:tri}
+For every $k$ we have $2\,\mathrm{tri}(k) = k(k-1)$.
+\lean{HodgeLaboratory.tri_spec}
+\leanok
+\end{proposition}
+
+\begin{theorem}[Genus as a triangular number]
+\label{th:genus}
+For every $N$, $g(N) = \mathrm{tri}(N-1)$.
+\lean{HodgeLaboratory.genus_eq_tri,HodgeLaboratory.two_genus}
+\leanok
+\uses{def:genus,prop:tri}
+\end{theorem}
+
+\begin{definition}[The character census]
+\label{def:chars}
+$\mathrm{chars}(N)$ is the list of pairs $(a,b)$ with
+$1 \le a,\, b < N$ and $a + b \not\equiv 0 \pmod N$ --- the pairs of a
+Fermat character that survive the weight-two constraint.
+\lean{HodgeLaboratory.chars,HodgeLaboratory.char_cond}
+\leanok
+\end{definition}
+
+\begin{theorem}[The census has triangular size]
+\label{th:chars}
+$(\mathrm{chars}(N)).\mathrm{length} = (N-1)(N-2)$.
+\lean{HodgeLaboratory.chars_length,HodgeLaboratory.chars_eq_two_genus}
+\leanok
+\uses{def:chars,th:genus}
+\end{theorem}
+
+\begin{theorem}[The census master identity]
+\label{th:census-master}
+The divisor-weighted census total over $N$ equals the direct coprimality
+count: $\mathrm{censusTotal}(N) = \mathrm{cInt}(N)$.  This is the
+Fubini-and-key-lemma identity from which the monograph reads the
+$(p,q)$-decomposition of the Fermat characters.
+\lean{HodgeLaboratory.census_master,HodgeLaboratory.censusTotalNat_eq}
+\leanok
+\end{theorem}
+
+\begin{theorem}[Grand agreement]
+\label{th:grand}
+The two independent countings meet:
+\[
+(\mathrm{chars}(N)).\mathrm{length} \;=\; 2\,\mathrm{censusTotalNat}(N)
+\;=\; 2\,g(N) \;=\; (N-1)(N-2).
+\]
+\lean{HodgeLaboratory.grand_agreement}
+\leanok
+\uses{th:chars,th:census-master}
+\end{theorem}
+
+\begin{theorem}[The divisor census of the condition count]
+\label{th:condcount}
+For $d \mid N$ the condition count factors through the census:
+$\mathrm{condCount}(N,d) = 2\,\mathrm{censusSum}(d)$, and the coprime
+count is the M\"obius-weighted divisor sum
+\[
+\mathrm{coprimeSum}(d) \;=\; \sum_{e \mid d}
+\mu(e)\,\frac{(d/e-1)(d/e-2)}{2}.
+\]
+\lean{HodgeLaboratory.condCount_eq_two_censusSum,
+      HodgeLaboratory.condCount_eq_coprime,
+      HodgeLaboratory.coprimeSum_eq}
+\leanok
+\uses{th:key-lemma}
+\end{theorem}
+
+\begin{theorem}[Stand values at $N=30$]
+\label{th:stand30}
+At the principal stand $N=30$ the census closes exactly:
+$(\mathrm{chars}(30)).\mathrm{length} = 812$,
+$\mathrm{condCount}(30,3)=2$,
+$\mathrm{condCount}(30,5)=12$,
+$\mathrm{condCount}(30,6)=18$,
+$\mathrm{condCount}(30,10)=60$,
+$\mathrm{condCount}(30,15)=168$,
+$\mathrm{condCount}(30,30)=552$.
+\lean{HodgeLaboratory.protocol_30}
+\leanok
+\uses{th:grand,th:condcount}
+\end{theorem}
+
+\chapter{The M\"obius machine and the finite-sum calculus}
+\label{ch:machine}
+
+The arithmetic engine shared by all panels (part 0, duplicated verbatim
+in each panel so that every file stays a self-contained unit) is the
+M\"obius machine: primality, the least prime factor, the
+M\"obius function, and the finite-sum calculus $\mathrm{sumTo}$ with its
+Fubini swap.
+
+\begin{definition}[Primality and least prime factor]
+\label{def:lpf}
+$\mathrm{IsPrime}(p)$ is $2 \le p$ together with the primality
+condition on all divisors; $\mathrm{lpf}(n)$ returns the least prime
+factor of $n$ for $n \ge 2$, defined by a structural recursion.
+\lean{HodgeLaboratory.IsPrime,HodgeLaboratory.lpf,HodgeLaboratory.lpf_spec,
+      HodgeLaboratory.lpf_isPrime}
+\leanok
+\end{definition}
+
+\begin{definition}[The M\"obius function]
+\label{def:mu}
+$\mu : \mathbb{N} \to \mathbb{Z}$ is defined by the fuel recursion over
+the least prime factor: $\mu(1)=1$, $\mu(p)=-1$ on primes, and the sign
+flips with each new prime factor.
+\lean{HodgeLaboratory.mu,HodgeLaboratory.mu_prime,HodgeLaboratory.mu_eq,
+      HodgeLaboratory.mu_mul_prime}
+\leanok
+\end{definition}
+
+\begin{definition}[The finite-sum calculus]
+\label{def:sumTo}
+$\mathrm{sumTo}(f,n) = \sum_{d \le n} f(d)$, with the algebraic rules
+(additivity, antisymmetry, congruence, single-point extraction) proved
+once and reused everywhere.
+\lean{HodgeLaboratory.sumTo,HodgeLaboratory.sumTo_add,HodgeLaboratory.sumTo_congr,
+      HodgeLaboratory.sumTo_single,HodgeLaboratory.sumTo_last}
+\leanok
+\end{definition}
+
+\begin{theorem}[The key lemma]
+\label{th:key-lemma}
+For every $k$,
+\[
+\sum_{d \mid k} \mu(d) \;=\; [\,k = 1\,].
+\]
+\lean{HodgeLaboratory.sum_mu_divisors}
+\leanok
+\uses{def:mu,def:sumTo}
+\end{theorem}
+
+\begin{theorem}[Fubini swap for finite sums]
+\label{th:fubini}
+The double finite sum over the square $\{ d,e \le N \}$ can be swapped
+freely; this is the engine behind the census master identity.
+\lean{HodgeLaboratory.sumTo_fubini,HodgeLaboratory.sumTo_fubini_square}
+\leanok
+\uses{def:sumTo}
+\end{theorem}
+
+\begin{theorem}[Convolution symmetry]
+\label{th:conv}
+M\"obius convolutions are symmetric in their arguments:
+\[
+\sum_{e \mid n} \varphi(e)\,\psi(n/e)
+\;=\; \sum_{f \mid n} \varphi(n/f)\,\psi(f).
+\]
+\lean{HodgeLaboratory.sumTo_conv_comm}
+\leanok
+\uses{def:sumTo}
+\end{theorem}
+
+\begin{theorem}[The character count as a double sum]
+\label{th:charcount}
+The census count equals the double finite sum of the surviving pairs:
+$\mathrm{sumTo}(\mathrm{sumTo}(\ldots), f) = (f-1)(f-2)$.
+\lean{HodgeLaboratory.char_count_sumTo}
+\leanok
+\uses{th:fubini}
+\end{theorem}
+
+\chapter{The enriched engine: totient, Gauss, inversion}
+\label{ch:engine}
+
+The upgrade panel \texttt{ArithmeticEngine.lean} enriches the machine
+with the classical convolution layer, proved with the same Fubini
+technique.
+
+\begin{definition}[Euler's totient]
+\label{def:phi}
+$\varphi(n) = \mathrm{phiSum}(n)$ as an integer-valued arithmetic
+function, and the Mertens function $M(n) = \sum_{k \le n} \mu(k)$.
+\lean{HodgeLaboratory.Arithmetic.phiSum,HodgeLaboratory.Arithmetic.mertens}
+\leanok
+\end{definition}
+
+\begin{theorem}[Gauss's identity]
+\label{th:gauss}
+For every $n$,
+\[
+\sum_{d \mid n} \varphi(d) \;=\; n.
+\]
+\lean{HodgeLaboratory.Arithmetic.gauss}
+\leanok
+\uses{def:phi,th:key-lemma,th:fubini}
+\end{theorem}
+
+\begin{theorem}[General M\"obius inversion]
+\label{th:inversion}
+If $g(n) = \sum_{d \mid n} f(d)$ for all $n$, then
+$f = \mu * g$, i.e.
+\[
+f(n) \;=\; \sum_{d \mid n} \mu(d)\,g(n/d).
+\]
+\lean{HodgeLaboratory.Arithmetic.moebius_inversion}
+\leanok
+\uses{th:gauss,def:mu}
+\end{theorem}
+
+\begin{theorem}[Totient as a coprime count]
+\label{th:phi-coprime}
+$\varphi$ counts coprime residues, and the coprime expansion is the
+inversion applied to $\varphi$:
+\[
+\sum_{d \mid n} \mu(d)\,\frac{n}{d} \;=\; \varphi(n).
+\]
+\lean{HodgeLaboratory.Arithmetic.phi_eq_coprime,
+      HodgeLaboratory.Arithmetic.coprime_expansion}
+\leanok
+\uses{th:inversion}
+\end{theorem}
+
+\chapter{Geometry of the Fermat curve}
+\label{ch:geometry}
+
+The geometric panel \texttt{FermatGeometry.lean} supplies the missing
+geometric foundation: the projective plane over $\mathbb{Q}$ as a
+genuine quotient type, the Fermat curve as a subvariety, smoothness, the
+affine chart, and the holomorphic differential census.
+
+\begin{definition}[The projective plane]
+\label{def:p2}
+$\mathbb{P}^2(\mathbb{Q})$ is the quotient of nonzero rational triples
+by the scaling equivalence relation $\mathrm{Homo}$ (proportional
+triples are identified); $\mathrm{P2mk}$ embeds a nonzero triple.
+\lean{HodgeLaboratory.Geometry.P2,HodgeLaboratory.Geometry.P2mk,
+      HodgeLaboratory.Geometry.P2mk_eq_of_homo}
+\leanok
+\end{definition}
+
+\begin{definition}[The Fermat curve as a subvariety]
+\label{def:curve}
+$X_N \subseteq \mathbb{P}^2(\mathbb{Q})$ is the image of the
+homogeneous zero locus $x^N + y^N = z^N$: a point lies on $X_N$ exactly
+when a (hence any) representative triple satisfies the equation,
+which is well defined because $F$ is homogeneous of degree $N$.
+\lean{HodgeLaboratory.Geometry.FermatCurve,HodgeLaboratory.Geometry.InFermatCurve,
+      HodgeLaboratory.Geometry.mk_inFermatCurve_iff}
+\leanok
+\end{definition}
+
+\begin{proposition}[The curve is inhabited]
+\label{prop:nonempty}
+For every $N > 0$ the Fermat curve $X_N$ has a point (e.g.\ $[1:0:1]$).
+\lean{HodgeLaboratory.Geometry.fermat_curve_nonempty}
+\leanok
+\uses{def:curve}
+\end{proposition}
+
+\begin{theorem}[Euler's homogeneity relation]
+\label{th:euler}
+For $N > 0$ and any triple,
+\[
+x\,\partial_x F + y\,\partial_y F + z\,\partial_z F \;=\; N\,F.
+\]
+\lean{HodgeLaboratory.Geometry.euler_identity}
+\leanok
+\uses{def:curve}
+\end{theorem}
+
+\begin{theorem}[Smoothness]
+\label{th:smooth}
+For $N \ge 2$ the Fermat curve is smooth: the three partials of $F$
+vanish simultaneously only at the origin, which is not a point of the
+plane; hence no point of $X_N$ is singular.
+\lean{HodgeLaboratory.Geometry.smooth_fermat,
+      HodgeLaboratory.Geometry.no_singular_points}
+\leanok
+\uses{def:curve,th:euler}
+\end{theorem}
+
+\begin{theorem}[The affine chart $z \neq 0$]
+\label{th:chart}
+The chart $z \ne 0$ identifies $X_N$ with the affine Fermat curve
+$x^N + y^N = 1$: both directions of the bijection are proved.
+\lean{HodgeLaboratory.Geometry.AffineFermatCurve,
+      HodgeLaboratory.Geometry.chartEmbed,
+      HodgeLaboratory.Geometry.chart_surjective}
+\leanok
+\uses{def:curve}
+\end{theorem}
+
+\begin{definition}[Holomorphic differentials]
+\label{def:hol}
+$\mathrm{holList}(N)$ is the list of pairs $(a,b)$ with
+$a \ge 1$, $b \ge 1$, $a + b < N$ --- the basis of holomorphic
+differentials $\omega_{a,b}$ of the monograph.
+\lean{HodgeLaboratory.Geometry.holList,HodgeLaboratory.Geometry.holList_mem_iff}
+\leanok
+\end{definition}
+
+\begin{theorem}[The geometric genus]
+\label{th:h10}
+The holomorphic differentials are counted by the genus:
+\[
+h^{1,0}(X_N) \;=\; (\mathrm{holList}(N)).\mathrm{length}
+\;=\; \mathrm{tri}(N-1) \;=\; g(N) \;=\; \frac{(N-1)(N-2)}{2},
+\]
+and for $N \ge 3$ the list is nonempty.
+\lean{HodgeLaboratory.Geometry.holList_length,
+      HodgeLaboratory.Geometry.h10_eq_genus,
+      HodgeLaboratory.Geometry.hol_nonempty}
+\leanok
+\uses{def:hol,th:genus}
+\end{theorem}
+
+\chapter{The Hodge boundary}
+\label{ch:scope}
+
+The scope panel \texttt{HodgeScope.lean} formalizes exactly how far the
+elementary census reaches into Hodge theory: the $(p,q)$-types, the
+conjugation involution, and the boundary line $p + q = 1$ that stays out
+of scope.
+
+\begin{theorem}[The Hodge numbers of the Fermat curve]
+\label{th:hodge-numbers}
+For the Fermat curve $X_N$,
+\[
+h^{1,0}(X_N) \;=\; h^{0,1}(X_N) \;=\; g(N),
+\]
+with $h^{0,1}$ counted by the antiholomorphic list
+$\mathrm{antiholList}(N)$.
+\lean{HodgeLaboratory.HodgeScope.hodge_numbers,
+      HodgeLaboratory.HodgeScope.antiholList_length}
+\leanok
+\uses{th:h10}
+\end{theorem}
+
+\begin{definition}[Hodge type of a character]
+\label{def:hodgetype}
+$\mathrm{hodgeType}(N,a,b)$ assigns to each census character its
+$(p,q)$ pair; the weight condition and the holomorphic/antiholomorphic
+membership tests are proved.
+\lean{HodgeLaboratory.HodgeScope.hodgeType,
+      HodgeLaboratory.HodgeScope.hodge_type_weight,
+      HodgeLaboratory.HodgeScope.hodge_type_hol_iff,
+      HodgeLaboratory.HodgeScope.hodge_type_antihol_iff}
+\leanok
+\end{definition}
+
+\begin{theorem}[Conjugation as an involution]
+\label{th:conj}
+Complex conjugation acts on census characters by the swap
+$(a,b) \mapsto (b,a)$; the map is involutive and injective.
+\lean{HodgeLaboratory.HodgeScope.conj_involutive,
+      HodgeLaboratory.HodgeScope.conj_injective}
+\leanok
+\uses{def:hodgetype}
+\end{theorem}
+
+\begin{theorem}[Conjugation exchanges the Hodge filtration layers]
+\label{th:conj-exchange}
+Conjugation maps holomorphic characters to antiholomorphic ones and
+back, and the two families are disjoint.
+\lean{HodgeLaboratory.HodgeScope.conj_maps_hol_to_antihol,
+      HodgeLaboratory.HodgeScope.conj_maps_antihol_to_hol,
+      HodgeLaboratory.HodgeScope.hol_antihol_disjoint}
+\leanok
+\uses{th:conj,th:hodge-numbers}
+\end{theorem}
+
+\chapter{The Mathlib bridge (open scaffold)}
+\label{ch:bridge}
+
+The bridge panel \texttt{MathlibBridge.lean} is the only part of the
+formalization that imports Mathlib.  It is a declared scaffold: one
+entry is complete, two are typed statements with explicit
+\texttt{sorry} proof bodies.  It is built separately
+(\texttt{lake build Bridge} after \texttt{lake exe cache get}) so that
+the core-only trust base of the four panels is preserved.
+
+\begin{theorem}[The panel's primality is Mathlib's]
+\label{th:bridge-prime}
+The panel's $\mathrm{IsPrime}$ coincides with Mathlib's
+$\mathrm{Nat.Prime}$.
+\lean{HodgeLaboratory.MathlibBridge.isPrime_iff_natPrime}
+\leanok
+\end{theorem}
+
+\begin{theorem}[Least prime factor agrees with \texttt{minFac}]
+\label{th:bridge-lpf}
+For $n \ge 2$, the panel's $\mathrm{lpf}(n)$ equals Mathlib's
+$\mathrm{Nat.minFac}(n)$; both are the least prime factor, and the two
+leastness arguments antisymmetrize.
+\lean{HodgeLaboratory.MathlibBridge.lpf_eq_minFac_of_ge_two}
+\end{theorem}
+
+\begin{proof}[Status]
+The statement is typed and compiles; the proof body is an explicit
+\texttt{sorry} skeleton (one of the two declared ones).  Completing it
+requires unfolding $\mathrm{lpf\_spec}$ and Mathlib's
+$\mathrm{minFac}$ minimality lemmas.
+\end{proof}
+
+\begin{theorem}[The panel's $\mu$ is Mathlib's M\"obius function]
+\label{th:bridge-mu}
+If the panel's $\mu$ agrees on every divisor of $n$ with the
+squarefree-sign function, then it equals Mathlib's
+$\mathrm{ArithmeticFunction.moebius}$ on $n$.
+\lean{HodgeLaboratory.MathlibBridge.mu_eq_moebius}
+\end{theorem}
+
+\begin{proof}[Status]
+Same status as Theorem~\ref{th:bridge-lpf}: typed, explicit
+\texttt{sorry} skeleton, to be completed by induction on the
+factorization structure shared by both definitions.
+\end{proof}
+
+\section{Roadmap}
+
+Completing the two skeletons closes the whole bridge; after that every
+panel primitive has a Mathlib namesake with a proved agreement, and the
+census results of Chapters \ref{ch:kernel}--\ref{ch:machine} become
+directly transferable to Mathlib-based developments.  Nothing else in
+the project is open: all statements of Chapters
+\ref{ch:kernel}--\ref{ch:scope} are proved and axiom-audited.
