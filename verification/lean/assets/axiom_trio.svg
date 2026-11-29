@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="110" viewBox="0 0 980 110" font-family="DejaVu Sans, Segoe UI, Arial, sans-serif">
+<defs><linearGradient id="bg3" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#0E1225"/><stop offset="1" stop-color="#10162E"/></linearGradient></defs>
+<rect width="980" height="110" fill="url(#bg3)"/>
+<rect x="2" y="2" width="976" height="106" fill="none" stroke="#2A3358" stroke-width="2"/>
+<text x="490" y="30" text-anchor="middle" font-size="16" font-weight="bold" fill="#F0C674">the trust base — what every proof in this folder may depend on</text>
+<rect x="155" y="46" width="190" height="34" rx="17" fill="#131A33" stroke="#F0C674" stroke-width="2" opacity="0.5"><animate attributeName="opacity" values="0.5;1;1;0.5" dur="4.5s" begin="0.0s" repeatCount="indefinite"/></rect>
+<text x="250" y="68" text-anchor="middle" font-size="14" fill="#F0C674">propext</text>
+<rect x="375" y="46" width="190" height="34" rx="17" fill="#131A33" stroke="#22D3EE" stroke-width="2" opacity="0.5"><animate attributeName="opacity" values="0.5;1;1;0.5" dur="4.5s" begin="1.5s" repeatCount="indefinite"/></rect>
+<text x="470" y="68" text-anchor="middle" font-size="14" fill="#22D3EE">Classical.choice</text>
+<rect x="615" y="46" width="190" height="34" rx="17" fill="#131A33" stroke="#A78BFA" stroke-width="2" opacity="0.5"><animate attributeName="opacity" values="0.5;1;1;0.5" dur="4.5s" begin="3.0s" repeatCount="indefinite"/></rect>
+<text x="710" y="68" text-anchor="middle" font-size="14" fill="#A78BFA">Quot.sound</text>
+<text x="205" y="99" text-anchor="middle" font-size="12" fill="#F2695C">✗ sorryAx — never<animate attributeName="opacity" values="1;0.45;1" dur="2.2s" repeatCount="indefinite"/></text>
+<text x="480" y="99" text-anchor="middle" font-size="12" fill="#F2695C">✗ native_decide — never</text>
+<text x="760" y="99" text-anchor="middle" font-size="12" fill="#3FD16B">✓ subsets audited per theorem</text>
+</svg>

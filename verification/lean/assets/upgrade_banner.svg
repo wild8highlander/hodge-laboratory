@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="150" viewBox="0 0 980 150" font-family="DejaVu Sans, Segoe UI, Arial, sans-serif">
+<defs><linearGradient id="bg1" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#0E1225"/><stop offset="1" stop-color="#1A2246"/></linearGradient></defs>
+<defs><linearGradient id="shine" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="transparent"/><stop offset="1" stop-color="#F0C674"/></linearGradient></defs>
+<rect width="980" height="150" fill="url(#bg1)"/>
+<rect x="2" y="2" width="976" height="146" fill="none" stroke="#2A3358" stroke-width="2"/>
+<rect x="-320" y="0" width="300" height="150" fill="url(#shine)" opacity="0.16"><animate attributeName="x" values="-320;980" dur="5s" repeatCount="indefinite"/></rect>
+<text x="490" y="52" text-anchor="middle" font-size="30" font-weight="bold" fill="#F0C674">LEAN 4 · FIVE PANELS · ONE VERDICT<animate attributeName="opacity" values="1;0.75;1" dur="3s" repeatCount="indefinite"/></text>
+<text x="490" y="86" text-anchor="middle" font-size="16" fill="#E6ECFF">the kernel chapter + the 2026 upgrade — geometry · scope · engine · bridge</text>
+<rect x="85" y="103" width="210" height="30" rx="15" fill="#131A33" stroke="#22D3EE" stroke-width="1.5" opacity="0.55"><animate attributeName="opacity" values="0.55;1;0.55" dur="4s" begin="0.0s" repeatCount="indefinite"/></rect>
+<text x="190" y="123" text-anchor="middle" font-size="13" fill="#22D3EE">2 739 upgrade lines</text>
+<rect x="315" y="103" width="210" height="30" rx="15" fill="#131A33" stroke="#3FD16B" stroke-width="1.5" opacity="0.55"><animate attributeName="opacity" values="0.55;1;0.55" dur="4s" begin="0.8s" repeatCount="indefinite"/></rect>
+<text x="420" y="123" text-anchor="middle" font-size="13" fill="#3FD16B">0 sorry in every proved panel</text>
+<rect x="555" y="103" width="210" height="30" rx="15" fill="#131A33" stroke="#A78BFA" stroke-width="1.5" opacity="0.55"><animate attributeName="opacity" values="0.55;1;0.55" dur="4s" begin="1.6s" repeatCount="indefinite"/></rect>
+<text x="660" y="123" text-anchor="middle" font-size="13" fill="#A78BFA">18 animated GIFs</text>
+<rect x="725" y="103" width="210" height="30" rx="15" fill="#131A33" stroke="#F0C674" stroke-width="1.5" opacity="0.55"><animate attributeName="opacity" values="0.55;1;0.55" dur="4s" begin="2.4000000000000004s" repeatCount="indefinite"/></rect>
+<text x="830" y="123" text-anchor="middle" font-size="13" fill="#F0C674">exit 0 × 5</text>
+</svg>

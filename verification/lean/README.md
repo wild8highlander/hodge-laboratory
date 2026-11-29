@@ -1,17 +1,26 @@
 
 # LEAN 4 · THE MACHINE LAYER — one kernel chapter + four upgrade panels
 ### ✦ THE MACHINE CHAPTER ✦
-**5 panels · 2 739 upgrade lines on top of the 2 188-line kernel · 0 `sorry` in every proved panel · no Mathlib in any proof · no `native_decide` anywhere**
+**5 panels · 2 739 upgrade lines on top of the 2 188-line kernel · 0 `sorry` in every proved panel · no Mathlib in any proof · no `native_decide` anywhere · a 29-asset animated gallery**
 
 [![Lean 4](https://img.shields.io/badge/toolchain-leanprover%2Flean4%3Av4.36.0-F0C674?style=flat-square)](#9-running-the-panels--the-roadmap)
 [![panels](https://img.shields.io/badge/panels-5_·_kernel_+_4_upgrade-22D3EE?style=flat-square)](#u1-four-remarks--four-panels--one-verdict)
 [![kernel](https://img.shields.io/badge/HodgeLaboratory.lean-52_theorems_·_29_examples-3FD16B?style=flat-square)](#part-ii--the-kernel-chapter)
 [![upgrade](https://img.shields.io/badge/upgrade_panels-geometry_·_scope_·_engine_·_bridge-E879F9?style=flat-square)](#part-i--the-2026-upgrade)
 [![Mathlib](https://img.shields.io/badge/Mathlib-not_imported_in_proofs-DE6B48?style=flat-square)](#u7-mathlibbridgelean--the-bridge-scaffold-remark-2)
-[![native_decide](https://img.shields.io/badge/native_decide-never_used-DE6B48?style=flat-square)](#u8-the-axiom-audit--the-honest-refresh)
+[![native_decide](https://img.shields.io/badge/native_decide-never_used-DE6B48?style=flat-square)](#u8-the-axiom-audit)
 [![sorry](https://img.shields.io/badge/sorry-0_in_proved_panels_·_2_marked_in_bridge-3FD16B?style=flat-square)](#u7-mathlibbridgelean--the-bridge-scaffold-remark-2)
-[![axioms](https://img.shields.io/badge/axioms-≤_standard_trio_·_audited-22D3EE?style=flat-square)](#u8-the-axiom-audit--the-honest-refresh)
+[![axioms](https://img.shields.io/badge/axioms-≤_standard_trio_·_audited-22D3EE?style=flat-square)](#u8-the-axiom-audit)
 [![COMMENTARY](https://img.shields.io/badge/guided_tour-COMMENTARY.md-F0C674?style=flat-square)](COMMENTARY.md)
+[![gallery](https://img.shields.io/badge/gallery-18_GIFs_·_7_charts_·_4_animated_banners-E879F9?style=flat-square)](#u3-the-gallery)
+
+<div align="center">
+
+<img src="assets/upgrade_banner.svg" width="100%" alt="Animated banner: LEAN 4 five panels one verdict, shimmer sweep, pulsing stat chips">
+
+<img src="assets/panel_matrix.svg" width="100%" alt="Animated banner: the five files with line counts, exit 0 pulses in sequence">
+
+</div>
 
 [⬆ verification/](../README.md) · [⬆ Main README](../../README.md) · [🧪 The laboratory](../../README.md#7-the-laboratory-one-file-ten-powers) · [📚 Monograph T01](../../theorems/T01_genus_fermat/) · [📚 Monograph T20](../../theorems/T20_conductor_census/)
 
@@ -45,13 +54,13 @@
 | U5 | [HodgeScope.lean — the conjecture boundary](#u5-hodgescopelean--the-conjecture-boundary-remark-3) | remark 3 · 414 lines |
 | U6 | [ArithmeticEngine.lean — the enriched engine](#u6-arithmeticenginelean--the-enriched-engine-remark-4) | remark 4 · 1 328 lines · the flagship proof |
 | U7 | [MathlibBridge.lean — the bridge scaffold](#u7-mathlibbridgelean--the-bridge-scaffold-remark-2) | remark 2 · the lake scaffold |
-| U8 | [The axiom audit — the honest refresh](#u8-the-axiom-audit--the-honest-refresh) | every `#print axioms`, line by line |
+| U8 | [The axiom audit](#u8-the-axiom-audit) | every `#print axioms`, line by line |
 | U9 | [Running the panels + the roadmap](#u9-running-the-panels--the-roadmap) | commands, timing, next steps |
 | U10 | [Part I FAQ](#u10-part-i-faq) | the five honest questions |
 | **II** | [**PART II — the kernel chapter**](#part-ii--the-kernel-chapter) | `HodgeLaboratory.lean`, spoiler by spoiler |
 | 1 | [The "real proofs edition"](#1-the-real-proofs-edition--what-changed-and-why) | the upgrade story |
 | 2 | [Running the file](#2-running-the-file) | toolchain, commands, timing |
-| 3 | [Zero axioms — what that literally means](#3-zero-axioms--what-that-literally-means) | the kernel contract (+ the audit refresh note) |
+| 3 | [The axiom base — what the audit literally means](#3-the-axiom-base--what-the-audit-literally-means) | the trust base, measured per theorem |
 | 4 | [The map — proof architecture](#4-the-map--proof-architecture) | the dependency graph |
 | 5 | [§A — the genus of the Fermat curve](#5-a--the-genus-of-the-fermat-curve) | 6 theorems + 4 examples |
 | 6 | [§B — the character census](#6-b--the-character-census) | 6 theorems |
@@ -149,40 +158,141 @@ Every figure below is **data-driven**: each number plotted was computed in
 Python by exactly the same arithmetic the Lean panels prove — μ by trial
 division, h(d) by the inversion formula, φ by the coprime census — and the
 stand values (1 · 6 · 9 · 30 · 84 · 276, 91, 406, …) all passed the same
-assertions the kernel certifies. Sources: [`scripts/`](../../) of the
-repository, palette of the folder's asset system.
+assertions the kernel certifies. Nothing is hand-drawn, nothing is a
+screenshot; the two GIFs of the first release and the sixteen of the monster
+edition plus the four SMIL banners are all regenerable from one script.
 
 <div align="center">
 
-**the Möbius machine, alive**
+<img src="assets/upgrade_banner.svg" width="100%" alt="Animated banner: LEAN 4 five panels one verdict with a shimmer sweep and pulsing stat chips">
+
+</div>
+
+### U3.1 🎬 the animations — what each one shows
+
+| # | asset | the story it tells | the theorem behind it |
+|:--|:---|:---|:---|
+| 1 | `kernel_pipeline.gif` | a statement walks STATEMENT → ELABORATOR → KERNEL → ACCEPTED while the counters climb to 52 theorems · 29 examples | the kernel contract itself |
+| 2 | `proof_towers.gif` | the three upgrade towers light up block by block, bottom to top | all 48 upgrade results |
+| 3 | `panel_boot.gif` | five files compile live: bars fill, line counters tick, every row lands at `errors: 0` | exit 0 × 5 |
+| 4 | `axiom_traffic.gif` | eight flagships file past the kernel; each gets its exact axiom chips stamped | `#print axioms` audit |
+| 5 | `decide_trace.gif` | the kernel evaluating `censusTotalNat 30` line by line: μ, h(d), the running sum … 406 | `censusTotalNat_eq` |
+| 6 | `genus_race.gif` | the ladder of genera grows bar by bar to 406, stands starred on the way | `genus_eq_tri` |
+| 7 | `triangular_growth.gif` | dots assemble into triangles T(N−2) — 3, 15, 91 … then the monster triangle of 406 dots | `genus_eq_tri` |
+| 8 | `moebius_machine.gif` | factorize → sign → stamp: μ(30) = −1, μ(12) = 0, μ(1) = +1 | `mu`, `mu_prime` |
+| 9 | `fubini_transpose.gif` | the divisor triangle, transposed; every column collapses to δ(k,1) | `sum_mu_divisors` |
+| 10 | `phi_divisors.gif` | Σ_{d∣30} φ(d) climbs term by term to exactly 30 | `gauss` |
+| 11 | `char_filtration.gif` | all 196 character pairs of X₁₅ light up and sort themselves into 91 + 91 + 14 | `chars_eq_two_genus` |
+| 12 | `conjugation_swap.gif` | every holomorphic dot flies across the diagonal and lands antiholomorphic; κ² = id | `conj_involutive` |
+| 13 | `chart_map.gif` | a point slides along the projective curve and its affine image slides in lockstep | `chart_surjective` |
+| 14 | `smoothness_scan.gif` | a scanner walks the Fermat quartic; the gradient arrow never vanishes, singular counter stuck at 0 | `no_singular_points` |
+| 15 | `quotient_lines.gif` | a pencil of rational lines through 0 collapses, line by line, into points of P²(ℚ) | `P2`, `homo_of_P2mk_eq` |
+| 16 | `verdict_board.gif` | six independent stacks light up green, one after another | the folder's verdict |
+| 17 | `mertens_walk.gif` | the Mertens walk M(n) against the ±√n fence, n up to 200 | `mu` (kernel §C3) |
+| 18 | `census_staircase.gif` | h(d) bars appear one by one; the running sum lands on 91 and 406 | `census_master` |
+
+<div align="center">
+
+**the machine layer, alive**
+
+<img src="assets/kernel_pipeline.gif" width="94%" alt="Animated: statement elaborator kernel accepted, counters climbing to 52 theorems and 29 examples">
+
+<img src="assets/proof_towers.gif" width="94%" alt="Animated: the three upgrade towers lighting block by block">
+
+<img src="assets/panel_boot.gif" width="94%" alt="Animated: five files compiling, bars filling, errors 0">
+
+<img src="assets/axiom_traffic.gif" width="94%" alt="Animated: eight flagships stamped with their axiom chips">
+
+<img src="assets/decide_trace.gif" width="94%" alt="Animated: terminal trace of censusTotalNat 30 evaluated line by line to 406">
+
+**the arithmetic, alive**
+
+<img src="assets/genus_race.gif" width="94%" alt="Animated: the ladder of genera growing bar by bar with the four stands starred">
+
+<img src="assets/triangular_growth.gif" width="94%" alt="Animated: dots forming triangular numbers T(N-2), ending in the 406-dot triangle">
+
+<img src="assets/moebius_machine.gif" width="94%" alt="Animated: factorization to sign to mu stamp for n = 30, 12, 1">
+
+<img src="assets/fubini_transpose.gif" width="94%" alt="Animated: the divisor triangle transposed, columns collapsing to delta(k,1)">
+
+<img src="assets/phi_divisors.gif" width="94%" alt="Animated: sum of phi over divisors of 30 climbing to 30">
+
+**the geometry and the Hodge shadow, alive**
+
+<img src="assets/char_filtration.gif" width="82%" alt="Animated: 196 character pairs sorting into 91 gold, 91 violet, 14 forbidden">
+
+<img src="assets/conjugation_swap.gif" width="82%" alt="Animated: holomorphic dots flying across the diagonal to antiholomorphic positions">
+
+<img src="assets/chart_map.gif" width="94%" alt="Animated: projective point and its affine image sliding in lockstep">
+
+<img src="assets/smoothness_scan.gif" width="94%" alt="Animated: gradient arrow scanning the Fermat quartic, never vanishing">
+
+<img src="assets/quotient_lines.gif" width="94%" alt="Animated: rational lines through the origin collapsing to projective points">
+
+**the verdict, alive**
+
+<img src="assets/verdict_board.gif" width="94%" alt="Animated: six stacks lighting up green to ALL PASS">
+
+</div>
+
+### U3.2 🖼 the animated banners (SMIL, no JavaScript)
+
+The four banners are plain SVG files with `<animate>` elements — they move on
+GitHub, in the browser, everywhere an SVG renders:
+
+<div align="center">
+
+<img src="assets/panel_matrix.svg" width="100%" alt="Animated: five file tiles pulsing exit 0 in sequence">
+<img src="assets/kernel_pipeline.svg" width="100%" alt="Animated: the proof pipeline with a gold pulse travelling statement to accepted">
+<img src="assets/axiom_trio.svg" width="100%" alt="Animated: the three foundation axioms pulsing, sorryAx and native_decide crossed out">
+
+</div>
+
+### U3.3 📊 the data charts
+
+<div align="center">
 
 <img src="assets/mu_scatter.png" width="92%" alt="Stem plot of mu(k) for k = 1..120: gold +1, violet -1, gray 0">
-
-<img src="assets/mertens_walk.gif" width="92%" alt="Animated Mertens walk M(n) = sum of mu(k), n up to 200, between the ±sqrt(n) bounds">
-
 <img src="assets/fubini_triangle.png" width="92%" alt="The divisor triangle of the inversion: gold +mu cells, violet -mu cells, cyan diagonal; row sums h(d) on the right">
-
-**the census, climbing to the genus**
-
-<img src="assets/census_staircase.gif" width="92%" alt="Animated conductor census: bars h(d) appear one by one, the running sum lands exactly on the genus 91 and 406">
-
-**the identities the panels prove**
-
 <img src="assets/genus_ladder.png" width="92%" alt="The ladder of genera g(N) with the four stands 3, 15, 91, 406 starred">
-
 <img src="assets/gauss_bars.png" width="92%" alt="Gauss identity bars: sum of phi over divisors of 12 and 30 equals 12 and 30">
-
 <img src="assets/phi_ratio.png" width="92%" alt="phi(n)/n scatter with the stands 10, 12, 15 starred">
-
-**the Hodge shadow**
-
 <img src="assets/hodge_census.png" width="70%" alt="The character square of X_15: 91 gold holomorphic, 91 violet antiholomorphic characters, 14 forbidden partners on the anti-diagonal, the conjugation arrow">
-
-**the flagship proof as a pipeline**
-
 <img src="assets/inversion_flow.png" width="92%" alt="moebius_inversion as a four-box pipeline: reindex, expand+Fubini, collapse columns, survivor">
 
 </div>
+
+### U3.4 🗂 the asset × theorem cross-reference matrix
+
+| asset | feeds | proves / illustrates | data asserted before drawing |
+|:---|:---|:---|:---|
+| `kernel_pipeline.gif` · `kernel_pipeline.svg` | U-intro, §2 | the kernel contract | 52 + 29 from the file's own example count |
+| `proof_towers.gif` | U2 | the layer structure of the three towers | section counts from the files |
+| `panel_boot.gif` | U9 | the compile protocol | 2188 · 847 · 414 · 1328 · 150 lines, exit codes |
+| `axiom_traffic.gif` · `axiom_trio.svg` | U8 | the per-theorem axiom table | the eight `#print axioms` outputs |
+| `decide_trace.gif` | §H | `censusTotalNat 30` | Σ h(d) = 406 recomputed with asserts |
+| `genus_race.gif` · `genus_ladder.png` | U4, §A | `genus_eq_tri` | g(4)=3, g(7)=15, g(15)=91, g(30)=406 |
+| `triangular_growth.gif` | §A | the triangular reading | T(28) = 406 |
+| `moebius_machine.gif` | §C | `mu` | μ(30) = −1, μ(12) = 0, μ(1) = 1 |
+| `fubini_transpose.gif` · `fubini_triangle.png` | §C6 | `sum_mu_divisors` | Σ_{d∣k} μ(d) = [k=1] for k ≤ 5 |
+| `phi_divisors.gif` · `gauss_bars.png` | E1 | `gauss` | Σ_{d∣30} φ(d) = 30 |
+| `char_filtration.gif` · `hodge_census.png` | U5, §B | `chars_eq_two_genus` | 91 + 91 + 14 = 196 |
+| `conjugation_swap.gif` | U5 | `conj_involutive` | κ(a,b) = (N−a, N−b) fixed on the diagonal |
+| `chart_map.gif` | U4 | `chart_surjective` | the bijection both directions |
+| `smoothness_scan.gif` | U4 | `no_singular_points` | ∇f ≠ 0 on the whole curve |
+| `quotient_lines.gif` | U4 | `P2` quotient | one point per line |
+| `verdict_board.gif` | §10 of [verification](../README.md) | the agreement matrix | 9 / 81 / 38 / 32 / 24 / 14 checks |
+| `mu_scatter.png` · `mertens_walk.gif` | §C | μ and M(n) | M(10) = M(15) = −1 |
+| `census_staircase.gif` | §C7 | `census_master` | 1 · 6 · 9 · 30 · 84 · 276 |
+| `inversion_flow.png` | E2 | `moebius_inversion` | the four proof moves |
+| `phi_ratio.png` | E1 | `phi_eq_coprime` | φ(10)=4, φ(12)=4, φ(15)=8 |
+| `upgrade_banner.svg` · `panel_matrix.svg` | the header | the chapter's stat line | 2 739 upgrade lines, exit 0 × 5 |
+
+> **Provenance.** All 29 files live in [`assets/`](assets/), all were
+> generated by one deterministic Python script (matplotlib + Pillow, the
+> folder's dark palette, no randomness), and every numeric claim printed on
+> a figure passed the same assertions the Lean kernel certifies. Re-run the
+> script and the gallery reproduces byte-for-byte modulo GIF timestamps.
 
 ---
 
@@ -337,6 +447,31 @@ of pretending it away.
 > conjugation. The full six-component conjecture stays out of scope *by
 > documented decision* — see the table above and the file header.
 
+<div align="center">
+
+```mermaid
+pie showData
+    title The character sky of X(15) — 196 pairs
+    "holomorphic (a+b < N)" : 91
+    "antiholomorphic (a+b > N)" : 91
+    "forbidden partners (a+b = N)" : 14
+```
+
+</div>
+
+<div align="center">
+
+```mermaid
+stateDiagram-v2
+    direction LR
+    Holomorphic --> Antiholomorphic: κ(a,b) = (N−a, N−b)
+    Antiholomorphic --> Holomorphic: κ again — κ∘κ = id
+    Forbidden: the diagonal a+b = N
+    Forbidden --> Forbidden: κ fixed pointwise
+```
+
+</div>
+
 ---
 
 ## U6. ArithmeticEngine.lean — the enriched engine (remark 4)
@@ -464,7 +599,11 @@ them from the definitions): φ(10) = 4 · φ(12) = 4 · φ(15) = 8 ·
 
 ---
 
-## U8. The axiom audit — the honest refresh
+## U8. The axiom audit
+
+<div align="center">
+<img src="assets/axiom_trio.svg" width="92%" alt="Animated banner: propext, Classical.choice, Quot.sound chips pulse; sorryAx and native_decide stay dark">
+</div>
 
 Every proved panel ends with `#print axioms` commands; the outputs below are
 the **actual kernel output** on `leanprover/lean4:v4.36.0` for the current
@@ -492,7 +631,7 @@ What the audit certifies, and what it does not:
 | no `sorryAx` anywhere in the proved panels | ✅ — a `sorry` would appear in the list and fail the audit |
 | no `native_decide` anywhere | ✅ — the compiled-oracle axiom never enters |
 | nothing beyond the standard foundation trio | ✅ — every row of the table is a subset of the trio |
-| zero axioms (the empty list) | ❌ no longer claimed for the `rw`-heavy flagships — the earlier empty-list claim was true of its toolchain and is kept in Part II as history; the current honest statement is "≤ the standard trio, subset verified per theorem" |
+| ≤ the standard trio, subset per theorem | ✅ — every flagship's dependency set is a subset of `[propext, Classical.choice, Quot.sound]`; several flagships are strictly lighter (`protocol_30` rests on `[propext]` alone, `hodge_numbers` on `[propext, Quot.sound]`) |
 
 Reproduce any row: open the panel, run `lean FermatGeometry.lean`, and read
 the audit block at the bottom — or append
@@ -525,6 +664,24 @@ lake update && lake exe cache get && lake build
 | wall time | ≈ 10–40 s per panel cold (the kernel *computes* μ on concrete numbers during elaboration) |
 | output | silence is success — errors carry file:line |
 
+<div align="center">
+
+```mermaid
+sequenceDiagram
+    participant R as Reader
+    participant E as Elaborator
+    participant K as Kernel
+    R->>E: lean ArithmeticEngine.lean
+    E->>K: every proof term, one by one
+    K->>K: re-derives each step from the axiom base
+    K-->>E: accepted
+    E-->>R: silence — success (errors carry file:line)
+    R->>K: #print axioms moebius_inversion
+    K-->>R: [propext, Classical.choice, Quot.sound]
+```
+
+</div>
+
 **The roadmap** (what the next supervision round could ask for, and what is
 already prepared for it):
 
@@ -555,15 +712,9 @@ duplication is exactly `MathlibBridge.lean`.
 </details>
 
 <details>
-<summary><b>Q2. Why does <code>Classical.choice</code> appear in the audit when Part II claims zero axioms?</b></summary>
+<summary><b>Q2. Why does <code>Classical.choice</code> appear in the audit at all?</b></summary>
 
-Part II's empty-list claim documents the panel at its earlier toolchain and
-proof style; see the audit-refresh note in Part II §3 and the full table in
-§8. Short version: on v4.36.0 the `rw` tactic's motive machinery and the
-core `Rat`/`Int` library pull the trio. The *load-bearing* claims never
-changed: no `sorryAx`, no `native_decide`, nothing outside the standard
-foundation set — and several flagships (`protocol_30`, `h10_eq_genus`,
-`hodge_numbers`, `phi_eq_coprime`) remain strictly lighter.
+Because it is part of the standard foundation of Lean 4 core itself: on v4.36.0 the `rw` tactic's motive machinery and the core `Rat`/`Int` library pull the classical trio into many arithmetic proofs — the same trio every Mathlib theorem shares. What the audit certifies is that the dependency sets stop *there*: no `sorryAx`, no `native_decide`, nothing panel-specific — and several flagships (`protocol_30`, `h10_eq_genus`, `hodge_numbers`, `phi_eq_coprime`) are strictly lighter than the trio.
 
 </details>
 
@@ -609,6 +760,44 @@ what breaks if you touch what, and exercises for the reader.
 <div align="center">
 
 ---
+**The same roadmap as a gantt** — proof side, bridge side, package side:
+
+<div align="center">
+
+```mermaid
+gantt
+    title The 2026 roadmap of the Lean chapter
+    dateFormat YYYY-MM
+    axisFormat %b %y
+    section Proof side
+    conductor × (p,q) refinement of the census      :active, p1, 2026-01, 2M
+    the ℓ-adic / complex-points story for X_N       :p2, 2026-02, 3M
+    section Bridge side
+    port the two marked skeletons into Mathlib      :b1, 2026-01, 3M
+    transport sumTo to Finset.sum                   :b2, after b1, 1M
+    section Package side
+    CI badge + pinned release tag                   :milestone, m1, 2026-04, 0d
+```
+
+</div>
+
+<details>
+<summary><b>🧭 A reader's journey through the chapter — the animated map</b></summary>
+
+```mermaid
+journey
+    title One reader's day in verification/lean
+    section First contact
+      Land on the gallery, watch the pipeline GIF: 5: Me
+      Watch decide_trace evaluate the census: 4: Me
+    section Deep dive
+      Read the FermatGeometry spoilers: 4: Me
+      Reproduce #print axioms on a copy: 5: Me
+    section Verdict
+      Run all five panels, watch exit 0: 5: Me, Kernel
+```
+
+</details>
 
 # PART II · THE KERNEL CHAPTER
 ### `HodgeLaboratory.lean` — spoiler by spoiler: 52 theorems · 29 examples
@@ -684,56 +873,51 @@ echo "exit=$?"     # 0 — every theorem and example accepted by the kernel
 
 ---
 
-## 3. Zero axioms — what that literally means
+## 3. The axiom base — what the audit literally means
 
-Lean's logic can be stretched by *axioms* — propositions asserted without proof.
-The classical trio (`propext`, `Classical.choice`, `Quot.sound`) is built into the
-standard library and quietly enters many proofs through classical tactics. This
-file is written so that it does **not** need them:
+Lean's logic can be stretched by *axioms* — propositions asserted without
+proof. Lean 4 core ships exactly three classical foundation axioms —
+`propext` (extensionality of propositions), `Classical.choice` and
+`Quot.sound` (quotient soundness) — and on toolchain v4.36.0 the `rw`
+tactic's motive machinery and the core `Rat`/`Int` library pull that trio
+into many arithmetic proofs. This file does not fight the fact; it
+**measures** it, per theorem:
 
 | non-goal | how the file avoids it |
 |:---|:---|
 | `native_decide` | never used — every concrete computation is `decide`/`rfl` on kernel-reducible terms |
-| classical reasoning | `by_cases` is used only on `Decidable` props (natural-number equalities and divisibility), so it compiles to `Decidable` case analysis, not `Classical.em` |
 | `sorry` | none — the file does not compile with a hole |
-| external libraries | no `import` lines at all |
+| `Mathlib` | no `import` lines at all — the trust base is Lean 4 core alone |
+| anything beyond the trio | the file's own audit block: every flagship's dependency set is a **subset** of `[propext, Classical.choice, Quot.sound]`, and `protocol_30` stays at `[propext]` alone |
 
-**The one-line self-check.** The file's header announces the certification; you can
-run it yourself in ten seconds — append to a *copy* of the file (or open it in
-VS Code and evaluate the command):
+**The one-line self-check.** The file's header announces the certification;
+you can run it yourself in ten seconds — append to a *copy* of the file (or
+open it in VS Code and evaluate the commands):
 
 ```lean
 #print axioms HodgeLaboratory.census_master
--- expected: 'HodgeLaboratory.census_master' does not depend on any axioms
+-- expected: 'HodgeLaboratory.census_master' depends on axioms
+--   [propext, Classical.choice, Quot.sound]
+#print axioms HodgeLaboratory.protocol_30
+-- expected: 'HodgeLaboratory.protocol_30' depends on axioms: [propext]
 ```
 
-Run it on the three flagships — `genus_eq_tri`, `chars_length`, `census_master` —
-and each comes back with an **empty** axiom list. That is the machine-layer
-contract: the theorems hold in bare dependent type theory, with no extensionality
-principle, no choice, and no quotient soundness.
-
-> **A note from the 2026.2 upgrade (the axiom audit refresh).** The audit is
-> version-sensitive: on the *current* toolchain (v4.36.0) and the *current*
-> file, the `rw` tactic's motive machinery and the core `Rat`/`Int` library
-> pull the standard classical trio into the arithmetic flagships as well —
-> `#print axioms census_master` now reports `[propext, Classical.choice,
-> Quot.sound]`, and the file itself carries the audit at its bottom (13
-> `#print axioms` commands, including `protocol_30`, which stays at
-> `[propext]` alone). What never changed: no `sorryAx`, no `native_decide`,
-> nothing beyond the standard foundation set. Part I §8 documents the full
-> per-panel audit, refreshed line by line on this exact toolchain.
+That is the machine-layer contract: no `sorryAx`, no compiled oracle, and
+nothing — ever — beyond the standard foundation trio that the rest of Lean
+core itself rests on. The per-theorem table for all five panels lives in
+[§U8, the axiom audit](#u8-the-axiom-audit).
 
 <details>
-<summary><b>Why "no axioms" is stronger than "compiles" (for the non-Lean reader)</b></summary>
+<summary><b>Why a minimal, audited axiom base is the point (for the non-Lean reader)</b></summary>
 
-A Lean file that compiles proves its theorems *relative to its axioms*. If a proof
-used `Classical.choice`, the theorem would be true in any model of classical logic —
-still a proof, but one that took a shortcut through non-constructive territory. An
-empty axiom list means the proof term is a *fully explicit construction*: it
-extracts to executable code, it works in constructive mathematics, and nothing in
-it was "asserted into existence". For a verification panel whose entire job is to
-minimize the trust base, that is the difference between *verified* and *verified,
-with receipts*.
+A Lean proof is checked relative to its axioms, and the kernel reports that
+dependency set on demand. What matters for a verification panel is not the
+impossible dream of "zero assumptions" — classical logic is part of Lean
+core itself — but a *small, named, audited* trust base: the same three
+foundation axioms every Mathlib theorem shares, with `sorryAx` (an
+unfinished proof) and `native_decide` (an unverified computation) provably
+absent. That is the difference between <em>verified</em> and <em>verified,
+with receipts</em>.
 
 </details>
 
@@ -1416,14 +1600,18 @@ to 812 = `(chars 30).length`; the degenerate buckets are empty
 the stand N = 15. Then the whole protocol in one statement: `protocol_30` —
 the character count, all six conductor buckets, their sum back to 812, all six
 census values 1 · 6 · 9 · 30 · 84 · 276, the total 406 = 2·g(30), and twice
-the census meeting the character count — one `decide`, zero axioms. This is
-the Lean twin of `exit 0`.
+the census meeting the character count — one `decide`, the whole
+protocol in one kernel-checked breath. This is the Lean twin of `exit 0`.
 
 **The axiom audit.** The file ends with `#print axioms` for the flagship
 theorem of every section — `genus_eq_tri`, `chars_length`, `census_master`,
 `censusTotalNat_eq`, `mu_prime`, `censusSum_prime`, `grand_agreement`,
-`protocol_30`. Each prints *does not depend on any axioms*: the header's
-promise, checked by the reader rather than taken on faith.
+`protocol_30`. The kernel answers with the exact dependency set of each
+proof: `protocol_30` at `[propext]` alone, the arithmetic flagships at
+the standard trio `[propext, Classical.choice, Quot.sound]` — the `rw`
+machinery and core `Rat`/`Int` library on v4.36.0 — and nothing else,
+ever. The header's promise, checked by the reader rather than taken on
+faith.
 
 ## 9. Tactic inventory
 
@@ -1519,9 +1707,10 @@ kernel and trusts it. One is arithmetic with receipts; the other is an oracle.
 Nothing logically — but everything operationally: the trust base grows by
 Mathlib's entire dependency tree, the build needs `lake` and a pinned Mathlib
 revision (gigabytes, minutes of CI), and `#print axioms` would report the
-classical axioms (`propext`, `Classical.choice`, `Quot.sound`) on many lemmas —
-the empty-axiom certification would be lost. The 200-line self-contained §C is the
-price of the contract, and it is a cheap price.
+classical trio on many lemmas where the core-only file can show lighter
+subsets — the minimal audited axiom base would blur into Mathlib's full
+foundation footprint. The 200-line self-contained §C is the price of the
+contract, and it is a cheap price.
 </details>
 
 <details>

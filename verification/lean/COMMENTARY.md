@@ -21,6 +21,7 @@
 | 6 | [MathlibBridge.lean — the bridge scaffold](#6-mathlibbridgelean--the-bridge-scaffold) | 148 lines |
 | 7 | [What breaks if you touch what](#7-what-breaks-if-you-touch-what) | all |
 | 8 | [Exercises for the reader](#8-exercises-for-the-reader) | all |
+| 9 | [The asset map — what to watch, file by file](#9-the-asset-map--what-to-watch-file-by-file) | all 29 assets |
 
 ---
 
@@ -390,6 +391,58 @@ needs Mathlib.
 6. **The bridge's first new row.** After building the lake scaffold,
    prove `sumTo_eq_finset_sum : sumTo f n = ∑ d ∈ Finset.range (n+1), f d`
    by induction on n with `Finset.sum_range_succ`.
+
+## 9. The asset map — what to watch, file by file
+
+The gallery in [`assets/`](assets/) — eighteen GIFs, seven charts, four
+SMIL-animated SVG banners — is not decoration: every animation dramatizes one
+specific theorem of one specific file. Read the code with the matching GIF
+running; the two tell the same story in two languages. (The full asset ×
+theorem matrix lives in [README §U3.4](README.md#u34--the-asset--theorem-cross-reference-matrix).)
+
+While reading **HodgeLaboratory.lean** (§2 above):
+
+- `kernel_pipeline.gif` — what "compiles" means here: the kernel re-derives
+  every step; the counters end at 52 + 29.
+- `decide_trace.gif` — the inside of the `decide` in `censusTotalNat 30`:
+  μ, h(d) and the running sum to 406, line by line.
+- `census_staircase.gif` — the h(d) staircase for the two stands; the running
+  sum lands exactly on 91 and 406.
+- `mertens_walk.gif`, `mu_scatter.png` — the μ-machine of §C at work.
+
+While reading **FermatGeometry.lean** (§3 above):
+
+- `quotient_lines.gif` — why P²(ℚ) is a *quotient*: each line through 0
+  collapses to one point (`Pt3` / `Homo` / `P2`).
+- `chart_map.gif` — the chart Z ≠ 0 bijection (`chartEmbed_injective`,
+  `chart_surjective`), with the point at infinity made explicit.
+- `smoothness_scan.gif` — the gradient never vanishes on the curve; the
+  only simultaneous zero of the partials is (0,0,0), not a projective point.
+- `genus_race.gif`, `triangular_growth.gif` — `genus_eq_tri`, the arithmetic
+  side the geometry lands on.
+
+While reading **HodgeScope.lean** (§4 above):
+
+- `char_filtration.gif` — the 196 pairs sorting themselves into 91 gold +
+  91 violet + 14 forbidden; the census *is* the Hodge shadow.
+- `conjugation_swap.gif` — κ flying every holomorphic dot across the
+  diagonal: `conj_involutive`, `conj_maps_hol_to_antihol`.
+
+While reading **ArithmeticEngine.lean** (§5 above):
+
+- `moebius_machine.gif` — μ from the factorization, three stamps.
+- `fubini_transpose.gif` — the transpose + the column collapse
+  `Σ_{d∣k} μ(d) = [k=1]`: the two moves every hard theorem here reuses.
+- `phi_divisors.gif`, `gauss_bars.png`, `phi_ratio.png` — `gauss` and
+  `phi_eq_coprime`.
+
+While reading **MathlibBridge.lean** (§6 above):
+
+- `panel_boot.gif` — the five files against one toolchain; the bridge is
+  the row that stays honest about needing the lake environment.
+- `axiom_traffic.gif` / `axiom_trio.svg` — the audited trust base every
+  panel shares; the bridge is what would widen it, deliberately and
+  explicitly.
 
 ---
 
