@@ -1,20 +1,28 @@
-name: Lean CI — panels, audit, Mathlib bridge
+name: Lean CI — panels, axiom audit
 
-# Verification of the Lean formalization (verification/lean):
+# Verification of the Lean formalization (verification/lean), CORE ONLY:
 #   1. the four import-free proof panels must compile on the pinned
 #      toolchain (leanprover/lean4:v4.36.0, see lean-toolchain);
 #   2. `lake build` + `lake test` must succeed with a clean axiom audit
 #      (no sorryAx anywhere);
 #   3. the reproducibility audit (scripts/audit.sh) must pass:
-#      no sorry / native_decide in the proved panels;
-#   4. the Mathlib-facing surface (`Bridge`) must build against Mathlib
-#      pinned at fc4f59e577feb1a4956671bc04ac18aaaf8cd842, using the
-#      Mathlib olean cache (no Mathlib compilation).
+#      no sorry / native_decide in the proved panels.
+#
+# The Mathlib-facing surface (`Bridge`) is checked SEPARATELY in
+# bridge.yml — manually, weekly, and after merges to main — so that
+# everyday pull requests never fail because of the Mathlib machinery,
+# which cannot be pre-verified on a phone.
 
 on:
   push:
     branches: [ main, master ]
+    paths:
+      - 'verification/lean/**'
+      - '.github/workflows/lean.yml'
   pull_request:
+    paths:
+      - 'verification/lean/**'
+      - '.github/workflows/lean.yml'
   workflow_dispatch:
 
 concurrency:
@@ -54,32 +62,3 @@ jobs:
 
       - name: Reproducibility audit (standalone compiles, sorry / native_decide, axioms)
         run: bash scripts/audit.sh
-
-  mathlib-bridge:
-    name: Mathlib bridge (pinned fc4f59e577 + cached oleans)
-    runs-on: ubuntu-24.04
-    timeout-minutes: 90
-    steps:
-      - name: Checkout
-        uses: actions/checkout@v7
-
-      - name: Install elan (toolchain from lean-toolchain)
-        run: |
-          curl -sSf https://elan.lean-lang.org/elan-init.sh | sh -s -- -y
-          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
-
-      - name: Cache .lake (packages + Mathlib oleans)
-        uses: actions/cache@v6
-        with:
-          path: verification/lean/.lake
-          key: lake-bridge-${{ runner.os }}-${{ hashFiles('verification/lean/lean-toolchain', 'verification/lean/lake-manifest.json') }}
-          restore-keys: lake-bridge-${{ runner.os }}-
-
-      - name: Verify the manifest pin (mathlib @ fc4f59e577feb1a4956671bc04ac18aaaf8cd842)
-        run: grep -q 'fc4f59e577feb1a4956671bc04ac18aaaf8cd842' lake-manifest.json
-
-      - name: Fetch the Mathlib kernel-checked olean cache
-        run: lake exe cache get
-
-      - name: Build the Mathlib-facing surface
-        run: lake build Bridge

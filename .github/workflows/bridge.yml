@@ -1,0 +1,62 @@
+name: Lean Mathlib bridge (on demand)
+
+# The Mathlib-facing surface (`Bridge`, verification/lean/HodgeLab/
+# MathlibBridge.lean) is checked against Mathlib pinned at
+# fc4f59e577feb1a4956671bc04ac18aaaf8cd842, using the kernel-checked
+# olean cache (no Mathlib compilation — minutes on a cache hit).
+#
+# It is deliberately NOT part of the pull-request checks (see lean.yml):
+# the Mathlib olean cache is a ~1 GB download that cannot be pre-run
+# on a phone, so a bridge failure there would block everyday work.
+# This workflow runs only:
+#   * manually — Actions tab -> "Run workflow" (works from a phone);
+#   * on a weekly schedule (sanity check of the Mathlib pin);
+#   * after pushes to main/master that touch verification/lean.
+
+on:
+  push:
+    branches: [ main, master ]
+    paths:
+      - 'verification/lean/**'
+      - '.github/workflows/bridge.yml'
+  schedule:
+    - cron: '0 4 * * 1'   # Mondays 04:00 UTC
+  workflow_dispatch:
+
+concurrency:
+  group: lean-bridge-${{ github.ref }}
+  cancel-in-progress: true
+
+defaults:
+  run:
+    working-directory: verification/lean
+
+jobs:
+  mathlib-bridge:
+    name: Mathlib bridge (pinned fc4f59e577 + cached oleans)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Install elan (toolchain from lean-toolchain)
+        run: |
+          curl -sSf https://elan.lean-lang.org/elan-init.sh | sh -s -- -y
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+
+      - name: Cache .lake (packages + Mathlib oleans)
+        uses: actions/cache@v6
+        with:
+          path: verification/lean/.lake
+          key: lake-bridge-${{ runner.os }}-${{ hashFiles('verification/lean/lean-toolchain', 'verification/lean/lake-manifest.json') }}
+          restore-keys: lake-bridge-${{ runner.os }}-
+
+      - name: Verify the manifest pin (mathlib @ fc4f59e577feb1a4956671bc04ac18aaaf8cd842)
+        run: grep -q 'fc4f59e577feb1a4956671bc04ac18aaaf8cd842' lake-manifest.json
+
+      - name: Fetch the Mathlib kernel-checked olean cache
+        run: lake exe cache get
+
+      - name: Build the Mathlib-facing surface
+        run: lake build Bridge
