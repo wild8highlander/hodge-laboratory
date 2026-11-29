@@ -3,31 +3,57 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>404 · Hodge Laboratory</title>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b1220'/%3E%3Ctext x='32' y='42' font-family='Georgia' font-size='26' font-weight='700' fill='%23c9a96a' text-anchor='middle'%3Eℋ%3C/text%3E%3C/svg%3E">
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<title>404 · Hodge Laboratory — off the ladder</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b1220'/%3E%3Ctext x='32' y='42' font-family='Georgia' font-size='26' font-weight='700' fill='%23c9a96a' text-anchor='middle'%3E%E2%84%8B%3C/text%3E%3C/svg%3E">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Inter:wght@400;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/css/site.css">
+<link rel="stylesheet" href="assets/css/site2.css">
+<style>
+  .lost { display:flex; flex-direction:column; align-items:center; justify-content:center;
+          min-height:74vh; text-align:center; padding:120px 22px 60px; }
+  .lost .k404 { font-family:var(--font-mono); font-size:12px; letter-spacing:4px; color:var(--dim);
+                text-transform:uppercase; margin-bottom:8px; }
+  .lost .hint { color:var(--mut); font-size:14.5px; max-width:560px; margin-top:14px; line-height:1.7; }
+  .lost .hint code { font-family:var(--font-mono); color:var(--gold); font-size:13px; }
+</style>
 </head>
 <body>
 <div id="scrollbar"></div>
 <nav class="nav"><div class="nav-in">
-  <a class="brand" href="index.html"><span class="sig">ℋ</span> Hodge <em>Laboratory</em></a>
-  <div class="nav-links"><a href="index.html">Home</a><a href="theorems.html">Theorems</a><a href="lab.html">Laboratory</a></div>
+  <a class="brand" href="index.html"><span class="sig">&#8459;</span> Hodge <em>Laboratory</em></a>
+  <div class="nav-links">
+    <a href="index.html">Home</a><a href="theorems.html">Theorems</a><a href="lab.html">Laboratory</a>
+  </div>
 </div></nav>
 
-<header class="page-hero" id="main" style="min-height:70vh;display:flex;align-items:center">
-  <div class="wrap">
-    <div class="kicker">404</div>
-    <h1 style="font-family:var(--font-serif);font-size:clamp(36px,6vw,64px)">This rung is <span style="color:var(--gold)">off the ladder</span></h1>
-    <p class="hero-sub" style="color:var(--mut);max-width:640px;margin-top:14px">The page you asked for is not part of
-    the identity set. Return to a verified one:</p>
-    <div class="cta" style="margin-top:26px">
+<header class="lost" id="main">
+  <canvas id="constellation" style="position:absolute;inset:0;width:100%;height:100%;opacity:.5"></canvas>
+  <div style="position:relative">
+    <div class="k404">identity not found</div>
+    <div class="big404">404</div>
+    <h1 style="font-family:var(--font-serif);font-size:clamp(26px,4.5vw,40px);margin-top:10px">
+      This rung is <span style="color:var(--gold)">off the ladder</span></h1>
+    <p class="hint">The page you asked for is not part of the identity set &#8212; six stacks verify the same
+    pages, and this one is not among them. Press <code>/</code> to search the site, or return to a verified one:</p>
+    <div class="cta" style="justify-content:center">
       <a class="btn btn-gold" href="index.html">Home</a>
       <a class="btn btn-ghost" href="theorems.html">Theorems</a>
       <a class="btn btn-ghost" href="lab.html">Laboratory</a>
+      <a class="btn btn-ghost" href="data.html">Data</a>
+    </div>
+    <div class="sug-links" style="justify-content:center">
+      <a href="verification.html">&#10003; Verification</a>
+      <a href="blueprint.html">&#9638; Blueprint</a>
+      <a href="gallery.html">&#9633; Gallery</a>
+      <a href="timeline.html">&#9670; Timeline</a>
+      <a href="chess.html">&#9822; Chess</a>
+      <a href="about.html">&#10022; About</a>
     </div>
   </div>
 </header>
+
+<div id="toast"></div>
 <script src="assets/js/site.js"></script>
+<script src="assets/js/site2.js"></script>
 </body>
 </html>

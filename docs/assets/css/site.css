@@ -619,3 +619,4 @@ footer .about { color: var(--mut); font-size: 13.5px; max-width: 380px; margin-t
 .section-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 18px; flex-wrap: wrap; }
 .section-head .more { font-size: 13px; color: var(--gold2); text-decoration: none; white-space: nowrap; }
 .section-head .more:hover { text-decoration: underline; }
+test-marker-12345

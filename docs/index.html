@@ -9,12 +9,37 @@
 <meta property="og:description" content="From the calibration torus to the Fermat stand N=30: exact arithmetic, machine-checked proofs, six independent stacks — one verdict.">
 <meta property="og:type" content="website">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b1220'/%3E%3Ctext x='32' y='42' font-family='Georgia' font-size='30' font-weight='700' fill='%23c9a96a' text-anchor='middle'%3Eℋ%3C/text%3E%3C/svg%3E">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#0b1220">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700;900&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/css/site.css">
+<link rel="stylesheet" href="assets/css/site2.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Dataset",
+  "name": "The Dynamic Principle: A Unified Monograph and Computational Laboratory",
+  "description": "A unified research program: geometry supplies the integer triple (n, B, lambda_0); a universal parameter-free pipeline builds spin phases, braking, effective corrections and full period normalizations. The ladder of stands spans the torus, the Fermat quartic K3 (rank 20), the Klein quartic Jacobian (j = -3375) and the cyclotomic levels N = 15/30 (genera 91 and 406). Protocol V1-V9 verified in Python, Julia, Fortran, C, Rust and the Lean 4 kernel (52 theorems, 0 sorry).",
+  "url": "https://wild8highlander.github.io/hodge-laboratory/",
+  "identifier": ["https://github.com/wild8highlander/hodge-laboratory"],
+  "keywords": ["Hodge conjecture", "Fermat curves", "K3 surfaces", "Klein quartic", "cyclotomic levels", "computational verification", "Lean 4"],
+  "author": {
+    "@type": "Person",
+    "name": "Isaev, Iskhak Khamzatovich",
+    "alternateName": "Исаев Исхак Хамзатович",
+    "identifier": "https://orcid.org/0009-0003-7299-0701"
+  },
+  "license": "https://github.com/wild8highlander/hodge-laboratory/blob/main/LICENSE",
+  "version": "1.1.2",
+  "datePublished": "2026-09-21",
+  "dateModified": "2026-09-22"
+}
+</script>
 </head>
 <body>
+<div id="preloader"><div class="pl-sig">&#8459;</div><div class="pl-name">Hodge Laboratory</div><div class="pl-bar"><i></i></div></div>
 <a class="skip-link" href="#main">Skip to content</a>
 <div id="scrollbar"></div>
 
@@ -28,6 +53,9 @@
       <a href="lab.html" data-i18n="nav.lab">Laboratory</a>
       <a href="blueprint.html" data-i18n="nav.blueprint">Blueprint</a>
       <a href="gallery.html" data-i18n="nav.gallery">Gallery</a>
+      <a href="timeline.html">Timeline</a>
+      <a href="data.html">Data</a>
+      <a href="about.html">About</a>
     </div>
     <div class="nav-tools">
       <button class="palette-btn" title="Search (Ctrl+K)"><span>🔍</span><span class="txt" data-i18n="ui.search">Search…</span><span class="kbd">Ctrl K</span></button>
@@ -49,6 +77,9 @@
   <span data-e="Hodge-flow chess|chess.html|♞"></span>
   <span data-e="Blueprint web version|blueprint/index.html|▦"></span>
   <span data-e="Blueprint PDF|blueprint/blueprint.pdf|⎙"></span>
+  <span data-e="Timeline — the road of the program|timeline.html|◈"></span>
+  <span data-e="Data observatory|data.html|▤"></span>
+  <span data-e="About the program & author|about.html|✦"></span>
 </div>
 
 <header class="hero" id="main">
@@ -229,6 +260,34 @@
   </div>
 </section>
 
+<section id="diamonds">
+  <div class="wrap">
+    <div class="kicker reveal">Hodge diamonds</div>
+    <div class="section-head reveal">
+      <h2>Every stand has a signature</h2>
+      <a class="more" href="data.html">Full data observatory →</a>
+    </div>
+    <p class="lead reveal">The Hodge diamond of h<sup>p,q</sup> is the fingerprint of a variety. Pick a stand
+    and watch its diamond: the torus, the K3 surface with its maximal Picard rank 20, the Klein quartic —
+    and the Fermat rungs up to genus 406.</p>
+    <div class="dia-wrap reveal">
+      <div class="dia-picker">
+        <button class="dia-pick" data-dia="torus"><b>Calibration torus</b><span>genus 1 · where the principle is calibrated</span></button>
+        <button class="dia-pick" data-dia="k3"><b>K3 · Fermat quartic</b><span>ρ = 20 = max · signature (1,19)</span></button>
+        <button class="dia-pick sel" data-dia="f30"><b>Fermat 30 — the summit</b><span>genus 406 · census 1+6+9+30+84+276</span></button>
+        <button class="dia-pick" data-dia="f15"><b>Fermat 15</b><span>genus 91 · 1+6+84</span></button>
+        <button class="dia-pick" data-dia="f9"><b>Fermat 9 · Macbeath</b><span>genus 28 · 1+27</span></button>
+        <button class="dia-pick" data-dia="f7"><b>Fermat 7 · Hurwitz</b><span>genus 15 · census h₇</span></button>
+        <button class="dia-pick" data-dia="klein"><b>Klein quartic</b><span>genus 3 · j = −3375</span></button>
+      </div>
+      <div class="dia-canvas-card">
+        <canvas id="dia-canvas" height="360"></canvas>
+        <div class="dia-note">Select a stand…</div>
+      </div>
+    </div>
+  </div>
+</section>
+
 <section id="explore">
   <div class="wrap">
     <div class="kicker reveal">Everything at hand</div>
@@ -242,6 +301,28 @@
       <a class="card reveal" href="gallery.html" style="text-decoration:none"><div class="glow"></div><h3>▣ Visual gallery</h3><p>Charts, animated GIFs and SVG banners: censuses as staircases, the phase table, the reflection ladder, the tanh–sinh map — with a lightbox viewer.</p><span class="tag">open gallery →</span></a>
       <a class="card reveal" href="chess.html" style="text-decoration:none"><div class="glow"></div><h3>♞ Hodge-flow chess</h3><p>The dynamics of the principle on a chessboard: flows, termination times t* = lcm(W/gcd(a,W), H/gcd(b,H)) — the certificate E layer made playable.</p><span class="tag">play →</span></a>
       <a class="card reveal" href="verification.html" style="text-decoration:none"><div class="glow"></div><h3>✓ Verification atlas</h3><p>The coverage matrix of 41 identities × 6 stacks, exit-code contract, per-panel counts and the axiom audits of the Lean kernel.</p><span class="tag">inspect →</span></a>
+      <a class="card reveal" href="timeline.html" style="text-decoration:none"><div class="glow"></div><h3>◈ Timeline</h3><p>The documented road of the program: v1.0.0 (2026-09-21) to the 22-monograph collection — every milestone from the CHANGELOG, as an interactive timeline.</p><span class="tag">follow the road →</span></a>
+      <a class="card reveal" href="data.html" style="text-decoration:none"><div class="glow"></div><h3>▤ Data observatory</h3><p>The certified numbers as live pictures: the genus ladder 1→406, the census donut 406 = 1+6+9+30+84+276, six-stack counts, the precision ladder to 10⁻⁷¹.</p><span class="tag blue">see the numbers →</span></a>
+      <a class="card reveal" href="about.html" style="text-decoration:none"><div class="glow"></div><h3>✦ About &amp; citation</h3><p>The method in five steps, the author — Isaev Iskhak Khamzatovich (ORCID 0009-0003-7299-0701) — and ready-to-use citation metadata.</p><span class="tag violet">read the method →</span></a>
+    </div>
+  </div>
+</section>
+
+<section id="live">
+  <div class="wrap">
+    <div class="kicker reveal">Live status</div>
+    <div class="section-head reveal">
+      <h2>The platform, right now</h2>
+      <a class="more" href="https://github.com/wild8highlander/hodge-laboratory/actions" target="_blank" rel="noopener">All workflows →</a>
+    </div>
+    <p class="lead reveal">Fetched from the GitHub API in your browser: the latest Pages deploy verdict, the
+    repository pulse and the newest release. If GitHub is unreachable, the cells show their last known state.</p>
+    <div class="status-strip reveal" id="live-status">
+      <div class="status-cell"><div class="sc-k">Pages deploy · latest run</div><div class="sc-v"><span class="dot"></span> —</div><div class="sc-sub">connecting…</div></div>
+      <div class="status-cell"><div class="sc-k">Stars</div><div class="sc-v">★ —</div></div>
+      <div class="status-cell"><div class="sc-k">Forks</div><div class="sc-v">⁙ —</div></div>
+      <div class="status-cell"><div class="sc-k">Open issues</div><div class="sc-v">◎ —</div></div>
+      <div class="status-cell"><div class="sc-k">Latest release</div><div class="sc-v">—</div></div>
     </div>
   </div>
 </section>
@@ -303,6 +384,9 @@
         <a href="verification.html" data-i18n="nav.verify">Verification</a>
         <a href="lab.html" data-i18n="nav.lab">Laboratory</a>
         <a href="gallery.html" data-i18n="nav.gallery">Gallery</a>
+        <a href="timeline.html">Timeline</a>
+        <a href="data.html">Data</a>
+        <a href="about.html">About</a>
       </div>
       <div>
         <h4>Formal</h4>
@@ -336,6 +420,7 @@
 
 <script src="assets/js/data.js"></script>
 <script src="assets/js/site.js"></script>
+<script src="assets/js/site2.js"></script>
 <script>
 /* ladder */
 (function () {

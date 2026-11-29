@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Data Observatory · Hodge Laboratory — the numbers, drawn</title>
+<meta name="description" content="Every headline number of the Dynamic Principle program as a live picture: the genus ladder 1→3→15→28→91→406, the census decomposition 1+6+9+30+84+276, six-stack check counts, the precision ladder to 10^-71 and the flow-termination cross-checks.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b1220'/%3E%3Ctext x='32' y='42' font-family='Georgia' font-size='30' font-weight='700' fill='%23c9a96a' text-anchor='middle'%3E%E2%96%B6%3C/text%3E%3C/svg%3E">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#0b1220">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700;900&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/site.css">
+<link rel="stylesheet" href="assets/css/site2.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<div id="scrollbar"></div>
+
+<nav class="nav">
+  <div class="nav-in">
+    <a class="brand" href="index.html"><span class="sig">&#8459;</span> Hodge <em>Laboratory</em></a>
+    <div class="nav-links">
+      <a href="index.html">Home</a><a href="theorems.html">Theorems</a>
+      <a href="verification.html">Verification</a><a href="lab.html">Laboratory</a>
+      <a href="blueprint.html">Blueprint</a><a href="gallery.html">Gallery</a>
+      <a href="timeline.html">Timeline</a><a href="data.html" class="active">Data</a>
+      <a href="about.html">About</a>
+    </div>
+    <div class="nav-tools">
+      <button class="palette-btn"><span>&#128269;</span><span class="txt">Search&#8230;</span><span class="kbd">Ctrl K</span></button>
+      <button class="tbtn" data-lang-toggle>RU</button>
+      <button class="tbtn" data-theme-toggle>&#9728;</button>
+      <a class="tbtn" href="https://github.com/wild8highlander/hodge-laboratory" target="_blank" rel="noopener">&#8984;</a>
+      <button class="tbtn nav-burger" aria-label="Menu">&#9776;</button>
+    </div>
+  </div>
+</nav>
+<div id="pal-pages" hidden>
+  <span data-e="Home|index.html|&#8459;"></span>
+  <span data-e="Theorem explorer|theorems.html|T"></span>
+  <span data-e="Verification — six stacks|verification.html|&#10003;"></span>
+  <span data-e="Interactive Laboratory|lab.html|&#9881;"></span>
+  <span data-e="Formal blueprint (Lean)|blueprint.html|&#9638;"></span>
+  <span data-e="Visual gallery|gallery.html|&#9633;"></span>
+  <span data-e="Hodge-flow chess|chess.html|&#9822;"></span>
+  <span data-e="Timeline — the road of the program|timeline.html|&#9670;"></span>
+  <span data-e="Data observatory|data.html|&#9636;"></span>
+  <span data-e="About the program & author|about.html|&#10022;"></span>
+</div>
+
+<header class="page-hero" id="main">
+  <div class="wrap">
+    <div class="crumbs"><a href="index.html">Hodge Laboratory</a> / Data Observatory</div>
+    <h1>The numbers, <span style="color:var(--gold)">drawn</span></h1>
+    <p class="hero-sub" style="margin-top:14px;color:var(--mut);max-width:820px;font-size:15.5px">
+    Every figure below is computed from the <b>certified headline numbers</b> of the program — the same values
+    the six verification stacks and the Lean kernel defend. No decoration data: if a bar is here, an exit-code
+    contract stands behind it. Hover the charts for exact values.</p>
+  </div>
+</header>
+
+<section id="tiles">
+  <div class="wrap">
+    <div class="kicker">Headline numbers</div>
+    <h2>The program at a glance</h2>
+    <div class="status-strip" style="margin-top:30px">
+      <div class="status-cell"><div class="sc-k">Genus at N=30</div><div class="sc-v" style="font-size:26px;font-family:var(--font-serif);color:var(--gold)">406</div><div class="sc-sub">= 1+6+9+30+84+276 · census V1</div></div>
+      <div class="status-cell"><div class="sc-k">Lean 4 theorems</div><div class="sc-v" style="font-size:26px;font-family:var(--font-serif);color:var(--gold)">52</div><div class="sc-sub">0 sorry · axiom-audited kernel</div></div>
+      <div class="status-cell"><div class="sc-k">Stand discriminant</div><div class="sc-v" style="font-size:26px;font-family:var(--font-serif);color:var(--gold)">1125&sup2;</div><div class="sc-sub">3&#8308;&#183;5&#8310; = 1265625 · a perfect square</div></div>
+      <div class="status-cell"><div class="sc-k">Deep record residual</div><div class="sc-v" style="font-size:26px;font-family:var(--font-serif);color:var(--gold)">10&#8315;&#8311;&#185;</div><div class="sc-sub">1.7&#183;10&#8315;&#8311;&#185; at dps = 70 · protocol V9</div></div>
+      <div class="status-cell"><div class="sc-k">Monographs</div><div class="sc-v" style="font-size:26px;font-family:var(--font-serif);color:var(--gold)">22</div><div class="sc-sub">88 documents · RU/EN &#215; PDF/DOCX</div></div>
+      <div class="status-cell"><div class="sc-k">Verification stacks</div><div class="sc-v" style="font-size:26px;font-family:var(--font-serif);color:var(--gold)">6</div><div class="sc-sub">Python · Lean · Julia · Fortran · C · Rust</div></div>
+      <div class="status-cell"><div class="sc-k">K3 intersection matrix</div><div class="sc-v" style="font-size:26px;font-family:var(--font-serif);color:var(--gold)">rank 20</div><div class="sc-sub">exact over &#8474; · signature (1, 19)</div></div>
+      <div class="status-cell"><div class="sc-k">Multi-stack verdicts</div><div class="sc-v" style="font-size:26px;font-family:var(--font-serif);color:var(--gold)">198/198</div><div class="sc-sub">exit 0 · the ALL PASS contract</div></div>
+    </div>
+  </div>
+</section>
+
+<section id="dash">
+  <div class="wrap">
+    <div class="kicker">Charts</div>
+    <div class="dash-head">
+      <h2 style="margin:0">The observatory</h2>
+      <span style="font-size:12px;color:var(--dim)">canvas · dependency-free · theme-aware</span>
+    </div>
+    <div class="chart-grid">
+      <div class="chart-card w2">
+        <h3>The genus ladder</h3>
+        <div class="cc-sub">g of the stand: torus 1 &#8594; Klein 3 &#8594; N=7: 15 &#8594; N=9: 28 &#8594; N=15: 91 &#8594; N=30: 406 · &#8730;-scale for visibility, labels are exact</div>
+        <canvas data-chart="genus" class="tall"></canvas>
+      </div>
+      <div class="chart-card">
+        <h3>Census decomposition · N = 30</h3>
+        <div class="cc-sub">406 = 1 + 6 + 9 + 30 + 84 + 276 · the conductor census of the summit stand</div>
+        <canvas data-chart="census"></canvas>
+        <div class="legend">
+          <span><i style="background:#c9a96a"></i>276</span>
+          <span><i style="background:#5b9bd5"></i>84</span>
+          <span><i style="background:#a78bfa"></i>30</span>
+          <span><i style="background:#5bbf7a"></i>9</span>
+          <span><i style="background:#67e8f9"></i>6</span>
+          <span><i style="background:#e3c98f"></i>1</span>
+        </div>
+      </div>
+      <div class="chart-card">
+        <h3>Six stacks, one verdict</h3>
+        <div class="cc-sub">what each independent stack defends: theorems (Lean) and machine checks (the rest)</div>
+        <canvas data-chart="stacks"></canvas>
+      </div>
+      <div class="chart-card w2">
+        <h3>The precision ladder</h3>
+        <div class="cc-sub">how deep the residuals reach: Julia thresholds 10&#8315;&#178;&#8309;&#8230;10&#8315;&#179;&#8304; &#8594; working protocol &#8776;10&#8315;&#179;&#8310; (dps=35) &#8594; the deep record 1.7&#183;10&#8315;&#8311;&#185; (dps=70)</div>
+        <canvas data-chart="precision" class="tall"></canvas>
+      </div>
+      <div class="chart-card">
+        <h3>Flow termination &#183; certificate E</h3>
+        <div class="cc-sub">exact times t* = lcm(W/gcd(a,W), H/gcd(b,H)) — the four cross-check cases 48 / 212 / 432 / 114</div>
+        <canvas data-chart="flow"></canvas>
+      </div>
+    </div>
+    <div class="chart-card" style="margin-top:18px">
+      <h3 style="margin-bottom:8px">Where do these numbers come from?</h3>
+      <p style="font-size:13px;color:var(--mut);line-height:1.7">The genera and censuses are the V1 character-census outputs defended by all six stacks; the check counts come from the verification panels'
+      self-declared suites (Lean: 52 theorems, C: 38, Rust: 32, Fortran: 24, Julia: 14, Python: the nine protocol stages V1&#8211;V9); the precision points are the protocol's own residuals
+      (V2 3.9&#183;10&#8315;&#179;&#8310;, V5 1.5&#183;10&#8315;&#179;&#8310;, V8 1.1&#183;10&#8315;&#179;&#8310;, V9 1.7&#183;10&#8315;&#8311;&#185;); the termination times are certificate E's exact
+      cross-check cases. Every value is re-derivable from <span class="mono">python3 laboratory.py --run all</span> and the frozen baselines in <span class="mono">results/</span>.</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <a class="brand" href="index.html"><span class="sig">&#8459;</span> Hodge <em>Laboratory</em></a>
+        <p class="about">The Dynamic Principle — a unified research platform: the ladder of stands, certificates,
+        machine proofs and a reproducible protocol. Authored by Isaev Iskhak Khamzatovich.</p>
+      </div>
+      <div>
+        <h4>Pages</h4>
+        <a href="theorems.html">Theorems</a><a href="verification.html">Verification</a>
+        <a href="lab.html">Laboratory</a><a href="gallery.html">Gallery</a>
+        <a href="timeline.html">Timeline</a><a href="data.html">Data</a><a href="about.html">About</a>
+      </div>
+      <div>
+        <h4>Formal</h4>
+        <a href="blueprint.html">Blueprint</a>
+        <a href="blueprint/index.html">Blueprint web</a>
+        <a href="blueprint/blueprint.pdf">Blueprint PDF</a>
+        <a href="https://github.com/wild8highlander/hodge-laboratory/tree/main/verification/lean">Lean sources</a>
+      </div>
+      <div>
+        <h4>Repository</h4>
+        <a href="https://github.com/wild8highlander/hodge-laboratory">GitHub</a>
+        <a href="https://github.com/wild8highlander/hodge-laboratory/tree/main/docs">Site sources</a>
+        <a href="https://github.com/wild8highlander/hodge-laboratory/tree/main/theorems">Monographs</a>
+        <a href="https://github.com/wild8highlander/hodge-laboratory/tree/main/results">Baseline JSONs</a>
+      </div>
+    </div>
+    <div class="foot-base">
+      <span>&#169; 2026 <span class="gold">Isaev Iskhak Khamzatovich</span> · All rights reserved</span>
+      <span>Individual exclusive license · any use without the author's written permission is prohibited</span>
+    </div>
+  </div>
+</footer>
+
+<button id="totop" title="Back to top">&#8593;</button>
+<div id="overlay"></div>
+<div class="palette" id="palette">
+  <input type="text" placeholder="Search&#8230;">
+  <div class="res"></div>
+</div>
+<div id="toast"></div>
+
+<script src="assets/js/data.js"></script>
+<script src="assets/js/site.js"></script>
+<script src="assets/js/site2.js"></script>
+</body>
+</html>
