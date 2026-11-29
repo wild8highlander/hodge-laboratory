@@ -50,6 +50,13 @@
       dependency that must be fetched and pinned separately.  It does
       not participate in the panels' "one tarball, one hash" contract
       and is never cited by the panels' proofs.
+    · The file `import`s exactly ONE panel, HodgeLab.HodgeLaboratory
+      (core-only, part of the lake scaffold): the bridge-table names
+      (`IsPrime`, `lpf`, `mu`, `sumTo`, `censusSum`) are its
+      declarations under `namespace HodgeLaboratory`.  Never import a
+      SECOND panel here — the four panels duplicate part 0 verbatim,
+      and two copies of the same declaration in one environment would
+      collide.
     · The two `sorry` skeletons below are EXPLICIT and VISIBLE on
       purpose: a bridge that pretended to be proved would be worse
       than a bridge that admits it is under construction.  Compile the
@@ -68,7 +75,9 @@
                                     #  leanprover/lean4:v4.36.0)
       lake update                   # fetches Mathlib at a compatible
                                     #  revision (minutes, once)
-      lake build                    # elaborates MathlibBridge.lean
+      lake build Bridge             # elaborates MathlibBridge.lean
+                                    #  (the default `lake build` skips
+                                    #   this file — see lakefile.toml)
 
     Recommendations for a production pin:
       · pin the Mathlib revision in lakefile.toml (replace `rev =
@@ -104,6 +113,14 @@
   Toolchain: leanprover/lean4:v4.36.0 (via lake-toolchain).
   ═══════════════════════════════════════════════════════════════════
 -/
+
+-- The panel itself: every bridge-table name below (`IsPrime`, `lpf`,
+-- `mu`, `sumTo`, `censusSum`) is declared in
+-- `HodgeLab/HodgeLaboratory.lean` under `namespace HodgeLaboratory`.
+-- Exactly ONE panel is imported here, on purpose: the four panels
+-- duplicate part 0 verbatim, so a second panel import in this same
+-- environment would collide with the first.
+import HodgeLab.HodgeLaboratory
 
 import Mathlib.Data.Nat.Prime.Basic
 import Mathlib.Algebra.Squarefree.Basic
