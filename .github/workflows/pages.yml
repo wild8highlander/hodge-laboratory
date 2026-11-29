@@ -48,7 +48,9 @@ jobs:
       - name: Install leanblueprint (Python venv)
         run: |
           python3 -m venv "$RUNNER_TEMP/bpvenv"
-          "$RUNNER_TEMP/bpvenv/bin/pip" install "plasTeX==3.0" "plastexshowmore==0.0.1" leanblueprint
+          "$RUNNER_TEMP/bpvenv/bin/pip" install --upgrade pip
+          "$RUNNER_TEMP/bpvenv/bin/pip" install leanblueprint
+          "$RUNNER_TEMP/bpvenv/bin/pip" list
           echo "$RUNNER_TEMP/bpvenv/bin" >> "$GITHUB_PATH"
 
       - name: Expose the Lean project root (leanblueprint needs the lakefile at the git root)
