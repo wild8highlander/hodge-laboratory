@@ -1,7 +1,16 @@
-/* HODGE LABORATORY — service worker (v2)
-   Strategy: HTML → network-first (fresh content), static assets →
-   cache-first with versioned cache. Offline fallback → 404.html. */
-const CACHE = 'hl-v2';
+/* HODGE LABORATORY — service worker (v3)
+   Strategies:
+     • HTML pages   → network-first with 4 s timeout → cache → styled 404.html fallback
+     • static files → stale-while-revalidate (instant from cache, refreshed in background)
+   Self-healing:
+     • install tolerates individual precache failures (one bad entry no longer bricks the SW)
+     • only successful (ok) responses are cached — 404/5xx pages are never persisted
+     • message CLEAR_CACHES wipes every cache (footer "Reset site cache" control)
+     • requests carrying ?hl-nosw bypass the SW entirely (offline connectivity probe) */
+const CACHE = 'hl-v3';
+const FALLBACK = '404.html';
+const NET_TIMEOUT = 4000;
+
 const PRECACHE = [
   './',
   'index.html',
@@ -25,7 +34,11 @@ const PRECACHE = [
 
 self.addEventListener('install', (e) => {
   e.waitUntil(
-    caches.open(CACHE).then((c) => c.addAll(PRECACHE)).then(() => self.skipWaiting())
+    caches.open(CACHE)
+      .then((c) => Promise.allSettled(
+        PRECACHE.map((u) => c.add(new Request(u, { cache: 'reload' })))
+      ))
+      .then(() => self.skipWaiting())
   );
 });
 
@@ -37,39 +50,76 @@ self.addEventListener('activate', (e) => {
   );
 });
 
+self.addEventListener('message', (e) => {
+  if (!e.data) return;
+  if (e.data.type === 'SKIP_WAITING') self.skipWaiting();
+  if (e.data.type === 'CLEAR_CACHES') {
+    e.waitUntil(
+      caches.keys().then((keys) => Promise.all(keys.map((k) => caches.delete(k))))
+    );
+  }
+});
+
+function fetchWithTimeout(req, ms) {
+  return new Promise((resolve, reject) => {
+    const ctrl = new AbortController();
+    const timer = setTimeout(() => { ctrl.abort(); reject(new Error('sw-timeout')); }, ms);
+    fetch(req, { signal: ctrl.signal }).then(
+      (res) => { clearTimeout(timer); resolve(res); },
+      (err) => { clearTimeout(timer); reject(err); }
+    );
+  });
+}
+
 self.addEventListener('fetch', (e) => {
   const url = new URL(e.request.url);
-  if (url.origin !== location.origin) return;           // let CDN/FontRequests pass through
+  if (url.origin !== location.origin) return;            // third-party (fonts, CDNs) passes through
   if (e.request.method !== 'GET') return;
+  if (url.search.indexOf('hl-nosw') !== -1) return;      // connectivity probe bypass
 
   const isHTML = e.request.headers.get('accept')?.includes('text/html');
 
   if (isHTML) {
-    // network-first for pages
-    e.respondWith(
-      fetch(e.request)
-        .then((res) => {
+    /* network-first: fresh page if possible, cache on failure, styled fallback last */
+    e.respondWith((async () => {
+      try {
+        const res = await fetchWithTimeout(e.request, NET_TIMEOUT);
+        if (res && res.ok) {
           const copy = res.clone();
           caches.open(CACHE).then((c) => c.put(e.request, copy));
-          return res;
-        })
-        .catch(() =>
-          caches.match(e.request).then((hit) => hit || caches.match('404.html'))
-        )
-    );
+        }
+        return res;
+      } catch (err) {
+        const hit = await caches.match(e.request).then((h) => h || caches.match(e.request, { ignoreSearch: true }));
+        if (hit) return hit;
+        const fb = await caches.match(FALLBACK);
+        if (fb) return fb;
+        return new Response(
+          '<meta charset="utf-8"><title>Hodge Laboratory — offline</title>' +
+          '<p style="font-family:sans-serif;padding:2rem">No connection. Reconnect and reload.</p>',
+          { headers: { 'Content-Type': 'text/html; charset=utf-8' }, status: 503 }
+        );
+      }
+    })());
     return;
   }
 
-  // cache-first for static assets
-  e.respondWith(
-    caches.match(e.request).then(
-      (hit) =>
-        hit ||
-        fetch(e.request).then((res) => {
-          const copy = res.clone();
-          caches.open(CACHE).then((c) => c.put(e.request, copy));
-          return res;
-        })
-    )
-  );
+  /* stale-while-revalidate: answer from cache instantly, refresh silently */
+  e.respondWith((async () => {
+    const hit = await caches.match(e.request);
+    const refresh = fetch(e.request).then((res) => {
+      if (res && res.ok) {
+        const copy = res.clone();
+        caches.open(CACHE).then((c) => c.put(e.request, copy));
+      }
+      return res;
+    }).catch(() => null);
+    if (hit) {
+      e.waitUntil(refresh);
+      return hit;
+    }
+    const res = await refresh;
+    if (res) return res;
+    return new Response('', { status: 504, statusText: 'offline (HL cache)' });
+  })());
 });

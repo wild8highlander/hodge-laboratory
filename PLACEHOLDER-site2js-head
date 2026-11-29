@@ -1,0 +1,47 @@
+/* ══════════════════════════════════════════════════════════════════
+   HODGE LABORATORY — site2.js (v2 upgrade layer)
+   Preloader · custom cursor · ambient orbs · shortcut modal ·
+   share row · heading anchors · hodge-diamond explorer ·
+   live CI status · data observatory charts · timeline progress ·
+   easter egg · service-worker registration
+   Depends on site.js helpers being loaded first (window scope safe).
+   ══════════════════════════════════════════════════════════════════ */
+(function () {
+  'use strict';
+  var reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  function cssVar(name, fb) {
+    var v = getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+    return v || fb || '#888';
+  }
+
+  /* ── 1. Preloader ─────────────────────────────────── */
+  (function preloader() {
+    var pl = document.getElementById('preloader');
+    if (!pl) {
+      pl = document.createElement('div');
+      pl.id = 'preloader';
+      pl.innerHTML = '<div class="pl-sig">&#8459;</div>' +
+        '<div class="pl-name">Hodge Laboratory</div>' +
+        '<div class="pl-bar"><i></i></div>';
+      document.body.insertBefore(pl, document.body.firstChild);
+    }
+    var bar = pl.querySelector('.pl-bar i');
+    var p = 0;
+    var tick = setInterval(function () {
+      p = Math.min(p + 9 + Math.random() * 16, 92);
+      bar.style.width = p + '%';
+    }, 90);
+    function finish() {
+      clearInterval(tick);
+      bar.style.width = '100%';
+      setTimeout(function () { pl.classList.add('done'); }, 260);
+      setTimeout(function () { if (pl.parentNode) pl.parentNode.removeChild(pl); }, 1100);
+    }
+    if (document.readyState === 'complete') finish();
+    else addEventListener('load', finish);
+    setTimeout(finish, 2600); /* failsafe */
+  })();
+
+  /* ── 2. Custom cursor ─────────────────────────────── */
+  (function cursor() {

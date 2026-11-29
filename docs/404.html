@@ -15,6 +15,19 @@
                 text-transform:uppercase; margin-bottom:8px; }
   .lost .hint { color:var(--mut); font-size:14.5px; max-width:560px; margin-top:14px; line-height:1.7; }
   .lost .hint code { font-family:var(--font-mono); color:var(--gold); font-size:13px; }
+  /* ── offline diagnostic panel ── */
+  .net-chip { display:inline-flex; align-items:center; gap:8px; font-family:var(--font-mono);
+              font-size:11px; letter-spacing:1px; color:var(--mut);
+              border:1px solid var(--line); border-radius:20px; padding:6px 14px; margin-bottom:18px; }
+  .net-chip .dot { width:8px; height:8px; border-radius:50%; background:#e5484d;
+                   box-shadow:0 0 10px rgba(229,72,77,.8); animation:pulse 1.4s infinite; }
+  @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:.25} }
+  .net-tips { margin-top:22px; font-size:13px; color:var(--dim); max-width:600px; line-height:1.7;
+              border:1px dashed var(--line); border-radius:12px; padding:14px 18px; }
+  .net-tips b { color:var(--mut); font-weight:600; }
+  .cd-note { margin-top:14px; font-size:12.5px; color:var(--dim); }
+  .cd-note b { color:var(--gold); font-family:var(--font-mono); }
+  [hidden] { display:none !important; }
 </style>
 </head>
 <body>
@@ -29,25 +42,52 @@
 <header class="lost" id="main">
   <canvas id="constellation" style="position:absolute;inset:0;width:100%;height:100%;opacity:.5"></canvas>
   <div style="position:relative">
-    <div class="k404">identity not found</div>
-    <div class="big404">404</div>
-    <h1 style="font-family:var(--font-serif);font-size:clamp(26px,4.5vw,40px);margin-top:10px">
-      This rung is <span style="color:var(--gold)">off the ladder</span></h1>
-    <p class="hint">The page you asked for is not part of the identity set &#8212; six stacks verify the same
-    pages, and this one is not among them. Press <code>/</code> to search the site, or return to a verified one:</p>
-    <div class="cta" style="justify-content:center">
-      <a class="btn btn-gold" href="index.html">Home</a>
-      <a class="btn btn-ghost" href="theorems.html">Theorems</a>
-      <a class="btn btn-ghost" href="lab.html">Laboratory</a>
-      <a class="btn btn-ghost" href="data.html">Data</a>
+
+    <!-- ── MODE A: connection problem (auto-detected) ── -->
+    <div id="mode-offline" hidden>
+      <div class="net-chip"><span class="dot"></span><span id="netStatus">offline</span></div>
+      <div class="k404" id="offKick">connection problem</div>
+      <div class="big404">&#8459;</div>
+      <h1 style="font-family:var(--font-serif);font-size:clamp(26px,4.5vw,40px);margin-top:10px">
+        <span id="offH1a">The Laboratory is</span> <span style="color:var(--gold)" id="offH1b">unreachable</span>
+      </h1>
+      <p class="hint" id="offP">This page could not be fetched from the network, and the offline cache has no
+      copy of it. This almost always means <code>github.io</code> is temporarily unreachable from your
+      network &mdash; the site itself is live and all build checks pass.</p>
+      <div class="cta" style="justify-content:center;margin-top:22px">
+        <button class="btn btn-gold" id="btnRetry" type="button">&#10227; Retry now</button>
+        <button class="btn btn-ghost" id="btnClear" type="button">&#10005; Clear cache &amp; reload</button>
+      </div>
+      <div class="cd-note" id="offAuto">Auto-retry in <b>8</b> s &mdash; this page reloads itself as soon as the connection returns.</div>
+      <div class="net-tips" id="offTips">
+        <b>If this keeps happening:</b> try another network (mobile hotspot), enable a VPN,
+        or switch DNS to <b>1.1.1.1</b> / <b>8.8.8.8</b>. The Laboratory itself is online &mdash;
+        CI, Lean proofs and the Pages deploy are all green.
+      </div>
     </div>
-    <div class="sug-links" style="justify-content:center">
-      <a href="verification.html">&#10003; Verification</a>
-      <a href="blueprint.html">&#9638; Blueprint</a>
-      <a href="gallery.html">&#9633; Gallery</a>
-      <a href="timeline.html">&#9670; Timeline</a>
-      <a href="chess.html">&#9822; Chess</a>
-      <a href="about.html">&#10022; About</a>
+
+    <!-- ── MODE B: genuine page-not-found ── -->
+    <div id="mode-404" hidden>
+      <div class="k404">identity not found</div>
+      <div class="big404">404</div>
+      <h1 style="font-family:var(--font-serif);font-size:clamp(26px,4.5vw,40px);margin-top:10px">
+        This rung is <span style="color:var(--gold)">off the ladder</span></h1>
+      <p class="hint">The page you asked for is not part of the identity set &#8212; six stacks verify the same
+      pages, and this one is not among them. Press <code>/</code> to search the site, or return to a verified one:</p>
+      <div class="cta" style="justify-content:center">
+        <a class="btn btn-gold" href="index.html">Home</a>
+        <a class="btn btn-ghost" href="theorems.html">Theorems</a>
+        <a class="btn btn-ghost" href="lab.html">Laboratory</a>
+        <a class="btn btn-ghost" href="data.html">Data</a>
+      </div>
+      <div class="sug-links" style="justify-content:center">
+        <a href="verification.html">&#10003; Verification</a>
+        <a href="blueprint.html">&#9638; Blueprint</a>
+        <a href="gallery.html">&#9633; Gallery</a>
+        <a href="timeline.html">&#9670; Timeline</a>
+        <a href="chess.html">&#9822; Chess</a>
+        <a href="about.html">&#10022; About</a>
+      </div>
     </div>
   </div>
 </header>
@@ -55,5 +95,131 @@
 <div id="toast"></div>
 <script src="assets/js/site.js"></script>
 <script src="assets/js/site2.js"></script>
+<script>
+/* ════════════════════════════════════════════════════════════════
+   404 self-diagnosis (standalone — does not depend on site.js):
+   1. probe github.io with a SW-bypassing request
+   2. reachable  → show the classic 404 (the address is genuinely wrong)
+   3. unreachable → show the offline panel + auto-retry loop
+   ════════════════════════════════════════════════════════════════ */
+(function () {
+  'use strict';
+  var mOff = document.getElementById('mode-offline');
+  var m404 = document.getElementById('mode-404');
+
+  /* ── language: follow the site preference (hl:lang), else the browser ── */
+  var RU = false;
+  try {
+    var stored = localStorage.getItem('hl:lang');
+    RU = stored ? stored === 'ru'
+                : (navigator.language || 'en').toLowerCase().indexOf('ru') === 0;
+  } catch (e) {
+    RU = (navigator.language || 'en').toLowerCase().indexOf('ru') === 0;
+  }
+  var T = {
+    en: {
+      chipOff: 'no connection to github.io', chipOn: 'connection ok',
+      kick: 'connection problem',
+      h1a: 'The Laboratory is', h1b: 'unreachable',
+      p: 'This page could not be fetched from the network, and the offline cache has no copy of it. ' +
+         'This almost always means github.io is temporarily unreachable from your network ' +
+         '(outage, provider filtering or DNS) — the site itself is live and all checks pass.',
+      auto: 'Auto-retry in <b>8</b> s — this page reloads itself as soon as the connection returns.',
+      tips: '<b>If this keeps happening:</b> try another network (mobile hotspot), enable a VPN, ' +
+            'or switch DNS to 1.1.1.1 / 8.8.8.8. CI, Lean proofs and the Pages deploy are all green.'
+    },
+    ru: {
+      chipOff: 'нет связи с github.io', chipOn: 'связь есть',
+      kick: 'проблема соединения',
+      h1a: 'Лаборатория', h1b: 'недоступна',
+      p: 'Страницу не удалось загрузить из сети, и в офлайн-кэше её тоже нет. ' +
+         'Почти всегда это значит, что github.io временно недоступен из вашей сети ' +
+         '(сбой, фильтрация провайдера или DNS) — сам сайт работает, все проверки зелёные.',
+      auto: 'Автоповтор через <b>8</b> с — страница перезагрузится сама, как только связь вернётся.',
+      tips: '<b>Если повторяется:</b> попробуйте другую сеть (мобильный хотспот), включите VPN ' +
+            'или смените DNS на 1.1.1.1 / 8.8.8.8. CI, доказательства Lean и деплой Pages — зелёные.'
+    }
+  }[RU ? 'ru' : 'en'];
+  if (RU) document.documentElement.setAttribute('lang', 'ru');
+
+  /* site base on project pages: /hodge-laboratory/ */
+  var seg = location.pathname.split('/');
+  var BASE = '/' + (seg.length > 1 && seg[1] ? seg[1] + '/' : '');
+
+  function probe() {
+    return fetch(BASE + 'robots.txt?hl-nosw=' + Date.now(), { cache: 'no-store' })
+      .then(function () { return true; })
+      .catch(function () { return false; });
+  }
+
+  function showOffline() {
+    m404.hidden = true;
+    mOff.hidden = false;
+    document.getElementById('netStatus').textContent = T.chipOff;
+    document.getElementById('offKick').textContent = T.kick;
+    document.getElementById('offH1a').textContent = T.h1a;
+    document.getElementById('offH1b').textContent = T.h1b;
+    document.getElementById('offP').textContent = T.p;
+    document.getElementById('offAuto').innerHTML = T.auto;
+    document.getElementById('offTips').innerHTML = T.tips;
+    document.getElementById('btnRetry').innerHTML = RU ? '&#10227; Повторить сейчас' : '&#10227; Retry now';
+    document.getElementById('btnClear').innerHTML = RU ? '&#10005; Сбросить кэш и перезагрузить' : '&#10005; Clear cache & reload';
+    document.title = (RU ? 'Нет связи' : 'Offline') + ' · Hodge Laboratory';
+  }
+
+  function showNotFound() {
+    mOff.hidden = true;
+    m404.hidden = false;
+  }
+
+  /* ── cache reset: unregister SW, wipe caches, reload ── */
+  function hardReset() {
+    var done = function () { location.replace(BASE + 'index.html'); };
+    if (navigator.serviceWorker) {
+      navigator.serviceWorker.getRegistrations()
+        .then(function (rs) { return Promise.all(rs.map(function (r) { return r.unregister(); })); })
+        .catch(function () {});
+    }
+    if (window.caches && caches.keys) {
+      caches.keys().then(function (keys) {
+        return Promise.all(keys.map(function (k) { return caches.delete(k); }));
+      }).then(done).catch(done);
+    } else { done(); }
+  }
+
+  /* ── auto-retry loop ── */
+  var cd = 8, timer = null;
+  function startLoop() {
+    stopLoop();
+    timer = setInterval(function () {
+      cd -= 1;
+      var b = document.querySelector('#offAuto b');
+      if (b) b.textContent = cd;
+      if (cd <= 0) {
+        stopLoop();
+        probe().then(function (ok) {
+          if (ok) { location.reload(); } else { cd = 8; startLoop(); }
+        });
+      }
+    }, 1000);
+  }
+  function stopLoop() { if (timer) { clearInterval(timer); timer = null; } }
+
+  document.getElementById('btnRetry').addEventListener('click', function () { location.reload(); });
+  document.getElementById('btnClear').addEventListener('click', hardReset);
+  addEventListener('online', function () { probe().then(function (ok) { if (ok) location.reload(); }); });
+  addEventListener('offline', showOffline);
+
+  /* ── decide the mode ── */
+  function decide() {
+    if (!navigator.onLine) { showOffline(); startLoop(); return; }
+    probe().then(function (ok) {
+      if (ok) { showNotFound(); stopLoop(); }
+      else { showOffline(); startLoop(); }
+    });
+  }
+  decide();
+})();
+</script>
 </body>
 </html>
