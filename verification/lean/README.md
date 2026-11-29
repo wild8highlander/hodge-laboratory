@@ -77,7 +77,7 @@ what breaks if you touch it.
 
 ---
 
-# PART I · THE 2026 UPGRADE
+# PART I · Proof Machine, Laboratory Complex 
 ### four panels · four supervisory remarks · four machine-checked answers
 
 </div>
