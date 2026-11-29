@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Interactive Laboratory · Hodge Laboratory</title>
+<meta name="description" content="The Hodge Laboratory in your browser: stands, certificates A–J, the V1–V9 protocol and the experiment designer — a faithful web port of laboratory.py.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b1220'/%3E%3Ctext x='32' y='42' font-family='Georgia' font-size='26' font-weight='700' fill='%23c9a96a' text-anchor='middle'%3E⚙%3C/text%3E%3C/svg%3E">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700;900&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/site.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<div id="scrollbar"></div>
+<nav class="nav">
+  <div class="nav-in">
+    <a class="brand" href="index.html"><span class="sig">ℋ</span> Hodge <em>Laboratory</em></a>
+    <div class="nav-links">
+      <a href="index.html">Home</a><a href="theorems.html">Theorems</a>
+      <a href="verification.html">Verification</a><a href="lab.html" class="active">Laboratory</a>
+      <a href="blueprint.html">Blueprint</a><a href="gallery.html">Gallery</a>
+    </div>
+    <div class="nav-tools">
+      <button class="palette-btn"><span>🔍</span><span class="txt">Search…</span><span class="kbd">Ctrl K</span></button>
+      <button class="tbtn" data-lang-toggle>RU</button>
+      <button class="tbtn" data-theme-toggle>☀</button>
+      <a class="tbtn" href="https://github.com/wild8highlander/hodge-laboratory" target="_blank" rel="noopener">⌥</a>
+      <button class="tbtn nav-burger" aria-label="Menu">☰</button>
+    </div>
+  </div>
+</nav>
+<div id="pal-pages" hidden>
+  <span data-e="Home|index.html|ℋ"></span>
+  <span data-e="Theorems|theorems.html|T"></span>
+  <span data-e="Verification|verification.html|✓"></span>
+  <span data-e="Blueprint|blueprint.html|▦"></span>
+  <span data-e="Gallery|gallery.html|▣"></span>
+  <span data-e="Hodge-flow chess|chess.html|♞"></span>
+</div>
+
+<header class="page-hero" id="main">
+  <div class="wrap">
+    <div class="crumbs"><a href="index.html">Hodge Laboratory</a> / Interactive Laboratory</div>
+    <h1>The laboratory — <span style="color:var(--gold)">right here, in the browser</span></h1>
+    <p class="hero-sub" style="margin-top:14px;color:var(--mut);max-width:820px;font-size:15.5px">
+    A faithful web port of <span class="mono" style="color:var(--gold2)">laboratory.py</span>: the five stands, the
+    certificates A–J, the full protocol V1–V9, the own-experiment designer (arbitrary N and characters (a, b)) and
+    JSON reports — with an RU/EN switch at any moment. No install, no Python.</p>
+    <div class="cta" style="margin-top:28px">
+      <a class="btn btn-gold" href="lab/index.html" target="_blank" rel="noopener">Open full-screen ↗</a>
+      <a class="btn btn-ghost" href="#stage">Run embedded</a>
+    </div>
+  </div>
+</header>
+
+<section id="stage" style="border-bottom:none">
+  <div class="wrap">
+    <div class="kicker">Embedded run</div>
+    <h2 style="margin-bottom:20px">The console</h2>
+    <div class="stage">
+      <div class="stage-bar">
+        <span class="chip" style="margin-right:6px"><i></i>loaded locally</span>
+        hodge-laboratory-web · engine: precise.js + fermat.js + core.js
+        <a href="lab/index.html" target="_blank" rel="noopener" style="margin-left:auto;color:var(--gold2);text-decoration:none">full-screen ↗</a>
+      </div>
+      <iframe id="labframe" data-src="lab/index.html" title="Hodge Laboratory interactive app" loading="lazy" referrerpolicy="no-referrer"></iframe>
+    </div>
+  </div>
+</section>
+
+<section style="border-bottom:none;padding-top:40px">
+  <div class="wrap">
+    <div class="kicker">What to try</div>
+    <h2>The menu, in short</h2>
+    <div class="grid g3">
+      <div class="card reveal"><h3>1 · The stands</h3><p>Torus, K3, Klein, the E8 errata, the binary code — each stand replays its exact derivations with colored PASS/FAIL verdicts.</p></div>
+      <div class="card reveal"><h3>2 · Protocol V1–V9</h3><p>The full computational protocol at working precision dps=35 — censuses, closed forms vs tanh–sinh, phases, orbit sums, the DFT.</p></div>
+      <div class="card reveal"><h3>3 · Your own experiment</h3><p>The designer accepts arbitrary N, characters (a, b), winding data, CM-lattices and flow parameters — every run receives a mini-certificate.</p></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-base" style="border-top:none;margin-top:0;padding-top:0">
+      <span>© 2026 <span style="color:var(--gold)">Isaev Iskhak Khamzatovich</span> · All rights reserved</span>
+      <span><a href="https://github.com/wild8highlander/hodge-laboratory/tree/main/web/hodge-laboratory-web" style="display:inline;color:var(--mut)">app sources on GitHub</a></span>
+    </div>
+  </div>
+</footer>
+
+<button id="totop">↑</button>
+<div id="overlay"></div>
+<div class="palette" id="palette"><input type="text" placeholder="Search…"><div class="res"></div></div>
+<div id="toast"></div>
+<script src="assets/js/data.js"></script>
+<script src="assets/js/site.js"></script>
+<script>
+/* load the heavy iframe only when it scrolls into view */
+(function () {
+  const f = document.getElementById('labframe');
+  const io = new IntersectionObserver(en => {
+    if (en[0].isIntersecting) { f.src = f.getAttribute('data-src'); io.disconnect(); }
+  }, { rootMargin: '200px' });
+  io.observe(f);
+})();
+</script>
+</body>
+</html>

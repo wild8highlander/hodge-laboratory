@@ -1,273 +1,375 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Hodge Laboratory · The Dynamic Principle Laboratory</title>
-<meta name="description" content="A unified research platform of the program by Isaev Iskhak Khamzatovich: the ladder of stands, certificates A–J, a closed system of theorems, verification in 5 languages and the Lean 4 kernel.">
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700;900&family=Noto+Serif:wght@400;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-<style>
-:root{
-  --bg:#0D1626; --bg2:#111E33; --card:#15243D; --line:#23395B;
-  --gold:#C9A96A; --gold2:#E3C98F; --txt:#E8EEF6; --mut:#8FA3B8;
-  --green:#5BBF7A; --blue:#5B9BD5; --red:#D96A6A;
-}
-*{margin:0;padding:0;box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{background:var(--bg);color:var(--txt);font-family:'Inter','Noto Sans',sans-serif;line-height:1.65}
-.serif{font-family:'Playfair Display','Noto Serif',serif}
-.wrap{max-width:1080px;margin:0 auto;padding:0 24px}
-header{position:relative;overflow:hidden;background:linear-gradient(160deg,#0A1220 0%,var(--bg) 55%,#16283F 100%);border-bottom:1px solid var(--line)}
-header::before{content:'';position:absolute;left:-120px;top:-120px;width:420px;height:420px;border-radius:50%;
-  background:radial-gradient(circle,rgba(201,169,106,.14),transparent 65%)}
-.hero{padding:88px 0 64px;position:relative}
-.badge-row{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:26px}
-.badge{font-size:12px;letter-spacing:.6px;padding:5px 12px;border:1px solid var(--line);border-radius:999px;color:var(--mut);background:rgba(255,255,255,.02)}
-.badge b{color:var(--gold)}
-h1{font-size:clamp(34px,5.4vw,58px);line-height:1.12;font-weight:900}
-h1 .thin{color:var(--gold)}
-.sub{margin-top:18px;font-size:clamp(15px,2vw,19px);color:var(--mut);max-width:760px}
-.author{margin-top:26px;display:flex;align-items:center;gap:14px}
-.author .ava{width:46px;height:46px;border-radius:50%;background:linear-gradient(135deg,var(--gold),#8B7E5A);
-  display:flex;align-items:center;justify-content:center;font-weight:700;color:#1A2433;font-size:18px}
-.author .nm{font-weight:600}.author .rl{font-size:13px;color:var(--mut)}
-.cta{margin-top:34px;display:flex;gap:14px;flex-wrap:wrap}
-.btn{display:inline-block;padding:12px 26px;border-radius:10px;font-weight:600;text-decoration:none;transition:.2s}
-.btn-gold{background:var(--gold);color:#1A2433}
-.btn-gold:hover{background:var(--gold2)}
-.btn-ghost{border:1px solid var(--line);color:var(--txt)}
-.btn-ghost:hover{border-color:var(--gold);color:var(--gold)}
-section{padding:64px 0;border-bottom:1px solid var(--line)}
-.kicker{font-size:12px;letter-spacing:2.5px;text-transform:uppercase;color:var(--gold);font-weight:600;margin-bottom:12px}
-h2{font-size:clamp(24px,3.4vw,36px);font-weight:700;margin-bottom:14px}
-.lead{color:var(--mut);max-width:800px;margin-bottom:34px}
-.grid{display:grid;gap:18px}
-.g3{grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
-.g4{grid-template-columns:repeat(auto-fit,minmax(210px,1fr))}
-.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:24px;transition:.2s}
-.card:hover{transform:translateY(-3px);border-color:var(--gold)}
-.card h3{font-size:17px;margin-bottom:10px}
-.card p{font-size:14px;color:var(--mut)}
-.card .big{font-size:30px;font-weight:800;color:var(--gold);margin-bottom:6px}
-.card .tag{display:inline-block;margin-top:12px;font-size:11px;letter-spacing:1px;color:var(--green);text-transform:uppercase;font-weight:600}
-table{width:100%;border-collapse:collapse;font-size:14px;background:var(--card);border-radius:12px;overflow:hidden}
-th,td{padding:12px 14px;text-align:left;border-bottom:1px solid var(--line)}
-th{background:#1A2C49;color:var(--gold);font-weight:600;font-size:12.5px;letter-spacing:.5px;text-transform:uppercase}
-tr:last-child td{border-bottom:none}
-td.num{font-variant-numeric:tabular-nums;color:var(--gold2);font-weight:600}
-.ok{color:var(--green);font-weight:600}
-.formula{background:var(--bg2);border:1px solid var(--line);border-left:3px solid var(--gold);
-  border-radius:10px;padding:20px 24px;font-size:17px;margin:22px 0;font-family:'Noto Serif',serif}
-.formula .f{color:var(--gold2)}
-.steps{counter-reset:st}
-.step{position:relative;padding:20px 0 20px 58px;border-left:2px solid var(--line);margin-left:16px}
-.step::before{counter-increment:st;content:counter(st);position:absolute;left:-16px;top:16px;width:30px;height:30px;
-  border-radius:50%;background:var(--gold);color:#1A2433;font-weight:700;display:flex;align-items:center;justify-content:center;font-size:14px}
-.step h4{font-size:16px;margin-bottom:6px}
-.step p{font-size:14px;color:var(--mut)}
-pre{background:#0A111E;border:1px solid var(--line);border-radius:10px;padding:16px 18px;font-size:13.5px;overflow-x:auto;color:#C7D6E8}
-code{font-family:'DejaVu Sans Mono',monospace}
-.inline-code{background:rgba(201,169,106,.1);color:var(--gold2);padding:2px 7px;border-radius:5px;font-size:.9em}
-footer{padding:40px 0;text-align:center;color:var(--mut);font-size:13.5px}
-footer .gold{color:var(--gold)}
-@media (max-width:640px){.hero{padding:60px 0 44px}}
-</style>
+<title>Hodge Laboratory — The Dynamic Principle · research platform</title>
+<meta name="description" content="A unified research platform of the Dynamic Principle program: the ladder of stands, certificates A–J, a closed system of theorems, verification in 5 languages + the Lean 4 kernel, an interactive in-browser laboratory and the formal blueprint.">
+<meta property="og:title" content="Hodge Laboratory — The Dynamic Principle">
+<meta property="og:description" content="From the calibration torus to the Fermat stand N=30: exact arithmetic, machine-checked proofs, six independent stacks — one verdict.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b1220'/%3E%3Ctext x='32' y='42' font-family='Georgia' font-size='30' font-weight='700' fill='%23c9a96a' text-anchor='middle'%3Eℋ%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700;900&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/site.css">
 </head>
-
 <body>
+<a class="skip-link" href="#main">Skip to content</a>
+<div id="scrollbar"></div>
 
-<header>
-  <div class="wrap hero">
-    <div class="badge-row">
-      <span class="badge"><b>PROTOCOL V1–V9</b> · ALL PASS</span>
-      <span class="badge"><b>CERTIFICATES A–J</b> · 10/10 ACCEPTED</span>
-      <span class="badge"><b>LEAN 4</b> · MACHINE VERIFICATION</span>
-      <span class="badge"><b>5 LANGUAGES</b> · Python·Julia·Fortran·C·Rust</span>
-      <span class="badge"><b>DETERMINISTIC</b> · 0 seeds</span>
+<nav class="nav">
+  <div class="nav-in">
+    <a class="brand" href="index.html"><span class="sig">ℋ</span> Hodge <em>Laboratory</em></a>
+    <div class="nav-links">
+      <a href="index.html" data-i18n="nav.home">Home</a>
+      <a href="theorems.html" data-i18n="nav.theorems">Theorems</a>
+      <a href="verification.html" data-i18n="nav.verify">Verification</a>
+      <a href="lab.html" data-i18n="nav.lab">Laboratory</a>
+      <a href="blueprint.html" data-i18n="nav.blueprint">Blueprint</a>
+      <a href="gallery.html" data-i18n="nav.gallery">Gallery</a>
     </div>
-    <h1 class="serif">Hodge Laboratory<br><span class="thin">The Dynamic Principle</span></h1>
-    <p class="sub">A unified research platform: the ladder of stands from the calibration torus
-    through the cubic rungs N=7/9 to the cyclotomic levels N=15/30, certificates A–J, a closed system of eight lemmas and six
-    theorems, a reproducible protocol V1–V9, and a computational laboratory in a single file.</p>
-    <div class="author">
+    <div class="nav-tools">
+      <button class="palette-btn" title="Search (Ctrl+K)"><span>🔍</span><span class="txt" data-i18n="ui.search">Search…</span><span class="kbd">Ctrl K</span></button>
+      <button class="tbtn" data-lang-toggle title="RU/EN">RU</button>
+      <button class="tbtn" data-theme-toggle title="Theme">☀</button>
+      <a class="tbtn" href="https://github.com/wild8highlander/hodge-laboratory" target="_blank" rel="noopener" title="GitHub">⌥</a>
+      <button class="tbtn nav-burger" aria-label="Menu">☰</button>
+    </div>
+  </div>
+</nav>
+
+<div id="pal-pages" hidden>
+  <span data-e="Home|index.html|ℋ"></span>
+  <span data-e="Theorem explorer|theorems.html|T"></span>
+  <span data-e="Verification — six stacks|verification.html|✓"></span>
+  <span data-e="Interactive Laboratory|lab.html|⚙"></span>
+  <span data-e="Formal blueprint (Lean)|blueprint.html|▦"></span>
+  <span data-e="Visual gallery|gallery.html|▣"></span>
+  <span data-e="Hodge-flow chess|chess.html|♞"></span>
+  <span data-e="Blueprint web version|blueprint/index.html|▦"></span>
+  <span data-e="Blueprint PDF|blueprint/blueprint.pdf|⎙"></span>
+</div>
+
+<header class="hero" id="main">
+  <canvas id="constellation"></canvas>
+  <div class="hero-grid-overlay"></div>
+  <div class="hero-in">
+    <div class="badge-row reveal in">
+      <span class="badge"><b>PROTOCOL V1–V9</b> · ALL PASS</span>
+      <span class="badge"><b>CERTIFICATES A–K</b> · ACCEPTED</span>
+      <span class="badge"><b>LEAN 4</b> · 52 THEOREMS · 0 SORRY</span>
+      <span class="badge"><b>6 STACKS</b> · PY·LEAN·JL·FORTRAN·C·RUST</span>
+      <span class="badge"><b>DETERMINISTIC</b> · 0 SEEDS</span>
+    </div>
+    <h1 class="display reveal in">Hodge Laboratory<br><span class="grad">The Dynamic Principle</span></h1>
+    <p class="hero-sub reveal in">A research platform where <b>one triple of integers (n, B, λ₀)</b> grows into a closed
+    system of theorems: the ladder of stands from the calibration torus to the Fermat levels N = 15/30,
+    exact arithmetic in six independent stacks, machine proofs in Lean 4 — and an
+    <b>interactive laboratory in your browser</b>.</p>
+    <div class="author reveal in">
       <div class="ava">ИИ</div>
       <div>
         <div class="nm">Isaev Iskhak Khamzatovich</div>
-        <div class="rl">Program author · ORCID 0009-0003-7299-0701 · all rights reserved</div>
+        <div class="rl">Program author · ORCID 0009-0003-7299-0701</div>
       </div>
     </div>
-    <div class="cta">
-      <a class="btn btn-gold" href="#ladder">Ladder of stands</a>
-      <a class="btn btn-ghost" href="#lab">Laboratory</a>
-      <a class="btn btn-ghost" href="#verify">Verification</a>
+    <div class="cta reveal in">
+      <a class="btn btn-gold" href="lab.html" data-i18n="hero.launch">Launch the Laboratory</a>
+      <a class="btn btn-ghost" href="#ladder" data-i18n="hero.explore">Ladder of stands</a>
+      <a class="btn btn-ghost" href="verification.html" data-i18n="hero.verify">Verification</a>
+    </div>
+    <div class="stat-strip reveal in">
+      <div class="stat"><div class="v"><span data-count="91">0</span> / <span data-count="406">0</span></div><div class="k">genera at N=15 / N=30</div></div>
+      <div class="stat"><div class="v"><span data-count="52">0</span></div><div class="k">Lean 4 theorems · 0 sorry</div></div>
+      <div class="stat"><div class="v"><span data-count="1125">0</span>²</div><div class="k">stand discriminant = volume</div></div>
+      <div class="stat"><div class="v">10⁻<span data-count="71">0</span></div><div class="k">deep record residual, dps=70</div></div>
+      <div class="stat"><div class="v"><span data-count="22">0</span></div><div class="k">theorem monographs</div></div>
     </div>
   </div>
 </header>
 
+<div class="marquee" aria-hidden="true">
+  <div class="track">
+    <span>V1 census: 15 = h₇ · 28 = 1+27 · 91 = 1+6+84 · <b>406 = 1+6+9+30+84+276</b></span>
+    <span>V2 closed form ↔ tanh-sinh: <b>3.9·10⁻³⁶</b></span>
+    <span>V3 phases arg P = 2π(ra+sb)/N: <b>exact 0.0</b></span>
+    <span>V9 deep record dps=70: <b>1.7·10⁻⁷¹</b></span>
+    <span>SNF: <b>(1,1,5,5,15,15,15,15)</b></span>
+    <span>disc = 3⁴·5⁶ = <b>1265625 = 1125²</b></span>
+    <span>K3: <b>rank 20</b> exact · signature (1,19)</span>
+    <span>exit code contract: <b>0 = ALL PASS</b></span>
+    <span>V1 census: 15 = h₇ · 28 = 1+27 · 91 = 1+6+84 · <b>406 = 1+6+9+30+84+276</b></span>
+    <span>V2 closed form ↔ tanh-sinh: <b>3.9·10⁻³⁶</b></span>
+    <span>V3 phases arg P = 2π(ra+sb)/N: <b>exact 0.0</b></span>
+    <span>V9 deep record dps=70: <b>1.7·10⁻⁷¹</b></span>
+    <span>SNF: <b>(1,1,5,5,15,15,15,15)</b></span>
+    <span>disc = 3⁴·5⁶ = <b>1265625 = 1125²</b></span>
+    <span>K3: <b>rank 20</b> exact · signature (1,19)</span>
+    <span>exit code contract: <b>0 = ALL PASS</b></span>
+  </div>
+</div>
+
 <section id="principle">
   <div class="wrap">
-    <div class="kicker">The Dynamic Principle</div>
-    <h2 class="serif">One triple of integers — the whole construction</h2>
-    <p class="lead">Geometry supplies only the integer triple — the rotation order,
-    the carrier index, and the spectral threshold. All remaining structure is built by a
-    universal parameter-free pipeline.</p>
-    <div class="formula">
-      Triple: <span class="f">(n, B, λ₀)</span> &nbsp;→&nbsp;
-      δ = <span class="f">π/N</span> &nbsp;·&nbsp;
-      γ = <span class="f">δ⁴/k</span> &nbsp;·&nbsp;
-      δ<sub>eff</sub> = <span class="f">δ⁵/k</span> &nbsp;·&nbsp;
-      Δ<sub>Ch</sub> = <span class="f">λ₀ − R/4 + δ²/2 − δ⁵/k</span>
-    </div>
+    <div class="kicker reveal">The Dynamic Principle</div>
+    <h2 class="reveal">One triple of integers — the whole construction</h2>
+    <p class="lead reveal">Geometry supplies only the integer triple — the rotation order, the carrier index and the
+    spectral threshold. <b>All remaining structure is built by a universal parameter-free pipeline</b> — the same rules
+    at every rung of the ladder, only the scale grows.</p>
+    <div class="formula reveal">Triple: <span class="f">(n, B, λ₀)</span> &nbsp;→&nbsp; δ = <span class="f">π/N</span> ·
+      γ = <span class="f">δ⁴/k</span> · δ<sub>eff</sub> = <span class="f">δ⁵/k</span> ·
+      Δ<sub>Ch</sub> = <span class="f">λ₀ − R/4 + δ²/2 − δ⁵/k</span></div>
     <div class="grid g4">
-      <div class="card"><div class="big">91 / 406</div><p>genera of the Fermat curves at levels N=15 and N=30 — the scale of the final stand</p></div>
-      <div class="card"><div class="big">1125²</div><p>the lattice discriminant of the stand: 3⁴·5⁶ = 1265625 = 1125² — a perfect square</p></div>
-      <div class="card"><div class="big">vol 1125</div><p>the volume in the full Gross Γ-normalization: (2π)³²·ΠΓ(k/N)^{−c_k}</p></div>
-      <div class="card"><div class="big">10⁻⁷¹</div><p>the residual of the deep record V9 at dps=70 — consistent with the precision limit</p></div>
+      <div class="card reveal"><div class="glow"></div><div class="big">91 / 406</div><p>genera of the Fermat curves at levels N=15 and N=30 — the scale of the final stand</p><span class="tag">✓ closed system</span></div>
+      <div class="card reveal"><div class="glow"></div><div class="big">1125²</div><p>the lattice discriminant of the stand: 3⁴·5⁶ = 1265625 = 1125² — a perfect square</p><span class="tag">✓ exact</span></div>
+      <div class="card reveal"><div class="glow"></div><div class="big">52</div><p>Lean 4 theorems machine-checked on the pinned toolchain — zero <span class="mono">sorry</span>, axiom-audited</p><span class="tag blue">✓ kernel</span></div>
+      <div class="card reveal"><div class="glow"></div><div class="big">10⁻⁷¹</div><p>the residual of the deep record V9 at dps=70 — consistent with the precision limit</p><span class="tag violet">✓ dps 70</span></div>
     </div>
   </div>
 </section>
 
 <section id="ladder">
   <div class="wrap">
-    <div class="kicker">The Ladder of Stands</div>
-    <h2 class="serif">The ladder of stands</h2>
-    <p class="lead">Each rung inherits the proven mechanisms of the previous one and adds exactly
-    one new phenomenon. The pipeline rules never change — the scale grows.</p>
-    <table>
-      <tr><th>Rung</th><th>Triple (n, B, λ₀)</th><th>Genus</th><th>Key results</th><th>Status</th></tr>
-      <tr><td><b>Torus</b></td><td class="num">(4, 1, 4π²)</td><td class="num">1</td>
-        <td>δ=π/4; holonomy = i; Δ_Ch = 39.4880; 4 spin structures</td><td class="ok">✓ exact derivation</td></tr>
-      <tr><td><b>K3</b> Fermat quartic</td><td class="num">(4, 22, ·)</td><td class="num">—</td>
-        <td>ρ = 20 = max (Shioda); (1,19); det 64; 48 lines</td><td class="ok">✓ exact over ℚ</td></tr>
-      <tr><td><b>Klein</b></td><td class="num">(7, 22, 3.338)</td><td class="num">3</td>
-        <td>j = −3375 = −15³; Δ = −7³; τ = (1+√−7)/2; Ribet</td><td class="ok">✓ certs. B, C</td></tr>
-      <tr><td><b>Fermat 7</b> (Hurwitz rung)</td><td class="num">(7, ·, ·)</td><td class="num">15</td>
-        <td>census h₇ = 15; Cardano closed form b_Ch(7); Vieta exact in Z[ζ]/(Φ₇)</td><td class="ok">✓ certificate I</td></tr>
-      <tr><td><b>Fermat 9</b> (Macbeath rung)</td><td class="num">(9, ·, ·)</td><td class="num">28</td>
-        <td>census 1+27 (conductors 3, 9); Cardano closed form b_Ch(9); Vieta exact in Z[ζ]/(Φ₉)</td><td class="ok">✓ certificate J</td></tr>
-      <tr><td><b>Fermat 15</b></td><td class="num">(15, ·, ·)</td><td class="num">91</td>
-        <td>census 1+6+84; Γ-normalization; radical b_Ch(15)</td><td class="ok">✓ closed system</td></tr>
-      <tr><td><b>Fermat 30</b></td><td class="num">(30, ·, ·)</td><td class="num">406</td>
-        <td>SNF (1,1,5,5,15,15,15,15); disc = 1125²; vol_h = 1125</td><td class="ok">✓ closed system</td></tr>
-    </table>
+    <div class="kicker reveal">The Ladder of Stands</div>
+    <div class="section-head reveal">
+      <h2>Click through the ladder</h2>
+      <a class="more" href="theorems.html">Full theorem catalog →</a>
+    </div>
+    <p class="lead reveal">Each rung inherits the proven mechanisms of the previous one and adds exactly one new
+    phenomenon. <b>The pipeline rules never change.</b> Select a rung to inspect it.</p>
+    <div class="ladder reveal">
+      <div class="rungs" id="rungs"></div>
+      <div class="detail" id="rung-detail"></div>
+    </div>
   </div>
 </section>
 
 <section id="certs">
   <div class="wrap">
-    <div class="kicker">Certificates A–J</div>
-    <h2 class="serif">The certificates of the program</h2>
-    <p class="lead">Every non-trivial transition of the pipeline has an independent check:
-    exact integer arithmetic or direct integration without Γ-functions.</p>
-    <div class="grid g3">
-      <div class="card"><h3>A · Cycle certifier</h3><p>The explicit divisor 3/2·L₁(0,0) − 1/2·L₂(1,1) + 5/4·h with exact pairings over ℚ; a kernel of dimension 29.</p><span class="tag">✓ accepted</span></div>
-      <div class="card"><h3>B · Closing kernel 29</h3><p>Theorem B1: kernel = cohomological relations; blind spot 29+2 → 0; 51 measurements certify H².</p><span class="tag">✓ accepted</span></div>
-      <div class="card"><h3>C · μ₄-equivariance</h3><p>Isotypy 22 = 1+7+7+7 by three routes; charpoly(λ₁) = x⁴−1; the √−7 heptad.</p><span class="tag">✓ 21/21</span></div>
-      <div class="card"><h3>D · Universal μ₄-theorem</h3><p>[L,P] = 0 for all μ₄-symmetric operators; functoriality; semi-invariance over ℤ[i].</p><span class="tag">✓ accepted</span></div>
-      <div class="card"><h3>E · Flow termination</h3><p>E1–E4: finiteness, monovariant, Dirichlet, the exact time t\* = lcm(W/gcd(a,W), H/gcd(b,H)); cross-check 48/212/432/114.</p><span class="tag">✓ 8/8</span></div>
-      <div class="card"><h3>F · Rationalization</h3><p>The a priori bound Q = 256 (Cramér); the integer q-scan; LLL: Im τ = √7/2, minpoly 4X²−7.</p><span class="tag">✓ 5/5</span></div>
-      <div class="card"><h3>G · Hodge lattice indices</h3><p>λ_{m,n} = (2π)²·|mτ−n|²/(Im τ)²; CM fractions 16π²/d; the Chowla–Selberg layer; the levels π/15 and π/30.</p><span class="tag">✓ 6/6</span></div>
-      <div class="card"><h3>H · Stand N=15/30</h3><p>SNF (1,1,5,5,15,15,15,15); disc = 1125²; vol_h = 1125; the denominator bound Q = 480.</p><span class="tag">✓ 6/6</span></div>
-      <div class="card"><h3>I · Level N=7 (Hurwitz)</h3><p>Census {7: 15}; Vieta s = (−1, −2, 1) exact in Z[ζ]/(Φ₇); the cubic irreducible over GF(2); the Cardano form of b_Ch(7).</p><span class="tag">✓ 5/5</span></div>
-      <div class="card"><h3>J · Level N=9 (Macbeath)</h3><p>Census 1+27 (conductors 3, 9); Vieta s = (0, −3, −1) exact in Z[ζ]/(Φ₉); GF(2); the Cardano form of b_Ch(9).</p><span class="tag">✓ 5/5</span></div>
-      <div class="card"><h3>Errata E8</h3><p>Spin structures of genus 3: 36 even (Arf=0) / 28 odd (Arf=1) — full enumeration; the typo of the early text is corrected.</p><span class="tag">✓ closed</span></div>
+    <div class="kicker reveal">Certificates A–K</div>
+    <h2 class="reveal">Every transition has an independent check</h2>
+    <p class="lead reveal">Every non-trivial transition of the pipeline carries a certificate: exact integer arithmetic
+    or direct integration — <b>no PSLQ, no L-values, no numerical checks of what is provable</b>.</p>
+    <div class="tabs reveal" id="cert-tabs">
+      <button class="tab sel" data-f="all">All</button>
+      <button class="tab" data-f="exact">Exact layer</button>
+      <button class="tab" data-f="equiv">Equivariance</button>
+      <button class="tab" data-f="flow">Flow &amp; levels</button>
+    </div>
+    <div class="grid g3" id="cert-grid">
+      <div class="card reveal" data-cat="exact"><div class="glow"></div><h3><span class="idx">A</span>· Cycle certifier</h3><p>The explicit divisor 3/2·L₁(0,0) − 1/2·L₂(1,1) + 5/4·h with exact pairings over ℚ; a kernel of dimension 29.</p><span class="tag">✓ accepted</span></div>
+      <div class="card reveal" data-cat="exact"><div class="glow"></div><h3><span class="idx">B</span>· Closing kernel 29</h3><p>Theorem B1: kernel = cohomological relations; blind spot 29+2 → 0; 51 measurements certify H².</p><span class="tag">✓ 51 measurements</span></div>
+      <div class="card reveal" data-cat="equiv"><div class="glow"></div><h3><span class="idx">C</span>· μ₄-equivariance</h3><p>Isotypy 22 = 1+7+7+7 by three routes; charpoly(λ₁) = x⁴−1; the √−7 heptad.</p><span class="tag">✓ 21/21</span></div>
+      <div class="card reveal" data-cat="equiv"><div class="glow"></div><h3><span class="idx">D</span>· Universal μ₄-theorem</h3><p>[L,P] = 0 for all μ₄-symmetric operators; functoriality; semi-invariance over ℤ[i].</p><span class="tag">✓ accepted</span></div>
+      <div class="card reveal" data-cat="flow"><div class="glow"></div><h3><span class="idx">E</span>· Flow termination</h3><p>E1–E4: finiteness, monovariant, Dirichlet, the exact time t* = lcm(W/gcd(a,W), H/gcd(b,H)); cross-check 48/212/432/114.</p><span class="tag">✓ 8/8</span></div>
+      <div class="card reveal" data-cat="exact"><div class="glow"></div><h3><span class="idx">F</span>· Rationalization</h3><p>The a priori bound Q = 256 (Cramér); the integer q-scan; LLL: Im τ = √7/2, minpoly 4X²−7.</p><span class="tag">✓ 5/5</span></div>
+      <div class="card reveal" data-cat="flow"><div class="glow"></div><h3><span class="idx">G</span>· Hodge lattice indices</h3><p>λ_{m,n} = (2π)²·|mτ−n|²/(Im τ)²; CM fractions 16π²/d; the Chowla–Selberg layer; levels π/15 and π/30.</p><span class="tag">✓ 6/6</span></div>
+      <div class="card reveal" data-cat="flow"><div class="glow"></div><h3><span class="idx">H</span>· Stand N=15/30</h3><p>SNF (1,1,5,5,15,15,15,15); disc = 1125²; vol_h = 1125; the denominator bound Q = 480.</p><span class="tag">✓ 6/6</span></div>
+      <div class="card reveal" data-cat="exact"><div class="glow"></div><h3><span class="idx">I</span>· Level N=7 (Hurwitz)</h3><p>Census {7: 15}; Vieta s = (−1,−2,1) exact in ℤ[ζ]/(Φ₇); GF(2)-irreducible cubic; the Cardano form of b_Ch(7).</p><span class="tag">✓ 5/5</span></div>
+      <div class="card reveal" data-cat="exact"><div class="glow"></div><h3><span class="idx">J</span>· Level N=9 (Macbeath)</h3><p>Census 1+27 (conductors 3, 9); Vieta s = (0,−3,−1) exact in ℤ[ζ]/(Φ₉); GF(2); the Cardano form of b_Ch(9).</p><span class="tag">✓ 5/5</span></div>
+      <div class="card reveal" data-cat="exact"><div class="glow"></div><h3><span class="idx">K</span>· Level N=11 (quintic)</h3><p>Census {11: 45}; quintic x⁵+x⁴−4x³−3x²+3x+1; casus irreducibilis quinticus; disc 11⁹; C₅-resolvent in ℤ[ζ₅].</p><span class="tag">✓ VER-HODGE</span></div>
+      <div class="card reveal" data-cat="exact"><div class="glow"></div><h3><span class="idx">E8</span>· Errata closed</h3><p>Spin structures of genus 3: 36 even (Arf=0) / 28 odd (Arf=1) — full enumeration; the early-text typo corrected.</p><span class="tag">✓ closed</span></div>
     </div>
   </div>
 </section>
 
 <section id="protocol">
   <div class="wrap">
-    <div class="kicker">Protocol V1–V9</div>
-    <h2 class="serif">The computational verification protocol</h2>
-    <p class="lead">No PSLQ, no L-values, no numerical checks of what is provable.
-    Working precision dps=35, deep record dps=70.</p>
-    <table>
-      <tr><th>Check</th><th>Result</th><th>Status</th></tr>
-      <tr><td>V1 character census</td><td class="num">15 = h₇ · 28 = 1+27 · 91 = 1+6+84 · 406 = 1+6+9+30+84+276</td><td class="ok">✓ proved + arithmetic</td></tr>
-      <tr><td>V2 closed form ↔ tanh-sinh</td><td class="num">3.9·10⁻³⁶ (69 tests)</td><td class="ok">✓</td></tr>
-      <tr><td>V3 phases arg P = 2π(ra+sb)/N</td><td class="num">0.0</td><td class="ok">✓ proved</td></tr>
-      <tr><td>V4 μ_N×μ_N-equivariance</td><td class="num">3.9·10⁻³⁶</td><td class="ok">✓</td></tr>
-      <tr><td>V5 chain integrity (orbit sums)</td><td class="num">1.5·10⁻³⁶</td><td class="ok">✓</td></tr>
-      <tr><td>V6 reflection ladder</td><td class="num">7.0·10⁻³⁶</td><td class="ok">✓</td></tr>
-      <tr><td>V7 completeness</td><td class="num">rank = 91/140 certified rows · cond. 8.63 · 17.35</td><td class="ok">✓</td></tr>
-      <tr><td>V8 DFT orthogonality</td><td class="num">1.1·10⁻³⁶ / 4.0·10⁻³⁶</td><td class="ok">✓</td></tr>
-      <tr><td>V9 deep record dps=70</td><td class="num">1.7·10⁻⁷¹</td><td class="ok">✓</td></tr>
-    </table>
-  </div>
-</section>
-
-<section id="lab">
-  <div class="wrap">
-    <div class="kicker">The Laboratory</div>
-    <h2 class="serif">A laboratory in one file</h2>
-    <p class="lead">The test menu, calculation parameters, the own-experiment designer,
-    reports and tiled 600 dpi plots — with an RU/EN language switch at any moment.</p>
-    <div class="steps">
-      <div class="step"><h4>Launch</h4><p>One file <code class="inline-code">laboratory.py</code>: banner, language choice, an 11-item menu with colored PASS/FAIL verdicts.</p></div>
-      <div class="step"><h4>Stands and certificates</h4><p>The full protocol V1–V9, five stands (torus, K3, Klein, errata E8, binary code), eight certificates.</p></div>
-      <div class="step"><h4>Your own experiments</h4><p>The designer accepts arbitrary N, characters (a,b), winding data, CM-lattices and flow parameters — every run receives a mini-certificate.</p></div>
-      <div class="step"><h4>Reports and plots</h4><p>JSON + log into <code class="inline-code">reports/</code> and eight 600 dpi tiles: censuses, the phase lattice, the reflection ladder, braking, the DFT.</p></div>
-      <div class="step"><h4>Multilingual verification</h4><p>When Julia, gfortran, gcc, rustc or lean are present, the laboratory runs the independent implementations and compares the verdicts.</p></div>
+    <div class="kicker reveal">Protocol V1–V9</div>
+    <div class="section-head reveal">
+      <h2>The computational verification protocol</h2>
+      <a class="more" href="lab.html">Run it live →</a>
     </div>
-    <pre>$ python3 laboratory.py --lang en --run all
-  ✔ Σh_d = g = 91                    PASS  91 = 91
-  ✔ N=15: 21 tests                   PASS  rel=3.85e-36, phase=0.0e+00
-  ✔ rank 91/91                       PASS  cond=8.63
-  ✔ closed vs tanh-sinh @ dps70      PASS  1.7e-71
-  SUMMARY VERDICT: ALL CHECKS PASSED (Time: 1.9 s)</pre>
+    <p class="lead reveal">No PSLQ, no L-values, no numerical checks of what is provable. Working precision
+    <span class="inline-code">dps=35</span>, deep record <span class="inline-code">dps=70</span>. The same protocol runs
+    in the browser in the <b>interactive laboratory</b>.</p>
+    <div class="grid g2" style="align-items:start">
+      <div class="tblwrap reveal">
+        <table>
+          <tr><th>Check</th><th>Result</th><th>Status</th></tr>
+          <tr><td>V1 character census</td><td class="num">15 · 28 = 1+27 · 91 · 406</td><td class="ok">✓ proved + arithmetic</td></tr>
+          <tr><td>V2 closed form ↔ tanh-sinh</td><td class="num">3.9·10⁻³⁶ (69 tests)</td><td class="ok">✓</td></tr>
+          <tr><td>V3 phases arg P = 2π(ra+sb)/N</td><td class="num">0.0</td><td class="ok">✓ proved</td></tr>
+          <tr><td>V4 μ_N×μ_N-equivariance</td><td class="num">3.9·10⁻³⁶</td><td class="ok">✓</td></tr>
+          <tr><td>V5 chain integrity (orbit sums)</td><td class="num">1.5·10⁻³⁶</td><td class="ok">✓</td></tr>
+          <tr><td>V6 reflection ladder</td><td class="num">7.0·10⁻³⁶</td><td class="ok">✓</td></tr>
+          <tr><td>V7 completeness</td><td class="num">rank 91/140 · cond 8.63 · 17.35</td><td class="ok">✓</td></tr>
+          <tr><td>V8 DFT orthogonality</td><td class="num">1.1·10⁻³⁶ / 4.0·10⁻³⁶</td><td class="ok">✓</td></tr>
+          <tr><td>V9 deep record dps=70</td><td class="num">1.7·10⁻⁷¹</td><td class="ok">✓</td></tr>
+        </table>
+      </div>
+      <div class="terminal reveal" id="typed-terminal"
+           data-lines='["$ python3 laboratory.py --lang en --run all","","  ✔ Σh_d = g = 91                    PASS  91 = 91","  ✔ N=15: 21 tests                   PASS  rel=3.85e-36, phase=0.0e+00","  ✔ rank 91/91                       PASS  cond=8.63","  ✔ closed vs tanh-sinh @ dps70      PASS  1.7e-71","  ✔ N=30: 6 conductors               PASS  406 = 1+6+9+30+84+276","  ✔ SNF product = disc               PASS  1265625 = 1125^2","  ✔ K3 rank over Q (exact)           PASS  rank = 20","  ✔ Lean kernel agreement            PASS  52 theorems accepted","  ✔ multi-stack verdicts             PASS  198/198 exit 0","","  SUMMARY VERDICT: ALL CHECKS PASSED (Time: 1.9 s)"]'>
+        <div class="bar"><i></i><i></i><i></i><span class="ttl">hodge-laboratory — bash</span></div>
+        <pre></pre>
+      </div>
+    </div>
   </div>
 </section>
 
-<section id="verify">
+<section id="stacks">
   <div class="wrap">
-    <div class="kicker">Five Languages + Lean</div>
-    <h2 class="serif">Verification in five languages and the Lean kernel</h2>
-    <p class="lead">Every implementation checks the same set of identities. The agreement of
-    independent ecosystems is the strongest reproducibility certificate.</p>
-    <table>
-      <tr><th>Language</th><th>File</th><th>Role</th></tr>
-      <tr><td>Python</td><td><code>laboratory.py</code></td><td>the full laboratory</td></tr>
-      <tr><td><b>Lean 4</b></td><td><code>verification/lean/HodgeLaboratory.lean</code></td><td>machine proofs (native_decide, no axioms)</td></tr>
-      <tr><td>Julia</td><td><code>verification/julia/verify_hodge.jl</code></td><td>BigFloat (240-bit) periods and phases</td></tr>
-      <tr><td>Fortran</td><td><code>verification/fortran/verify_hodge.f90</code></td><td>censuses, ranks, invariants</td></tr>
-      <tr><td>C</td><td><code>verification/c/verify_hodge.c</code></td><td>the exact K3 rank = 20 (rational elimination)</td></tr>
-      <tr><td>Rust</td><td><code>verification/rust/verify_hodge.rs</code></td><td>safe i128 arithmetic, atomic counters</td></tr>
-    </table>
-  </div>
-</section>
-
-<section id="docs">
-  <div class="wrap">
-    <div class="kicker">Monographs</div>
-    <h2 class="serif">Monographs</h2>
+    <div class="kicker reveal">Six Stacks · One Verdict</div>
+    <div class="section-head reveal">
+      <h2>The agreement of independent ecosystems</h2>
+      <a class="more" href="verification.html">Six-stack deep dive →</a>
+    </div>
+    <p class="lead reveal">Python, Lean 4, Julia, Fortran, C and Rust check the <b>same identity set</b> — the same
+    check names, the same expected values, the same exit-code contract. The agreement of independent
+    ecosystems is the strongest reproducibility certificate.</p>
     <div class="grid g3">
-      <div class="card"><h3>📕 The unified monograph</h3><p>«The Dynamic Principle» — all stands, certificates and theorems with complete proofs. PDF + DOCX, each in two languages (RU 80 pp. / EN 53 pp.).</p><span class="tag">monograph/</span></div>
-      <div class="card"><h3>📚 16 theorem monographs</h3><p>Every theorem — a separate folder with a self-sufficient monograph: statement, proof, protocol data, verification. PDFs in two languages.</p><span class="tag">theorems/</span></div>
-      <div class="card"><h3>🧪 Baselines</h3><p>Reference JSON reports for reproduction cross-checks: the numbers of the V1–V9 protocol, the stands, the certificates.</p><span class="tag">results/</span></div>
+      <div class="card reveal"><h3>🐍 Python · laboratory.py</h3><p>The reference stack: <span class="mono">int</span> + <span class="mono">Fraction</span> + mpmath, the full V1–V9 protocol, certificates and the experiment designer.</p><span class="tag">✓ reference</span></div>
+      <div class="card reveal"><h3>🧠 Lean 4 · the kernel</h3><p>52 theorems · 29 examples across five panels. Core-only proofs, audited axioms, no Mathlib in any proof, no <span class="mono">native_decide</span>.</p><span class="tag blue">✓ machine proofs</span></div>
+      <div class="card reveal"><h3>🟡 Julia · BigFloat 240-bit</h3><p>The analytic stack: closed period forms vs tanh–sinh quadrature, hand-rolled log-Γ, thresholds 1e-25…1e-30.</p><span class="tag violet">✓ 14 checks</span></div>
+      <div class="card reveal"><h3>⚪ Fortran · int64</h3><p>The veteran: strict <span class="mono">integer(int64)</span> arithmetic, corrective <span class="mono">isqrt</span> — the oldest ecosystem still passing every modern claim.</p><span class="tag">✓ 24 checks</span></div>
+      <div class="card reveal"><h3>🔵 C · exact ranker</h3><p>Hand-rolled <span class="mono">Frac</span> arithmetic: Gauss–Jordan over ℚ computes the K3 rank 20 exactly, with the mod-p fingerprint.</p><span class="tag">✓ 38 checks</span></div>
+      <div class="card reveal"><h3>🟠 Rust · the safe one</h3><p><span class="mono">i128</span> arithmetic with exact (p,q) fractions and atomic verdict counters — overflow impossible by construction.</p><span class="tag">✓ 32 checks</span></div>
     </div>
   </div>
 </section>
 
-<section id="publish">
+<section id="explore">
   <div class="wrap">
-    <div class="kicker">Publish</div>
-    <h2 class="serif">Publishing to GitHub</h2>
-    <p class="lead">The bootstrap and publisher scripts work on Android/Termux, Linux and macOS:
-    the publisher creates the repository via the GitHub API, pushes the code, and enables Pages.</p>
-    <pre>bash scripts/termux_setup.sh          # bootstrap the environment
-bash scripts/github_push_termux.sh    # publish in one command</pre>
-    <p class="lead" style="margin-top:16px">Step-by-step guide — <code class="inline-code">INSTRUCTION.md</code>.
-    Requires a personal GitHub token (repo + workflow): Settings → Developer settings →
-    Personal access tokens.</p>
+    <div class="kicker reveal">Everything at hand</div>
+    <h2 class="reveal">The platform, page by page</h2>
+    <p class="lead reveal">The laboratory and the chess dynamics app run <b>fully in your browser</b> — no install,
+    no Python. The blueprint and the monographs are one click away.</p>
+    <div class="grid g2">
+      <a class="card reveal" href="lab.html" style="text-decoration:none"><div class="glow"></div><h3>⚙ Interactive Laboratory</h3><p>The faithful web port of <span class="mono">laboratory.py</span>: stands, certificates A–J, the V1–V9 protocol, the experiment designer and JSON reports — with an RU/EN switch. Runs on arbitrary N and characters (a,b).</p><span class="tag">launch in browser →</span></a>
+      <a class="card reveal" href="theorems.html" style="text-decoration:none"><div class="glow"></div><h3>T · Theorem explorer</h3><p>All 22 monographs of the collection as a searchable catalog: statement, core result, PDF in two languages, verification status and dependency minimaps.</p><span class="tag blue">browse theorems →</span></a>
+      <a class="card reveal" href="blueprint.html" style="text-decoration:none"><div class="glow"></div><h3>▦ Formal blueprint</h3><p>The Lean-blueprint of the whole program: every mathematical claim tied to its exact Lean declaration, with a live dependency graph, web version and printable PDF.</p><span class="tag violet">open blueprint →</span></a>
+      <a class="card reveal" href="gallery.html" style="text-decoration:none"><div class="glow"></div><h3>▣ Visual gallery</h3><p>Charts, animated GIFs and SVG banners: censuses as staircases, the phase table, the reflection ladder, the tanh–sinh map — with a lightbox viewer.</p><span class="tag">open gallery →</span></a>
+      <a class="card reveal" href="chess.html" style="text-decoration:none"><div class="glow"></div><h3>♞ Hodge-flow chess</h3><p>The dynamics of the principle on a chessboard: flows, termination times t* = lcm(W/gcd(a,W), H/gcd(b,H)) — the certificate E layer made playable.</p><span class="tag">play →</span></a>
+      <a class="card reveal" href="verification.html" style="text-decoration:none"><div class="glow"></div><h3>✓ Verification atlas</h3><p>The coverage matrix of 41 identities × 6 stacks, exit-code contract, per-panel counts and the axiom audits of the Lean kernel.</p><span class="tag">inspect →</span></a>
+    </div>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="wrap">
+    <div class="kicker reveal">FAQ</div>
+    <h2 class="reveal">Frequently asked</h2>
+    <div class="faq reveal">
+      <details>
+        <summary>Is anything here "verified by floating point" that could be proved instead?</summary>
+        <div class="a">No — that is the founding rule. Everything provable is proved: 52 Lean theorems carry the structural
+        layer, and the certificates use exact integer/rational arithmetic. Numerics only ever measure what lives on
+        transcendental ground (period integrals, Γ-ladders), and always by two genuinely different methods with
+        agreement to 25–36 digits.</div>
+      </details>
+      <details>
+        <summary>What does "exit 0 = ALL PASS" buy me?</summary>
+        <div class="a">Every panel (Python, Lean, Julia, Fortran, C, Rust) reports its whole verdict in one exit code:
+        any single failed check means a non-zero exit, and the CI aggregation stops. Partial success cannot be printed
+        as success — the contract makes the six-stack agreement machine-checkable.</div>
+      </details>
+      <details>
+        <summary>Can I reproduce everything locally?</summary>
+        <div class="a">Yes. <span class="inline-code">python3 laboratory.py --run all</span> is the reference; the five
+        compiled/compiled-to-native panels have one-line build commands documented in
+        <a href="verification.html">verification</a>. Baseline JSONs live in <span class="inline-code">results/</span>,
+        and the CI re-runs the full protocol on every push.</div>
+      </details>
+      <details>
+        <summary>Why six stacks instead of one?</summary>
+        <div class="a">Because agreement between independent ecosystems is the strongest reproducibility certificate:
+        different arithmetic engines (unbounded ℤ, int64, i128, BigFloat, Lean's kernel) fail in different ways. If a
+        modern claim survives a gfortran panel, a Rust borrow-checked panel and Lean's kernel — it is not a language
+        accident.</div>
+      </details>
+      <details>
+        <summary>Where do I start reading?</summary>
+        <div class="a">The 12-minute route: this page (the ladder) → the
+        <a href="theorems.html">theorem catalog</a> → one monograph PDF (each is self-sufficient) → the
+        <a href="lab.html">laboratory</a> to feel the protocol live. Reviewers should start with
+        <a href="blueprint.html">the blueprint</a>, which ties every claim to its Lean declaration.</div>
+      </details>
+    </div>
   </div>
 </section>
 
 <footer>
   <div class="wrap">
-    <p>© 2026 <span class="gold">Isaev Iskhak Khamzatovich</span> · All rights reserved</p>
-    <p>Individual exclusive license · any use without the author's written permission is prohibited</p>
+    <div class="foot-grid">
+      <div>
+        <a class="brand" href="index.html"><span class="sig">ℋ</span> Hodge <em>Laboratory</em></a>
+        <p class="about">The Dynamic Principle — a unified research platform: the ladder of stands, certificates,
+        machine proofs and a reproducible protocol. Authored by Isaev Iskhak Khamzatovich.</p>
+      </div>
+      <div>
+        <h4 data-i18n="ui.pages">Pages</h4>
+        <a href="theorems.html" data-i18n="nav.theorems">Theorems</a>
+        <a href="verification.html" data-i18n="nav.verify">Verification</a>
+        <a href="lab.html" data-i18n="nav.lab">Laboratory</a>
+        <a href="gallery.html" data-i18n="nav.gallery">Gallery</a>
+      </div>
+      <div>
+        <h4>Formal</h4>
+        <a href="blueprint.html">Blueprint</a>
+        <a href="blueprint/index.html">Blueprint web</a>
+        <a href="blueprint/blueprint.pdf">Blueprint PDF</a>
+        <a href="https://github.com/wild8highlander/hodge-laboratory/tree/main/verification/lean">Lean sources</a>
+      </div>
+      <div>
+        <h4>Repository</h4>
+        <a href="https://github.com/wild8highlander/hodge-laboratory">GitHub</a>
+        <a href="https://github.com/wild8highlander/hodge-laboratory/tree/main/docs">Site sources</a>
+        <a href="https://github.com/wild8highlander/hodge-laboratory/tree/main/theorems">Monographs</a>
+        <a href="https://github.com/wild8highlander/hodge-laboratory/tree/main/results">Baseline JSONs</a>
+      </div>
+    </div>
+    <div class="foot-base">
+      <span>© 2026 <span class="gold">Isaev Iskhak Khamzatovich</span> · <span data-i18n="footer.rights">All rights reserved</span></span>
+      <span>Individual exclusive license · any use without the author's written permission is prohibited</span>
+    </div>
   </div>
 </footer>
 
+<button id="totop" title="Back to top">↑</button>
+<div id="overlay"></div>
+<div class="palette" id="palette">
+  <input type="text" data-i18n-ph="ui.search" placeholder="Search…">
+  <div class="res"></div>
+</div>
+<div id="toast"></div>
+
+<script src="assets/js/data.js"></script>
+<script src="assets/js/site.js"></script>
+<script>
+/* ladder */
+(function () {
+  const rungsEl = document.getElementById('rungs');
+  const detailEl = document.getElementById('rung-detail');
+  const data = window.HL_LADDER;
+  rungsEl.innerHTML = data.map((d, i) =>
+    '<button class="rung' + (i === data.length - 1 ? ' sel' : '') + '" data-i="' + i + '">' +
+    '<span class="n">' + d.n + '</span><span class="t"><b>' + d.name + '</b><span>' + d.triple + ' · ' + d.status + '</span></span>' +
+    '<span class="g"><b>g = ' + d.genus + '</b>genus</span></button>').join('');
+  function show(i) {
+    const d = data[i];
+    detailEl.innerHTML = '<div class="dt">Rung ' + d.n + ' of 7 · ' + d.status + '</div><h3>' + d.name + '</h3><p>' + d.desc + '</p>' +
+      '<div class="facts">' + d.facts.map(f => '<div><span class="fk">' + f[0] + '</span><span class="fv">' + f[1] + '</span></div>').join('') + '</div>';
+    document.querySelectorAll('.rung').forEach((r, k) => r.classList.toggle('sel', k === i));
+  }
+  rungsEl.addEventListener('click', e => {
+    const b = e.target.closest('.rung');
+    if (b) show(+b.getAttribute('data-i'));
+  });
+  show(data.length - 1);
+})();
+/* certificate filter */
+(function () {
+  const tabs = document.querySelectorAll('#cert-tabs .tab');
+  tabs.forEach(t => t.addEventListener('click', () => {
+    tabs.forEach(x => x.classList.remove('sel'));
+    t.classList.add('sel');
+    const f = t.getAttribute('data-f');
+    document.querySelectorAll('#cert-grid .card').forEach(c => {
+      c.style.display = (f === 'all' || c.getAttribute('data-cat') === f) ? '' : 'none';
+    });
+  }));
+})();
+</script>
 </body>
 </html>

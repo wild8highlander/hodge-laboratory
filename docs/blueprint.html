@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Formal Blueprint · Hodge Laboratory</title>
+<meta name="description" content="The Lean blueprint of the Dynamic Principle: every mathematical claim tied to its exact Lean 4 declaration — web version, printable PDF, dependency graph.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b1220'/%3E%3Ctext x='32' y='42' font-family='Georgia' font-size='28' font-weight='700' fill='%23a78bfa' text-anchor='middle'%3E▦%3C/text%3E%3C/svg%3E">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700;900&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/site.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<div id="scrollbar"></div>
+<nav class="nav">
+  <div class="nav-in">
+    <a class="brand" href="index.html"><span class="sig">ℋ</span> Hodge <em>Laboratory</em></a>
+    <div class="nav-links">
+      <a href="index.html">Home</a><a href="theorems.html">Theorems</a>
+      <a href="verification.html">Verification</a><a href="lab.html">Laboratory</a>
+      <a href="blueprint.html" class="active">Blueprint</a><a href="gallery.html">Gallery</a>
+    </div>
+    <div class="nav-tools">
+      <button class="palette-btn"><span>🔍</span><span class="txt">Search…</span><span class="kbd">Ctrl K</span></button>
+      <button class="tbtn" data-lang-toggle>RU</button>
+      <button class="tbtn" data-theme-toggle>☀</button>
+      <a class="tbtn" href="https://github.com/wild8highlander/hodge-laboratory" target="_blank" rel="noopener">⌥</a>
+      <button class="tbtn nav-burger" aria-label="Menu">☰</button>
+    </div>
+  </div>
+</nav>
+<div id="pal-pages" hidden>
+  <span data-e="Home|index.html|ℋ"></span>
+  <span data-e="Theorems|theorems.html|T"></span>
+  <span data-e="Verification|verification.html|✓"></span>
+  <span data-e="Laboratory|lab.html|⚙"></span>
+  <span data-e="Gallery|gallery.html|▣"></span>
+  <span data-e="Blueprint web version|blueprint/index.html|▦"></span>
+  <span data-e="Blueprint PDF|blueprint/blueprint.pdf|⎙"></span>
+</div>
+
+<header class="page-hero" id="main">
+  <div class="wrap">
+    <div class="crumbs"><a href="index.html">Hodge Laboratory</a> / Blueprint</div>
+    <h1>The formal <span style="color:var(--gold)">blueprint</span> — claims tied to Lean</h1>
+    <p class="hero-sub" style="margin-top:14px;color:var(--mut);max-width:820px;font-size:15.5px">
+    This blueprint links every mathematical claim of the monograph to its formal verification in Lean 4
+    (toolchain <span class="mono" style="color:var(--gold2)">leanprover/lean4:v4.36.0</span>). Every theorem carries a
+    <span class="mono" style="color:var(--gold2)">\lean{...}</span> annotation naming the exact declaration — so the
+    document's dependency graph is also a map of the formal proof.</p>
+    <div class="cta" style="margin-top:28px">
+      <a class="btn btn-gold" href="blueprint/index.html">Open the web blueprint</a>
+      <a class="btn btn-ghost" href="blueprint/blueprint.pdf">Download the PDF</a>
+      <a class="btn btn-ghost" href="https://github.com/wild8highlander/hodge-laboratory/tree/main/blueprint/src">blueprint/src on GitHub</a>
+    </div>
+  </div>
+</header>
+
+<section id="trust">
+  <div class="wrap">
+    <div class="kicker">Trust base</div>
+    <h2>What the blueprint guarantees</h2>
+    <div class="grid g3">
+      <div class="card reveal"><div class="glow"></div><div class="big">4 + 1</div><p><b>Import-free proof panels</b> on Lean 4 core only — each compiles alone with <span class="mono">lean HodgeLab/&lt;Panel&gt;.lean</span>; Mathlib appears only in the bridge scaffold, kept out of the default build.</p><span class="tag blue">core-only trust</span></div>
+      <div class="card reveal"><div class="glow"></div><div class="big">≤ 3</div><p>Axioms per proof — at most the standard trio <span class="mono">propext, Quot.sound, Classical.choice</span>, audited by <span class="mono">#print axioms</span> in CI. Never <span class="mono">sorryAx</span>, no <span class="mono">native_decide</span>.</p><span class="tag">axiom-audited</span></div>
+      <div class="card reveal"><div class="glow"></div><div class="big">2</div><p>Open items in the whole project — the two bridge skeletons of Chapter 7, stated and typed in Lean with explicit <span class="mono">sorry</span> placeholders; everything else is fully proved.</p><span class="tag violet">honest gaps</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="pipeline">
+  <div class="wrap">
+    <div class="kicker">The build pipeline</div>
+    <h2>How the blueprint is produced and checked</h2>
+    <p class="lead">GitHub Actions builds the blueprint on every push — and <b>verifies the generated declaration list
+    against the Lean sources</b> in the same job. A broken claim breaks CI.</p>
+    <div class="steps">
+      <div class="step"><h4><span class="mono">leanblueprint pdf</span> — the printable blueprint</h4><p>latexmk + XeLaTeX compile <span class="mono">blueprint/src/print.tex</span> into <span class="mono">blueprint.pdf</span> — deployed at <a href="blueprint/blueprint.pdf" style="color:var(--gold2)">/blueprint/blueprint.pdf</a>.</p></div>
+      <div class="step"><h4><span class="mono">leanblueprint web</span> — the web version</h4><p>plasTeX renders the HTML edition with the interactive dependency graph and MathJax — deployed at <a href="blueprint/index.html" style="color:var(--gold2)">/blueprint/</a>. The build also emits <span class="mono">blueprint/lean_decls</span>, the list of every Lean name the blueprint references.</p></div>
+      <div class="step"><h4>The declaration check — claims vs kernel</h4><p><span class="mono">check_blueprint_decls.sh</span> recompiles each panel in isolation with one <span class="mono">#check @HodgeLaboratory.…</span> line per blueprint declaration. Any unknown constant fails CI.</p></div>
+      <div class="step"><h4>The axiom audit</h4><p>The <span class="mono">lake test</span> driver runs per-panel axiom audits — each proof must stay within the standard foundation trio. The audit runs on every push.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="panels" style="border-bottom:none">
+  <div class="wrap">
+    <div class="kicker">The Lean panels</div>
+    <h2>Five panels of the kernel</h2>
+    <div class="tblwrap reveal">
+      <table>
+        <tr><th>Panel</th><th>File</th><th>Contents</th><th>Trust</th></tr>
+        <tr><td><b>HodgeLaboratory</b></td><td class="mono">HodgeLab/HodgeLaboratory.lean</td><td>the kernel: genus arithmetic of the Fermat curve, the coprimality census</td><td class="ok">core only</td></tr>
+        <tr><td><b>ArithmeticEngine</b></td><td class="mono">HodgeLab/ArithmeticEngine.lean</td><td>Möbius μ, lpf, Σ-divisor machinery, the census master identity</td><td class="ok">core only</td></tr>
+        <tr><td><b>FermatGeometry</b></td><td class="mono">HodgeLab/FermatGeometry.lean</td><td>the Fermat geometry layer: conductors, the degree formula</td><td class="ok">core only</td></tr>
+        <tr><td><b>HodgeScope</b></td><td class="mono">HodgeLab/HodgeScope.lean</td><td>the scope panel: what the program claims and where it stops</td><td class="ok">core only</td></tr>
+        <tr><td><b>MathlibBridge</b></td><td class="mono">HodgeLab/MathlibBridge.lean</td><td>the Mathlib-facing surface — a scaffold, excluded from the default build</td><td><span style="color:var(--violet);font-weight:600">bridge · 2 sorries</span></td></tr>
+      </table>
+    </div>
+    <div class="formula reveal" style="margin-top:30px">Trust base: <span class="f">leanprover/lean4:v4.36.0</span> ·
+      Mathlib pinned: <span class="f">fc4f59e</span> · default target: <span class="f">lake build</span> compiles NO Mathlib module</div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-base" style="border-top:none;margin-top:0;padding-top:0">
+      <span>© 2026 <span style="color:var(--gold)">Isaev Iskhak Khamzatovich</span> · All rights reserved</span>
+      <span><a href="https://github.com/wild8highlander/hodge-laboratory/tree/main/blueprint" style="display:inline;color:var(--mut)">blueprint/ on GitHub</a></span>
+    </div>
+  </div>
+</footer>
+
+<button id="totop">↑</button>
+<div id="overlay"></div>
+<div class="palette" id="palette"><input type="text" placeholder="Search…"><div class="res"></div></div>
+<div id="toast"></div>
+<script src="assets/js/data.js"></script>
+<script src="assets/js/site.js"></script>
+</body>
+</html>

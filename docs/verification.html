@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Verification · Six Stacks + Lean Kernel · Hodge Laboratory</title>
+<meta name="description" content="The verification atlas: 41 identities × 6 independent stacks, exit-code contract, axiom audits, coverage matrix and reproduction commands.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b1220'/%3E%3Ctext x='32' y='42' font-family='Georgia' font-size='30' font-weight='700' fill='%235bbf7a' text-anchor='middle'%3E✓%3C/text%3E%3C/svg%3E">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700;900&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/site.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<div id="scrollbar"></div>
+<nav class="nav">
+  <div class="nav-in">
+    <a class="brand" href="index.html"><span class="sig">ℋ</span> Hodge <em>Laboratory</em></a>
+    <div class="nav-links">
+      <a href="index.html">Home</a><a href="theorems.html">Theorems</a>
+      <a href="verification.html" class="active">Verification</a><a href="lab.html">Laboratory</a>
+      <a href="blueprint.html">Blueprint</a><a href="gallery.html">Gallery</a>
+    </div>
+    <div class="nav-tools">
+      <button class="palette-btn"><span>🔍</span><span class="txt">Search…</span><span class="kbd">Ctrl K</span></button>
+      <button class="tbtn" data-lang-toggle>RU</button>
+      <button class="tbtn" data-theme-toggle>☀</button>
+      <a class="tbtn" href="https://github.com/wild8highlander/hodge-laboratory" target="_blank" rel="noopener">⌥</a>
+      <button class="tbtn nav-burger" aria-label="Menu">☰</button>
+    </div>
+  </div>
+</nav>
+<div id="pal-pages" hidden>
+  <span data-e="Home|index.html|ℋ"></span>
+  <span data-e="Theorems|theorems.html|T"></span>
+  <span data-e="Laboratory|lab.html|⚙"></span>
+  <span data-e="Blueprint|blueprint.html|▦"></span>
+  <span data-e="Gallery|gallery.html|▣"></span>
+  <span data-e="Hodge-flow chess|chess.html|♞"></span>
+</div>
+
+<header class="page-hero" id="main">
+  <div class="wrap">
+    <div class="crumbs"><a href="index.html">Hodge Laboratory</a> / Verification</div>
+    <h1>Verification atlas — <span style="color:var(--gold)">six stacks, one verdict</span></h1>
+    <p class="hero-sub" style="margin-top:14px;color:var(--mut);max-width:820px;font-size:15.5px">
+    The stacks do not share <i>code</i> — they share the <b>contract</b>: the check names, the expected values, the exit
+    semantics. <span class="mono" style="color:var(--gold2)">laboratory.py --run multi</span> reads exactly this contract
+    and aggregates: any exit ≠ 0 → aggregate exit 1.</p>
+    <div class="stat-strip" style="margin-top:36px;max-width:860px">
+      <div class="stat"><div class="v"><span data-count="41">0</span></div><div class="k">identities in the set</div></div>
+      <div class="stat"><div class="v"><span data-count="6">0</span></div><div class="k">independent stacks</div></div>
+      <div class="stat"><div class="v"><span data-count="198">0</span></div><div class="k">checks land green · exit 0</div></div>
+      <div class="stat"><div class="v"><span data-count="52">0</span></div><div class="k">Lean theorems · 0 sorry</div></div>
+    </div>
+  </div>
+</header>
+
+<section id="matrix">
+  <div class="wrap">
+    <div class="kicker">The agreement matrix</div>
+    <h2>Who checks what — honestly</h2>
+    <p class="lead">A <b style="color:var(--green)">● exact</b> mark means a machine-checked identity; a
+    <b style="color:var(--violet)">● analytic</b> mark means a two-method transcendental measurement; a dash is a
+    <i>deliberate division of labor</i>, not a gap.</p>
+    <div class="tblwrap reveal">
+      <table class="matrix">
+        <tr><th>Identity layer</th><th>Python</th><th>Lean 4</th><th>Julia</th><th>Fortran</th><th>C</th><th>Rust</th></tr>
+        <tr><td>Genus g(N) = (N−1)(N−2)/2 — for every N</td><td><span class="dot exact"><i></i><span>exact</span></span></td><td><span class="dot exact"><i></i><span>proved</span></span></td><td><span class="dot exact"><i></i><span>exact</span></span></td><td><span class="dot exact"><i></i><span>exact</span></span></td><td><span class="dot exact"><i></i><span>exact</span></span></td><td><span class="dot exact"><i></i><span>exact</span></span></td></tr>
+        <tr><td>Conductor census h_d + Möbius inversion</td><td><span class="dot exact"><i></i><span>exact</span></span></td><td><span class="dot exact"><i></i><span>proved</span></span></td><td><span class="dot exact"><i></i><span>exact</span></span></td><td><span class="dot exact"><i></i><span>exact</span></span></td><td><span class="dot exact"><i></i><span>exact</span></span></td><td><span class="dot exact"><i></i><span>exact</span></span></td></tr>
+        <tr><td>Stand discriminant 1125² · SNF type</td><td><span class="dot exact"><i></i><span>exact</span></span></td><td>—</td><td>—</td><td><span class="dot exact"><i></i><span>exact</span></span></td><td><span class="dot exact"><i></i><span>exact</span></span></td><td><span class="dot exact"><i></i><span>exact</span></span></td></tr>
+        <tr><td>Klein integers · j = −3375 · Δ = −7³</td><td><span class="dot exact"><i></i><span>exact</span></span></td><td>—</td><td>—</td><td>—</td><td><span class="dot exact"><i></i><span>exact</span></span></td><td><span class="dot exact"><i></i><span>exact</span></span></td></tr>
+        <tr><td>Arf census 36 + 28 = 64</td><td><span class="dot exact"><i></i><span>exact</span></span></td><td>—</td><td>—</td><td><span class="dot exact"><i></i><span>exact</span></span></td><td><span class="dot exact"><i></i><span>exact</span></span></td><td><span class="dot exact"><i></i><span>exact</span></span></td></tr>
+        <tr><td>Flow termination t* (lcm form)</td><td><span class="dot exact"><i></i><span>exact</span></span></td><td>—</td><td><span class="dot exact"><i></i><span>exact</span></span></td><td>—</td><td>—</td><td><span class="dot exact"><i></i><span>exact</span></span></td></tr>
+        <tr><td>K3 rank over ℚ = 20 (rational elimination)</td><td><span class="dot exact"><i></i><span>exact</span></span></td><td>—</td><td>—</td><td>—</td><td><span class="dot exact"><i></i><span>exact</span></span></td><td><span class="dot exact"><i></i><span>exact</span></span></td></tr>
+        <tr><td>Closed period form ↔ tanh–sinh quadrature</td><td><span class="dot analytic"><i></i><span>dps 35–70</span></span></td><td>—</td><td><span class="dot analytic"><i></i><span>240-bit</span></span></td><td>—</td><td>—</td><td>—</td></tr>
+        <tr><td>Γ reflection ladder Γ(k/N)·Γ(1−k/N) = π/sin</td><td><span class="dot analytic"><i></i><span>dps 35</span></span></td><td>—</td><td><span class="dot analytic"><i></i><span>dps 50</span></span></td><td>—</td><td>—</td><td>—</td></tr>
+        <tr><td>Phase law arg P(r,s) = 2π(ra+sb)/N</td><td><span class="dot analytic"><i></i><span>dps 35</span></span></td><td><span class="dot exact"><i></i><span>proved</span></span></td><td><span class="dot analytic"><i></i><span>240-bit</span></span></td><td>—</td><td>—</td><td>—</td></tr>
+        <tr><td>Axiom audit (≤ propext · Quot.sound · Classical.choice)</td><td>—</td><td><span class="dot exact"><i></i><span>audited</span></span></td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+      </table>
+    </div>
+    <p style="margin-top:14px;font-size:12.5px;color:var(--dim)">Counts are exact and CI-checked:
+    38 (C) + 32 (Rust) + 24 (Fortran) + 14 (Julia) + 52 theorems &amp; 29 examples (Lean) + the V1–V9 protocol (Python).</p>
+  </div>
+</section>
+
+<section id="stacks">
+  <div class="wrap">
+    <div class="kicker">The stacks</div>
+    <h2>File, role, build — one line each</h2>
+    <div class="tblwrap reveal">
+      <table>
+        <tr><th>Stack</th><th>File</th><th>Run</th><th>Checks</th><th>Role</th></tr>
+        <tr><td>🐍 Python</td><td class="mono">laboratory.py</td><td class="mono">python3 laboratory.py --run all</td><td class="num">V1–V9 + stands</td><td>the full laboratory (reference)</td></tr>
+        <tr><td>🧠 Lean 4</td><td class="mono">verification/lean/HodgeLab/*.lean</td><td class="mono">lake build · lake test</td><td class="num">52 thm · 29 ex</td><td>machine proofs, audited axioms</td></tr>
+        <tr><td>🟡 Julia</td><td class="mono">verification/julia/verify_hodge.jl</td><td class="mono">julia verify_hodge.jl</td><td class="num">14</td><td>BigFloat 240-bit analytic layer</td></tr>
+        <tr><td>⚪ Fortran</td><td class="mono">verification/fortran/verify_hodge.f90</td><td class="mono">gfortran -o vh && ./vh</td><td class="num">24</td><td>strict int64 arithmetic</td></tr>
+        <tr><td>🔵 C</td><td class="mono">verification/c/verify_hodge.c</td><td class="mono">gcc -O2 -o vh && ./vh</td><td class="num">38</td><td>exact K3 rank via Frac</td></tr>
+        <tr><td>🟠 Rust</td><td class="mono">verification/rust/verify_hodge.rs</td><td class="mono">rustc -O verify_hodge.rs && ./vh</td><td class="num">32</td><td>safe i128 + atomic counters</td></tr>
+      </table>
+    </div>
+    <div class="grid g2" style="margin-top:34px">
+      <div class="card reveal"><h3>The exit-code contract</h3>
+        <pre class="code"><button class="copy-btn">copy</button><code>exit 0  → ALL PASS   (the whole panel is green)
+exit 1  → any check failed (full-damage report printed)
+no randomness · no seeds · byte-stable output
+aggregation: any exit ≠ 0 → multi exits 1, CI stops</code></pre>
+      </div>
+      <div class="card reveal"><h3>The axiom discipline of the kernel</h3>
+        <p style="margin-bottom:10px">Every Lean proof is audited: <span class="mono">#print axioms</span> shows at most
+        the standard trio — <span class="mono">propext, Quot.sound, Classical.choice</span>. Never
+        <span class="mono">sorryAx</span>, no <span class="mono">native_decide</span> anywhere.</p>
+        <pre class="code"><button class="copy-btn">copy</button><code>$ lake test          # per-panel axiom audits
+AuditKernel : propext, Quot.sound, Classical.choice   OK
+AuditEngine : propext, Quot.sound, Classical.choice   OK
+AuditGeometry · AuditScope : same trio                OK</code></pre>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="sources">
+  <div class="wrap">
+    <div class="kicker">Source READMEs</div>
+    <h2>Deep dives per stack</h2>
+    <p class="lead">Each verification subfolder carries its own rich README — the complete check lists, precision stories and captured outputs.</p>
+    <div class="grid g3">
+      <a class="card" href="https://github.com/wild8highlander/hodge-laboratory/tree/main/verification/lean" target="_blank" rel="noopener" style="text-decoration:none"><h3>🧠 Lean kernel README</h3><p>Five panels, the kernel chapter, upgrade panels, the axiom audits, a 29-asset animated gallery.</p><span class="tag blue">open →</span></a>
+      <a class="card" href="https://github.com/wild8highlander/hodge-laboratory/tree/main/verification/c" target="_blank" rel="noopener" style="text-decoration:none"><h3>🔵 C README</h3><p>The 38 checks, the exact rank-20 elimination, the mod-p fingerprint (18 at p=2), overflow notes.</p><span class="tag">open →</span></a>
+      <a class="card" href="https://github.com/wild8highlander/hodge-laboratory/tree/main/verification/rust" target="_blank" rel="noopener" style="text-decoration:none"><h3>🟠 Rust README</h3><p>The 32 checks, the i128 budget, why overflow cannot happen, the atomic verdict contract.</p><span class="tag">open →</span></a>
+      <a class="card" href="https://github.com/wild8highlander/hodge-laboratory/tree/main/verification/fortran" target="_blank" rel="noopener" style="text-decoration:none"><h3>⚪ Fortran README</h3><p>The 24 checks, integer(int64) strictness, the corrective isqrt, portability notes.</p><span class="tag">open →</span></a>
+      <a class="card" href="https://github.com/wild8highlander/hodge-laboratory/tree/main/verification/julia" target="_blank" rel="noopener" style="text-decoration:none"><h3>🟡 Julia README</h3><p>The 14 checks, the 240-bit story, closed forms vs tanh–sinh, the hand-rolled log-Γ trick.</p><span class="tag violet">open →</span></a>
+      <a class="card" href="https://github.com/wild8highlander/hodge-laboratory/tree/main/verification" target="_blank" rel="noopener" style="text-decoration:none"><h3>📁 The folder itself</h3><p>The master identity catalog, the concept map, the tours for humans / reviewers / CI engineers.</p><span class="tag">open →</span></a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-base" style="border-top:none;margin-top:0;padding-top:0">
+      <span>© 2026 <span style="color:var(--gold)">Isaev Iskhak Khamzatovich</span> · All rights reserved</span>
+      <span><a href="https://github.com/wild8highlander/hodge-laboratory/tree/main/verification" style="display:inline;color:var(--mut)">verification/ on GitHub</a></span>
+    </div>
+  </div>
+</footer>
+
+<button id="totop">↑</button>
+<div id="overlay"></div>
+<div class="palette" id="palette"><input type="text" placeholder="Search…"><div class="res"></div></div>
+<div id="toast"></div>
+<script src="assets/js/data.js"></script>
+<script src="assets/js/site.js"></script>
+</body>
+</html>

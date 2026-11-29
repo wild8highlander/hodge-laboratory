@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Theorem Catalog · Hodge Laboratory</title>
+<meta name="description" content="All 22 theorem monographs of the Dynamic Principle collection: statements, core results, PDFs in two languages, verification status.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b1220'/%3E%3Ctext x='32' y='42' font-family='Georgia' font-size='30' font-weight='700' fill='%23c9a96a' text-anchor='middle'%3ET%3C/text%3E%3C/svg%3E">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700;900&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/site.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<div id="scrollbar"></div>
+<nav class="nav">
+  <div class="nav-in">
+    <a class="brand" href="index.html"><span class="sig">ℋ</span> Hodge <em>Laboratory</em></a>
+    <div class="nav-links">
+      <a href="index.html">Home</a><a href="theorems.html" class="active">Theorems</a>
+      <a href="verification.html">Verification</a><a href="lab.html">Laboratory</a>
+      <a href="blueprint.html">Blueprint</a><a href="gallery.html">Gallery</a>
+    </div>
+    <div class="nav-tools">
+      <button class="palette-btn"><span>🔍</span><span class="txt">Search…</span><span class="kbd">Ctrl K</span></button>
+      <button class="tbtn" data-lang-toggle>RU</button>
+      <button class="tbtn" data-theme-toggle>☀</button>
+      <a class="tbtn" href="https://github.com/wild8highlander/hodge-laboratory" target="_blank" rel="noopener">⌥</a>
+      <button class="tbtn nav-burger" aria-label="Menu">☰</button>
+    </div>
+  </div>
+</nav>
+<div id="pal-pages" hidden>
+  <span data-e="Home|index.html|ℋ"></span>
+  <span data-e="Verification|verification.html|✓"></span>
+  <span data-e="Laboratory|lab.html|⚙"></span>
+  <span data-e="Blueprint|blueprint.html|▦"></span>
+  <span data-e="Gallery|gallery.html|▣"></span>
+  <span data-e="Hodge-flow chess|chess.html|♞"></span>
+</div>
+
+<header class="page-hero" id="main">
+  <div class="wrap">
+    <div class="crumbs"><a href="index.html">Hodge Laboratory</a> / Theorem Catalog</div>
+    <h1>The collection — <span style="color:var(--gold)">22 monographs</span>, six parts</h1>
+    <p class="hero-sub" style="margin-top:14px;color:var(--mut);max-width:820px;font-size:15.5px">
+    Every theorem of the program is a separate folder with a self-sufficient monograph — statement, complete proof,
+    protocol data, verification and animated minimaps. Each PDF ships in two languages (RU / EN).</p>
+  </div>
+</header>
+
+<section id="catalog">
+  <div class="wrap">
+    <div class="explorer-tools">
+      <div class="search-in"><span>🔍</span><input id="theorem-search" type="text" placeholder="Search by name, result, T-number…"></div>
+      <div class="tabs" id="part-tabs" style="margin:0">
+        <button class="tab sel" data-f="all">All</button>
+        <button class="tab" data-f="Part I">I · Foundation</button>
+        <button class="tab" data-f="Part II">II · Stands</button>
+        <button class="tab" data-f="Part III">III · Certificates</button>
+        <button class="tab" data-f="Part IV">IV · Cubic rungs</button>
+        <button class="tab" data-f="Part V">V · Exact layer</button>
+        <button class="tab" data-f="Part VI">VI · Quintic &amp; SNF</button>
+      </div>
+      <span class="chip"><i></i><span id="count-label">22 shown</span></span>
+    </div>
+    <div class="grid g3" id="theorem-grid"></div>
+    <p id="no-match" style="display:none;color:var(--dim);padding:30px 0;text-align:center">No theorem matches the query.</p>
+  </div>
+</section>
+
+<section style="border-bottom:none">
+  <div class="wrap">
+    <div class="kicker">How to read the collection</div>
+    <h2>The uniform structure of every monograph</h2>
+    <p class="lead">Every folder follows the same skeleton — once you have read one, you can read any of them.</p>
+    <div class="steps">
+      <div class="step"><h4>The statement and the exact layer</h4><p>The theorem, its formulation, and which part of it is provable — versus what lives on transcendental ground.</p></div>
+      <div class="step"><h4>The proof and the certificates</h4><p>Complete derivations; every non-trivial transition carries a certificate with exact integer arithmetic.</p></div>
+      <div class="step"><h4>Protocol data</h4><p>The exact V-protocol checks relevant to this theorem, with expected values and thresholds.</p></div>
+      <div class="step"><h4>Verification and minimaps</h4><p>Which of the six stacks check the identities, the Lean declarations involved, and an animated dependency minimap.</p></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-base" style="border-top:none;margin-top:0;padding-top:0">
+      <span>© 2026 <span style="color:var(--gold)">Isaev Iskhak Khamzatovich</span> · All rights reserved</span>
+      <span><a href="https://github.com/wild8highlander/hodge-laboratory/tree/main/theorems" style="display:inline;color:var(--mut)">theorems/ on GitHub</a></span>
+    </div>
+  </div>
+</footer>
+
+<button id="totop">↑</button>
+<div id="overlay"></div>
+<div class="palette" id="palette"><input type="text" placeholder="Search…"><div class="res"></div></div>
+<div id="toast"></div>
+<script src="assets/js/data.js"></script>
+<script src="assets/js/site.js"></script>
+<script>
+(function () {
+  const grid = document.getElementById('theorem-grid');
+  const search = document.getElementById('theorem-search');
+  const tabs = document.querySelectorAll('#part-tabs .tab');
+  const count = document.getElementById('count-label');
+  const none = document.getElementById('no-match');
+  const GH = 'https://github.com/wild8highlander/hodge-laboratory/tree/main/theorems/';
+  grid.innerHTML = window.HL_THEOREMS.map(t =>
+    '<div class="tcard" data-part="' + t.part + '" data-terms="' + (t.id + ' ' + t.title + ' ' + t.result).toLowerCase().replace(/"/g, '') + '">' +
+    '<span class="part">' + t.part + '</span>' +
+    '<span class="th"><span class="no">' + t.id + '</span> ' + t.title + '</span>' +
+    '<p>' + t.result + '</p>' +
+    '<div class="links">' +
+    '<a href="' + GH + t.folder + '/" target="_blank" rel="noopener">folder</a>' +
+    '<a href="' + GH + t.folder + '/monograph_EN.pdf" target="_blank" rel="noopener">EN PDF</a>' +
+    '<a href="' + GH + t.folder + '/monograph_RU.pdf" target="_blank" rel="noopener">RU PDF</a>' +
+    '<a href="blueprint.html" title="see the Lean blueprint">blueprint</a>' +
+    '</div></div>').join('');
+  let part = 'all';
+  function apply() {
+    const q = search.value.trim().toLowerCase();
+    let shown = 0;
+    document.querySelectorAll('.tcard').forEach(c => {
+      const okQ = !q || c.getAttribute('data-terms').split(/\s+/).some(w => w.includes(q)) || c.getAttribute('data-terms').includes(q);
+      const okP = part === 'all' || c.getAttribute('data-part') === part;
+      const vis = okQ && okP;
+      c.classList.toggle('hidden', !vis);
+      if (vis) shown++;
+    });
+    count.textContent = shown + ' shown';
+    none.style.display = shown ? 'none' : 'block';
+  }
+  search.addEventListener('input', apply);
+  tabs.forEach(t => t.addEventListener('click', () => {
+    tabs.forEach(x => x.classList.remove('sel'));
+    t.classList.add('sel');
+    part = t.getAttribute('data-f');
+    apply();
+  }));
+  apply();
+})();
+</script>
+</body>
+</html>

@@ -2,11 +2,10 @@
 
 <div align="center">
 
-<img src="../assets/banners/banner_julia.svg"<table><tr>
+<img src="../assets/banners/banner_julia.svg" width="100%" alt="Julia stack banner: 14 checks, BigFloat 240-bit, closed forms vs tanh–sinh quadrature">>
 <td><img src="../assets/avatars/avatar_julia.svg" width="110"><br><sub>THE ANALYST</sub></td>
 <td><img src="../assets/banners/banner_julia.svg" width="520"></td>
 </tr></table>
- width="100%" alt="Julia stack banner: 14 checks, BigFloat 240-bit, closed forms vs tanh–sinh quadrature">
 
 [![checks](https://img.shields.io/badge/panel_checks-14-E879F9?style=flat-square)](#5-the-14-checks--the-complete-list)
 [![precision](https://img.shields.io/badge/BigFloat-240_bit_≈_72_digits-E879F9?style=flat-square)](#6-the-deep-dive--precision-without-external-packages)

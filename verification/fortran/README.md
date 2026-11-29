@@ -2,11 +2,10 @@
 
 <div align="center">
 
-<img src="../assets/banners/banner_fortran.svg"<table><tr>
+<img src="../assets/banners/banner_fortran.svg" width="100%" alt="Fortran stack banner: 24 checks, integer(int64) arithmetic, ISO_FORTRAN_ENV only">>
 <td><img src="../assets/avatars/avatar_fortran.svg" width="110"><br><sub>THE VETERAN</sub></td>
 <td><img src="../assets/banners/banner_fortran.svg" width="520"></td>
 </tr></table>
- width="100%" alt="Fortran stack banner: 24 checks, integer(int64) arithmetic, ISO_FORTRAN_ENV only">
 
 [![checks](https://img.shields.io/badge/panel_checks-24-8FA3CF?style=flat-square)](#5-the-24-checks--the-complete-list)
 [![standard](https://img.shields.io/badge/standard-Fortran_2008_·_free_form-8FA3CF?style=flat-square)](#3-build--run)

@@ -172,16 +172,7 @@ as a first-class citizen. The ids are stable: console lines, CI logs and the mas
 | `G-04` | genus of the degree-4 Fermat curve X⁴+Y⁴=Z⁴ — a genus-3 curve (its degree-4 *surface* cousin is the K3 quartic) | **3** | Python · C · Lean | [T01](../theorems/T01_genus_fermat/) |
 
 <details>
-<summary><b>Why the genus is a triangular number<div align="center">
-<img src="assets/charts/genus_ladder.png" width="80%" alt="The genus curve (N-1)(N-2)/2 with the four stand points 3, 15, 91, 406 marked in gold">
-<p><sub>The ladder of genera — the triangular curve with the four stand points.</sub></p>
-</div>
-
-<div align="center">
-<img src="assets/gifs/fermat_ladder.gif" width="78%" alt="Animated GIF: the genus curve is drawn degree by degree, then the four stand points pop in — g(4)=3, g(7)=15, g(15)=91, g(30)=406">
-</div>
-
- — the three independent readings</b></summary>
+<summary><b>Why the genus is a triangular number — the three independent readings</b></summary>
 
 1. **The degree formula.** A smooth plane curve of degree `N` has genus
    `(N−1)(N−2)/2`; for the Fermat curve smoothness is immediate (the partial
@@ -195,6 +186,16 @@ as a first-class citizen. The ids are stable: console lines, CI logs and the mas
 3. **The triangular route.** `(N−1)(N−2)/2 = 1 + 2 + … + (N−2)`: the genus counts
    the lattice points strictly inside the triangle `a > 0, b > 0, a + b < N` — which
    is literally how the census loops are written in C, Rust, Fortran and Julia.
+
+
+<div align="center">
+<img src="assets/charts/genus_ladder.png" width="80%" alt="The genus curve (N-1)(N-2)/2 with the four stand points 3, 15, 91, 406 marked in gold">
+<p><sub>The ladder of genera — the triangular curve with the four stand points.</sub></p>
+</div>
+
+<div align="center">
+<img src="assets/gifs/fermat_ladder.gif" width="78%" alt="Animated GIF: the genus curve is drawn degree by degree, then the four stand points pop in — g(4)=3, g(7)=15, g(15)=91, g(30)=406">
+</div>
 
 </details>
 
@@ -217,42 +218,17 @@ as a first-class citizen. The ids are stable: console lines, CI logs and the mas
 | `C-h30` | h(30) | **276** | all six | [T20](../theorems/T20_conductor_census/) |
 
 <div align="center">
-<img src="assets/charts/census_conductors.png"<div align="center">
+<img src="assets/charts/census_conductors.png" width="92%" alt="Bar charts of the exact h_d values for stands N=15 (1, 6, 84 — summing to 91) and N=30 (1, 6, 9, 30, 84, 276 — summing to 406), with the genus level marked">
 <img src="assets/charts/census_cumulative.png" width="94%" alt="Three staircases: the running sum of h_d climbing conductor by conductor to the genus for stands 7, 15, 30">
-<p><sub>The census as a staircase — conductor by conductor up to the genus (stands 7, 15, 30).</sub></p>
+<p><sub>The two census tables as exact bar charts — the gold dashed line is the genus each sum must land on; the staircase climbs conductor by conductor to the genus (stands 7, 15, 30).</sub></p>
 </div>
 
 <div align="center">
 <img src="assets/gifs/mobius_inversion.gif" width="82%" alt="Animated GIF: the Mobius inversion table of stand N=30 fills in row by row, each h(d) bucket accumulating its mu-weighted terms, ending with the master identity sum 406">
 </div>
 
- width="92%" alt="Bar charts of the exact h_d values for stands N=15 (1, 6, 84 — summing to 91) and N=30 (1, 6, 9, 30, 84, 276 — summing to 406), with the genus level marked">
-<p><sub>The two census tables as exact bar charts — the gold dashed line is the genus each sum must land on.</sub></p>
-</div>
-
 <details>
-<summary><b>The generating rule — where each h_d comes from<div align="center">
-<img src="assets/charts/mobius_values.png" width="86%" alt="Bar chart of mu(n) for n = 1..30: green +1, orange -1, gray 0, with the divisors of 30 marked">
-<p><sub>μ(1) … μ(30) — the arithmetic engine the inversion runs on; 
-
-<div align="center">
-<img src="assets/banners/mu_strip.svg" width="88%" alt="The Mobius strip: mu(n) for n = 1..30 as a vertical-bar strip, green +1, orange -1, gray dashes 0, gold dots over the divisors of 30">
-</div>
-
-
-
-<div align="center">
-<img src="assets/gifs/conductor_lattice.gif" width="66%" alt="Animated GIF: the divisor lattice of 30 reveals node by node with mu, c and h values, closing on the sum 406">
-</div>
-
-<div align="center">
-<img src="assets/charts/census_tree.png" width="64%" alt="Static divisor lattice of 30 annotated with mu, c and h — the census's whole world">
-</div>
-
-the gold markers are the stand's divisors.</sub></p>
-</div>
-
- (Möbius inversion)</b></summary>
+<summary><b>The generating rule — where each h_d comes from (Möbius inversion)</b></summary>
 
 The genus numbers c(e) = (e−1)(e−2)/2 and the census values h(d) form a Möbius pair:
 
@@ -281,9 +257,27 @@ plus the key lemma `Σ_{d ∣ k} μ(d) = [k = 1]` — and the six concrete value
 above are then `decide`-checked corollaries. See the
 [Lean README, section C6–C7](lean/README.md#c6--c7-the-möbius-machine-and-the-master-identity).
 
+
+<div align="center">
+<img src="assets/charts/mobius_values.png" width="86%" alt="Bar chart of mu(n) for n = 1..30: green +1, orange -1, gray 0, with the divisors of 30 marked">
+<p><sub>μ(1) … μ(30) — the arithmetic engine the inversion runs on; the gold markers are the stand's divisors.</sub></p>
+</div>
+
+<div align="center">
+<img src="assets/banners/mu_strip.svg" width="88%" alt="The Mobius strip: mu(n) for n = 1..30 as a vertical-bar strip, green +1, orange -1, gray dashes 0, gold dots over the divisors of 30">
+</div>
+
+<div align="center">
+<img src="assets/gifs/conductor_lattice.gif" width="66%" alt="Animated GIF: the divisor lattice of 30 reveals node by node with mu, c and h values, closing on the sum 406">
+</div>
+
+<div align="center">
+<img src="assets/charts/census_tree.png" width="64%" alt="Static divisor lattice of 30 annotated with mu, c and h — the census's whole world">
+</div>
+
 </details>
 
-### 2.3 The stand discriminant and the SNF type<div align="center">
+### 2.3 The stand discriminant and the SNF type
 
 
 <div align="center">
@@ -294,6 +288,7 @@ above are then `decide`-checked corollaries. See the
 <img src="assets/banners/snf_chain.svg" width="88%" alt="The SNF chain: eight invariant factor boxes chained by divisibility arrows">
 </div>
 
+<div align="center">
 <img src="assets/gifs/snf_product.gif" width="72%" alt="Animated GIF: the eight SNF invariant factors drop in one by one, the running product grows to 1265625 and meets the prime-power form 3^4*5^6">
 </div>
 
@@ -308,7 +303,8 @@ above are then `decide`-checked corollaries. See the
 | `S-prod` | product of the SNF invariants = disc | **∏ = 1 265 625** | Python · Julia · Rust · C · Fortran | [T22](../theorems/T22_snf_spectra/) |
 | `S-Q` | denominator bound Q_stand = 2N·max(sᵢ) | **2·30·8 = 480** | Python · Julia · Rust · C · Fortran | [T22](../theorems/T22_snf_spectra/) |
 
-### 2.4 The Klein quartic integers<div align="center">
+### 2.4 The Klein quartic integers
+<div align="center">
 <img src="assets/banners/klein_rosette.svg" width="86%" alt="The Klein rosette: a heptagram connecting every third vertex of a regular heptagon — the 7-fold symmetry of the Klein quartic, |PSL(2,7)| = 168">
 </div>
 
@@ -322,7 +318,8 @@ above are then `decide`-checked corollaries. See the
 | `K-D` | the discriminant | **Δ = −343 = −7³** | C · Python | [T16](../theorems/T16_certificate_h_klein/) |
 | `K-dv` | disc of v² + 7v + 14 | **49 − 56 = −7** | C · Python | [T16](../theorems/T16_certificate_h_klein/) |
 
-### 2.5 The Arf census of theta-characteristics (errata E8)<div align="center">
+### 2.5 The Arf census of theta-characteristics (errata E8)
+<div align="center">
 <img src="assets/gifs/arf_grid.gif" width="72%" alt="Animated GIF: a grid of 64 quadratic refinements at g=3 reveals cell by cell, 36 cyan even and 28 orange odd, with live counters">
 </div>
 
@@ -392,16 +389,7 @@ accidentally losing a 2-primary summand.
 <div align="center">
 
 ```text
-91 · 406 · 15 · 3<div align="center">
-<img src="assets/charts/identity_magnitudes.png" width="80%" alt="Log-scale bar chart of every identity value from 3 to 1265625">
-<p><sub>The numeric span of the identity set — six orders of magnitude, all exact.</sub></p>
-</div>
-
-<div align="center">
-<img src="assets/gifs/klein_chain.gif" width="72%" alt="Animated GIF: the six Klein integer identities light up one by one, ending at disc(v^2+7v+14) = -7">
-</div>
-
-        genera (N = 15, 30, 7, 4)
+91 · 406 · 15 · 3        genera (N = 15, 30, 7, 4)
 1+6+84 = 91              census N=15        1+6+9+30+84+276 = 406   census N=30
 3⁴·5⁶ = 1265625 = 1125²  stand discriminant (1,1,5,5,15,15,15,15) → product = disc
 105³ = 343·3375          Klein c₄³ · j = −3375 = −15³ · Δ = −7³ · disc(v²+7v+14) = −7
@@ -410,6 +398,14 @@ accidentally losing a 2-primary summand.
 48+212+432+114 = 806     binary-code reference totals
 rank_ℚ(49×49) = 20       K3 intersection lattice · signature (1,19) · isotypy 22
 ```
+
+<img src="assets/charts/identity_magnitudes.png" width="80%" alt="Log-scale bar chart of every identity value from 3 to 1265625">
+<p><sub>The numeric span of the identity set — six orders of magnitude, all exact.</sub></p>
+
+<div align="center">
+<img src="assets/gifs/klein_chain.gif" width="72%" alt="Animated GIF: the six Klein integer identities light up one by one, ending at disc(v^2+7v+14) = -7">
+</div>
+
 
 </div>
 ---
@@ -531,7 +527,8 @@ Each stack below is documented to the same standard: what it runs, what arithmet
 trusts, what it checks, what its output looks like, and where its deep-dive chapter
 lives. The check counts are exact and are asserted by CI.
 
-### 4.0 🐍 Python 3 — the reference stack<div align="center">
+### 4.0 🐍 Python 3 — the reference stack
+<div align="center">
 <img src="assets/banners/banner_python.svg" width="100%" alt="Python 3 reference stack banner: V1-V9 protocol, int and Fraction arithmetic, mpmath 35-70 dps">
 </div>
 
@@ -550,7 +547,8 @@ The Python stack is the *definition* of the identity set; the other five stacks 
 its independent re-derivations. Its own self-verification (the pytest suite plus the
 baseline cross-check) lives in [`../tests/`](../tests/).
 
-### 4.1 🟣 Lean 4 — the kernel<div align="center">
+### 4.1 🟣 Lean 4 — the kernel
+<div align="center">
 <img src="assets/banners/v1v9_pipeline.svg" width="100%" alt="The V1-V9 pipeline: nine stage boxes with their claims and thresholds from genus and census to the deep precision record at 1e-100">
 </div>
 
@@ -752,13 +750,11 @@ sequenceDiagram
     CC-->>LAB: exit 0 · 38 PASS · K3 rank 20
     LAB->>RS: ./vh (rustc build)
     RS-->>LAB: exit 0 · 32 PASS
-
-<div align="center">
-<img src="assets/gifs/ci_timeline.gif" width="86%" alt="Animated GIF: the CI aggregation — six lanes run staggered, each lands an exit-0 stamp, the aggregate lane turns fully green">
-</div>
-
     Note over LAB: any exit ≠ 0 → aggregate exit 1, CI stops
 ```
+
+<img src="assets/gifs/ci_timeline.gif" width="86%" alt="Animated GIF: the CI aggregation — six lanes run staggered, each lands an exit-0 stamp, the aggregate lane turns fully green">
+
 
 </div>
 
@@ -801,8 +797,9 @@ relatively, at nine points `(a, b) ∈ {(1,1), (1,2), (2,3)} × (r, s) ∈ {(0,0
 | **orbit sums (Python)** | Σ_k P(k, k) vanishes unless a + b ≡ 0 (mod N) | positive control a + b = N → Ω | — |
 
 <div align="center">
-<img src="assets/charts/precision_ladder.png"<div align="center">
+<img src="assets/charts/precision_ladder.png" width="88%" alt="Horizontal log-scale chart: acceptance thresholds of the Julia panel (1e-25, 1e-25, 1e-30, 1e-30) vs documented achievements (5.8e-35 tanh-sinh, 3.9e-36 Python, 1e-36 Stirling)">
 <img src="assets/gifs/tanhsinh_nodes.gif" width="78%" alt="Animated GIF: the uniform tau grid flows into the endpoint-clustered u grid of the tanh-sinh map, with the panel constants K=125, h=0.048">
+<p><sub>The precision ladder: acceptance thresholds (violet) against documented achievements (green) — the panel never sets a threshold it cannot honestly reach.</sub></p>
 </div>
 
 <div align="center">
@@ -810,30 +807,21 @@ relatively, at nine points `(a, b) ∈ {(1,1), (1,2), (2,3)} × (r, s) ∈ {(0,0
 </div>
 
 <div align="center">
-
-
-<div align="center">
 <img src="assets/gifs/adaptive_tanhsinh.gif" width="78%" alt="Animated GIF: the adaptive tanh-sinh halves its step h again and again, the error estimate drops double-exponentially to the 1e-90 target at prec=100">
 </div>
 
 <div align="center">
 <img src="assets/charts/phase_table.png" width="60%" alt="The 15x15 addition table (r+s) mod 15: the phase law as a picture, every cell an exact phase the quadrature lands on">
-<p><sub>
+<p><sub>The phase law as a picture — (r + s) mod 15, the exact phases the quadrature must land on.</sub></p>
+</div>
 
 <div align="center">
 <img src="assets/gifs/radical_tower.gif" width="76%" alt="Animated GIF: the radical tower of b_Ch(15) and b_Ch(30) — Q, Q(sqrt5), beta = sqrt(30∓6sqrt5), x, b; the exact layer 4^4 P(x) = 0, GF(2)-irreducibility, rel < 1e-30 at prec=50">
-<p><sub>The radical tower of the b_Ch coefficients (master tasks T05/T19) — exact layer over ℤ[√5][√D],
-numeric layer at prec = 50, threshold 1e−30.</sub></p>
+<p><sub>The radical tower of the b_Ch coefficients (master tasks T05/T19) — exact layer over ℤ[√5][√D], numeric layer at prec = 50, threshold 1e−30.</sub></p>
 </div>
 
-The phase law as a picture — (r + s) mod 15, the exact phases the quadrature must land on.</sub></p>
-</div>
-
+<div align="center">
 <img src="assets/gifs/phase_wheel.gif" width="62%" alt="Animated GIF: the circle of 15th roots of unity with the phase-law arc sweeping through the (r, s) combinations">
-</div>
-
- width="88%" alt="Horizontal log-scale chart: acceptance thresholds of the Julia panel (1e-25, 1e-25, 1e-30, 1e-30) vs documented achievements (5.8e-35 tanh-sinh, 3.9e-36 Python, 1e-36 Stirling)">
-<p><sub>The precision ladder: acceptance thresholds (violet) against documented achievements (green) — the panel never sets a threshold it cannot honestly reach.</sub></p>
 </div>
 
 <details>
@@ -1651,12 +1639,7 @@ disc(v²+7v+14), g(4)) — the remaining 32 cover every identity group.<br>
 </sub>
 
 <details>
-<summary><b>How to read the matrix honestly<div align="center">
-<img src="assets/charts/coverage_matrix.png" width="72%" alt="The full coverage matrix as a heatmap: 41 identity rows x 6 stacks, cyan exact checks, violet analytic, dark = not this stack's layer">
-<p><sub>The matrix as a picture — one glance shows the division of epistemic labor.</sub></p>
-</div>
-
- (what — does and does not mean)</b></summary>
+<summary><b>How to read the matrix honestly (what — does and does not mean)</b></summary>
 
 A `—` is *not* a gap in coverage: it is a deliberate division of labor. The K3 rank
 lives only where exact rational elimination is implemented (C, Rust, Python) —
@@ -1669,6 +1652,12 @@ period integral.
 
 The counts are exact and CI-checked: 38 (C) + 32 (Rust) + 24 (Fortran) + 14 (Julia)
 + 52 theorems & 29 examples (Lean) + the V1–V9 protocol (Python).
+
+
+<div align="center">
+<img src="assets/charts/coverage_matrix.png" width="72%" alt="The full coverage matrix as a heatmap: 41 identity rows x 6 stacks, cyan exact checks, violet analytic, dark = not this stack's layer">
+<p><sub>The matrix as a picture — one glance shows the division of epistemic labor.</sub></p>
+</div>
 
 </details>
 

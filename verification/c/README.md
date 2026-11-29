@@ -2,11 +2,10 @@
 
 <div align="center">
 
-<img src="../assets/banners/banner_c.svg"<table><tr>
+<img src="../assets/banners/banner_c.svg" width="100%" alt="C stack banner: 38 checks, long long + hand-rolled Frac arithmetic, exit codes 0/1">>
 <td><img src="../assets/avatars/avatar_c.svg" width="110"><br><sub>THE RANKER</sub></td>
 <td><img src="../assets/banners/banner_c.svg" width="520"></td>
 </tr></table>
- width="100%" alt="C stack banner: 38 checks, long long + hand-rolled Frac arithmetic, exit codes 0/1">
 
 [![checks](https://img.shields.io/badge/panel_checks-38-22D3EE?style=flat-square)](#5-the-38-checks--the-complete-list)
 [![K3 rank](https://img.shields.io/badge/K3_rank_over_%E2%84%9A-20_·_exact_β³-F0C674?style=flat-square)](#6-the-deep-dive--the-k3-rank-by-exact-rational-elimination)
@@ -280,12 +279,7 @@ literally the pivot count. The result — **20** — matches the signature readi
 </details>
 
 <details>
-<summary><b>Why exact and not float?<div align="center">
-<img src="../assets/charts/k3_modp_ranks.png" width="70%" alt="Bar chart of the K3 matrix rank mod p: 18 at p=2, 20 at p=3,5,7,101, with the rank-over-Q line at 20">
-<p><sub>The mod-p profile — the eliminator's fingerprint, recomputed independently.</sub></p>
-</div>
-
- The 2-primary fingerprint</b></summary>
+<summary><b>Why exact and not float? The 2-primary fingerprint</b></summary>
 
 The rank over ℚ is 20, but the rank **mod 2** is 18 — the matrix degenerates at
 the prime 2 (the diagonal −2 ≡ 0, two extra relations appear), which is exactly
@@ -297,6 +291,12 @@ independent mod-p Gaussian implementation and is the fingerprint that the
 *combinatorial construction* (not just the elimination) is right. See the
 [verification README §7](../README.md#7-the-k3-rank--exact-rational-elimination)
 and the [heatmap](../assets/charts/k3_gram_heatmap.png).
+
+
+<div align="center">
+<img src="../assets/charts/k3_modp_ranks.png" width="70%" alt="Bar chart of the K3 matrix rank mod p: 18 at p=2, 20 at p=3,5,7,101, with the rank-over-Q line at 20">
+<p><sub>The mod-p profile — the eliminator's fingerprint, recomputed independently.</sub></p>
+</div>
 
 </details>
 
@@ -584,12 +584,12 @@ machinery, Euclid.
 
 ## 12. The mutation map — what breaks what
 
-A verification panel is only as good as its sensitivity.<div align="center">
+A verification panel is only as good as its sensitivity — this table is the
+honesty test: for each plausible mistake, which checks *should* fire?
+
+<div align="center">
 <img src="../assets/gifs/mutation_map.gif" width="84%" alt="Animated GIF: each plausible mutation flashes red with the exact checks that fire — wrong gcd, mod-4 sign, 105^3 typo, SNF swap, Arf sign, post-overflow lcm">
 </div>
-
- This table is the
-honesty test: for each plausible mistake, which checks *should* fire?
 
 | mutation (a plausible bug) | which checks fire | why the coverage closes |
 |:---|:---|:---|

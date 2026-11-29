@@ -2,11 +2,10 @@
 
 <div align="center">
 
-<img src="../assets/banners/banner_rust.svg"<table><tr>
+<img src="../assets/banners/banner_rust.svg" width="100%" alt="Rust stack banner: 32 checks, i128 arithmetic with exact (p,q) fractions, atomic verdict counters">>
 <td><img src="../assets/avatars/avatar_rust.svg" width="110"><br><sub>THE GUARD</sub></td>
 <td><img src="../assets/banners/banner_rust.svg" width="520"></td>
 </tr></table>
- width="100%" alt="Rust stack banner: 32 checks, i128 arithmetic with exact (p,q) fractions, atomic verdict counters">
 
 [![checks](https://img.shields.io/badge/panel_checks-32-DE6B48?style=flat-square)](#5-the-32-checks--the-complete-list)
 [![arithmetic](https://img.shields.io/badge/arithmetic-i128_·_overflow--impossible-DE6B48?style=flat-square)](#7-the-i128-budget--why-overflow-cannot-happen)

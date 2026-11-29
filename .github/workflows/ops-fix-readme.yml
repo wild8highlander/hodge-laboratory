@@ -1,0 +1,48 @@
+name: Ops — repair verification READMEs
+
+# Applies scripts/ops/fix_readme_corruption.py — an idempotent repair that
+# restores the systematic HTML corruption in the verification READMEs
+# (fused <div align="center"> tags, displaced img attributes, summary
+# closers and heading suffixes). Runs when the script itself changes, so it
+# is a one-shot on merge and can be re-run manually via workflow_dispatch.
+
+on:
+  push:
+    paths:
+      - 'scripts/ops/fix_readme_corruption.py'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: ops-fix-readme
+  cancel-in-progress: false
+
+jobs:
+  repair:
+    name: Repair README corruption
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Run the repair script
+        run: python3 scripts/ops/fix_readme_corruption.py
+
+      - name: Commit the repaired files (if changed)
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if [[ -n "$(git status --porcelain)" ]]; then
+            git add verification/README.md \
+                    verification/c/README.md \
+                    verification/rust/README.md \
+                    verification/julia/README.md \
+                    verification/fortran/README.md
+            git commit -m "fix(verification): repair systematic HTML corruption in READMEs" -m "A generator inserted <div align=\"center\"> strings mid-tag, displacing img attributes, summary closers and heading suffixes a few lines below. Restored from the originals (commit 98a764e0) plus the displaced fragments. Applied by scripts/ops/fix_readme_corruption.py (idempotent)."
+            git push
+          else
+            echo "Nothing to repair — the files are already intact."
+          fi

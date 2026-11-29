@@ -42,13 +42,19 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y --no-install-recommends \
             graphviz libgraphviz-dev latexmk \
-            texlive-xetex texlive-latex-extra texlive-fonts-recommended
+            texlive-xetex texlive-latex-extra texlive-fonts-recommended \
+            texlive-science texlive-fonts-extra
 
       - name: Install leanblueprint (Python venv)
         run: |
           python3 -m venv "$RUNNER_TEMP/bpvenv"
-          "$RUNNER_TEMP/bpvenv/bin/pip" install leanblueprint
+          "$RUNNER_TEMP/bpvenv/bin/pip" install "plasTeX==3.0" "plastexshowmore==0.0.1" leanblueprint
           echo "$RUNNER_TEMP/bpvenv/bin" >> "$GITHUB_PATH"
+
+      - name: Expose the Lean project root (leanblueprint needs the lakefile at the git root)
+        run: |
+          cp verification/lean/lakefile.toml lakefile.toml
+          cp verification/lean/lean-toolchain lean-toolchain
 
       - name: Build the blueprint PDF
         run: leanblueprint pdf
@@ -60,12 +66,15 @@ jobs:
         working-directory: verification/lean
         run: bash scripts/check_blueprint_decls.sh ../../blueprint/lean_decls
 
-      - name: Stage the site (static docs + blueprint)
+      - name: Stage the site (docs + blueprint + media + interactive apps)
         run: |
-          mkdir -p site/blueprint
+          mkdir -p site/blueprint site/media site/lab site/chess
           cp -r docs/. site/
           cp -r blueprint/web/. site/blueprint/
           cp blueprint/print/print.pdf site/blueprint/blueprint.pdf
+          cp -r verification/assets/. site/media/
+          cp -r web/hodge-laboratory-web/. site/lab/
+          cp -r web/hodge-flow-chess/. site/chess/
 
       - name: Setup Pages
         uses: actions/configure-pages@v6
