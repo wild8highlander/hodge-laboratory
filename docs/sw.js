@@ -29,6 +29,9 @@ const PRECACHE = [
   'assets/js/data.js',
   'assets/js/site.js',
   'assets/js/site2.js',
+  'assets/js/site2.p2.js',
+  'assets/js/site2.p3.js',
+  'assets/js/site2.p4.js',
   'manifest.webmanifest'
 ];
 
